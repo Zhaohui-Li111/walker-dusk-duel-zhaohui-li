@@ -27,7 +27,7 @@ Exit code 0 = all passed, 1 = something failed.
 
 ---
 
-## Part 1 — failures while building (agent mistakes, caught)
+## Part 1 — failures that happened (agent mistakes caught while building; 1.9 in play)
 
 ### 1.1 "Cannot infer the type of … variable"
 
@@ -147,6 +147,20 @@ Exit code 0 = all passed, 1 = something failed.
 - **Fix.** The check counts the reads the game actually made (`spy.obs.size()`). It now prints
   `(got ILLEGAL(99))`. On the solution it is still 9 / 0. The lesson: a check must not measure
   the learner's code with the learner's own counters.
+
+### 1.9 F2 did nothing in play
+
+- **Symptom.** In the windowed game, Zhaohui pressed F2 and the debug view did not appear
+  (2026-12-12, the first look at the view on screen).
+- **Revealed by.** Zhaohui's eyes, and the game's console log: it never printed `ai_debug: on`,
+  which the view prints on every toggle. So the key never reached the game. The headless test
+  sends an F2 key event and passes (`test_ai_debug.gd`, D2), and nothing else in the game handles
+  F2, so the code was not the cause.
+- **Cause.** The laptop's top row sends media keys by default. F2 alone is not the F2 key.
+- **Fix.** Press **Fn+F2**. Zhaohui did, the view appeared, and the same log then read
+  `ai_debug: on`, `ai_debug: off`, `ai_debug: on`. No code change; the README's
+  controls table now says so. A headless check cannot catch this: it sends the key event the
+  keyboard failed to send.
 
 ---
 

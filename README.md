@@ -41,7 +41,11 @@ godot --headless --path godot --script res://tests/test_runner.gd
 | Pause / resume (quit on the result screen) | Esc or P | Start |
 | **Mute music / mute effects** | **M / N** | — |
 | Show collision boxes | F1 | — |
+| AI debug view: P2's FSM state, rule, next decision, cooldown, 60 / 150 px lines (A9) | F2 | — |
 | Toggle vsync (A6, for the GPU price) | F9 | — |
+
+On many laptops the top row sends media keys by default: press **Fn+F1**, **Fn+F2** or
+**Fn+F9**. (F2 alone did nothing on the laptop used for A9; Fn+F2 worked.)
 
 ## What the slice demonstrates
 
