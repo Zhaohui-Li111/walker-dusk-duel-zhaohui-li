@@ -69,7 +69,7 @@ PASS: texture is res://effects/hit_spark_star.png (got res://effects/hit_spark_s
 PASS: texture is 8 x 8 (got 8 x 8)
 PASS: texture centre 2 x 2 is opaque white (wide at the centre)
 PASS: texture is an eight-point star: outer alpha on tips 5.71 > 2 x between tips 2.45
-PASS: material is a CanvasItemMaterial (got (res://effects/hit_spark.tscn::CanvasItemMaterial_add):<CanvasItemMaterial#-9223372009289808398>)
+PASS: material is a CanvasItemMaterial (got (res://effects/hit_spark.tscn::CanvasItemMaterial_add):<CanvasItemMaterial#-9223372009273031181>)
 PASS: CanvasItemMaterial.blend_mode exists
 PASS: blend_mode = BLEND_MODE_ADD (got 1)
 -- in the tree

@@ -1,7 +1,7 @@
 extends Node
 ## Registers every input action in code so the bindings are readable in one place.
 ## Keyboard: A/D or arrows move, W/Up jump, S/Down crouch, J punch, K kick, L block,
-## Esc/P pause, M mute music, N mute effects, Enter confirm, F1 collision debug.
+## Esc/P pause, M mute music, N mute effects, Enter confirm, F1 collision debug, F2 AI debug (A9).
 ## Gamepad: d-pad or left stick move, X punch, A kick, RB block, Start pause.
 
 const BINDINGS := {
@@ -17,6 +17,7 @@ const BINDINGS := {
 	"mute_music": [KEY_M],
 	"mute_sfx": [KEY_N],
 	"debug_boxes": [KEY_F1],
+	"debug_ai": [KEY_F2],
 }
 
 ## Keys from this list are joypad buttons; everything else is a keyboard keycode.

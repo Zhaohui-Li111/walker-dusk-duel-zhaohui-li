@@ -81,7 +81,7 @@ PASS: texture is res://effects/embers_soft.png (got res://effects/embers_soft.pn
 PASS: texture is 4 x 4 (got 4 x 4)
 PASS: texture is white in every pixel (colour comes from the ramps)
 PASS: texture is a soft dot: centre alpha 0.66 > edge 0.13-0.13 > corner 0.01 (< 0.10)
-PASS: material is a CanvasItemMaterial (got (res://effects/embers.tscn::CanvasItemMaterial_mix):<CanvasItemMaterial#-9223372009289808398>)
+PASS: material is a CanvasItemMaterial (got (res://effects/embers.tscn::CanvasItemMaterial_mix):<CanvasItemMaterial#-9223372009273031181>)
 PASS: CanvasItemMaterial.blend_mode exists
 PASS: blend_mode = BLEND_MODE_MIX, normal (got 0)
 -- the feature Effect A doesn't use
