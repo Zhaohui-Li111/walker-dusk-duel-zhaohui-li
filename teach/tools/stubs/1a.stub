@@ -1,0 +1,4 @@
+# >>> EXERCISE 1a: the state the FSM starts in
+# TODO exercise 1: -1 is not a State. Which state should the machine be in before its first tick?
+var state: int = -1
+# <<< EXERCISE 1a

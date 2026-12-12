@@ -1,0 +1,17 @@
+# >>> EXERCISE 3: entering a state, and each state's action
+## TODO exercise 3: entering BLOCK should hold it for BLOCK_TICKS, and entering KICK should mark one
+## kick press as pending. (Starting the kick cooldown is given: rule 2 in exercise 2 needs it.)
+func _enter(next: int, why: String, dist: float) -> void:
+	state = next
+	reason = why
+	ticks_to_decision = DECISION_TICKS
+	if next == State.KICK:
+		cooldown = KICK_COOLDOWN
+	history.append({"read": reads - 1, "state": next, "reason": why, "dist": dist})
+
+
+## The current state's action for this tick.
+## TODO exercise 3: fill the Intent for the current state (see the table at the top of the file).
+func _act(f: Fighter) -> Intent:
+	return Intent.new()
+# <<< EXERCISE 3

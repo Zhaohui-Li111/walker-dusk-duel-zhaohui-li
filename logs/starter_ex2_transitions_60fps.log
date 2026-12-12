@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== far opening, P1 still, seed 1 (res://scenes/far_opening.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    240 reads, 0 decisions
+
+== close exchange, P1 random, seed 11 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    864 reads, 0 decisions
+
+== close exchange, P1 random, seed 12 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    864 reads, 0 decisions
+
+== close exchange, P1 random, seed 13 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    729 reads, 0 decisions
+
+== close exchange, P1 random, seed 14 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    469 reads, 0 decisions
+
+== close exchange, P1 block, seed 21 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    600 reads, 0 decisions
+
+== low health, P1 random, seed 31 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    362 reads, 0 decisions
+
+== low health, P1 random, seed 32 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    473 reads, 0 decisions
+
+== low health, P1 random, seed 33 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    629 reads, 0 decisions
+
+== low health, P1 random, seed 34 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    896 reads, 0 decisions
+
+== low health, P1 block, seed 41 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    600 reads, 0 decisions
+
+== the rules, at 0 decisions ==
+FAIL [0] the FSM made decisions in the scenarios (it made none)
+      HINT: finish exercise 1 first: read() must call _decide() every 10 reads (ex1_state_structure.gd).
+
+1 checks, 1 failed

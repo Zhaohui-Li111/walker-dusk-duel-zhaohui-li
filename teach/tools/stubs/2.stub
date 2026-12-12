@@ -1,0 +1,11 @@
+# >>> EXERCISE 2: the transition rules
+## Evaluates the rules once and enters exactly one state.
+## TODO exercise 2: replace the last line with the rules, in priority order, so that exactly one
+## _enter() runs. What you can read: `dist` (below), `o.is_attacking()`, `o.state` ("block", ...),
+## `f.health` against Fighter.MAX_HEALTH * LOW_HEALTH, and `cooldown` (0 = kick ready). Roll a
+## chance with `rng.randf() < chance`, only where a rule needs it.
+func _decide(f: Fighter) -> void:
+	var o := f.opponent
+	var dist := absf(o.position.x - f.position.x)
+	_enter(State.IDLE, "TODO exercise 2", dist)
+# <<< EXERCISE 2

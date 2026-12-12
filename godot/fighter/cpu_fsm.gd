@@ -42,7 +42,9 @@ const KICK_CHANCE_LOW := 0.3
 const KICK_COOLDOWN := 40
 
 var rng := RandomNumberGenerator.new()
+# >>> EXERCISE 1a: the state the FSM starts in
 var state: int = State.IDLE
+# <<< EXERCISE 1a
 var reason := "round start"        # the rule that chose the current state
 var ticks_to_decision := DECISION_TICKS
 var cooldown := 0                  # ticks until the next kick may be chosen
@@ -56,6 +58,7 @@ func _init(seed_value := 7270) -> void:
 	rng.seed = seed_value
 
 
+# >>> EXERCISE 1b: read(), the update function
 ## Called by the fighter once per fight tick.
 func read(f: Fighter) -> Intent:
 	reads += 1
@@ -72,12 +75,14 @@ func read(f: Fighter) -> Intent:
 		_decide(f)
 	ticks_to_decision -= 1
 	return _act(f)
+# <<< EXERCISE 1b
 
 
 static func state_name(s: int) -> String:
 	return State.find_key(s) if State.values().has(s) else "ILLEGAL(%s)" % [s]
 
 
+# >>> EXERCISE 2: the transition rules
 ## Evaluates the rules once and enters exactly one state.
 func _decide(f: Fighter) -> void:
 	var o := f.opponent
@@ -113,8 +118,10 @@ func _decide(f: Fighter) -> void:
 		why = "3 near, retreat"
 
 	_enter(next, why, dist)
+# <<< EXERCISE 2
 
 
+# >>> EXERCISE 3: entering a state, and each state's action
 func _enter(next: int, why: String, dist: float) -> void:
 	state = next
 	reason = why
@@ -141,3 +148,4 @@ func _act(f: Fighter) -> Intent:
 				it.attack = "kick"
 				_kick_pending = false
 	return it
+# <<< EXERCISE 3

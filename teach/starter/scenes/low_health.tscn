@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://arena/arena.gd" id="1_arena"]
+[ext_resource type="Script" path="res://fighter/fighter.gd" id="2_fighter"]
+[ext_resource type="Script" path="res://ai/ai_debug.gd" id="3_ai_debug"]
+
+[node name="Arena" type="Node2D"]
+script = ExtResource("1_arena")
+scenario_name = "low health"
+p1_x = 260.0
+p2_x = 380.0
+p2_health = 20
+
+[node name="P1" type="Node2D" parent="."]
+script = ExtResource("2_fighter")
+color = Color(0.85, 0.3, 0.3, 1)
+
+[node name="P2" type="Node2D" parent="."]
+script = ExtResource("2_fighter")
+color = Color(0.3, 0.55, 0.95, 1)
+
+[node name="AiDebug" type="Node2D" parent="."]
+script = ExtResource("3_ai_debug")

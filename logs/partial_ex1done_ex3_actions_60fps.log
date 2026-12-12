@@ -1,0 +1,86 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== far opening, P1 still, seed 1 (res://scenes/far_opening.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    240 reads, 23 decisions
+
+== close exchange, P1 still, seed 2 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    300 reads, 29 decisions
+
+== close exchange, P1 random, seed 51 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    389 reads, 38 decisions
+
+== close exchange, P1 random, seed 51 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    389 reads, 38 decisions
+
+== low health, P1 random, seed 61 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    497 reads, 49 decisions
+
+== low health, P1 random, seed 61 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    497 reads, 49 decisions
+
+== close exchange, P1 random, seed 52 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    509 reads, 50 decisions
+
+== low health, P1 random, seed 62 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    466 reads, 46 decisions
+
+== close exchange, P1 random, seed 53 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    373 reads, 37 decisions
+
+== low health, P1 random, seed 63 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    221 reads, 22 decisions
+
+== close exchange, P1 random, seed 54 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    497 reads, 49 decisions
+
+== low health, P1 random, seed 64 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    896 reads, 89 decisions
+
+== close exchange, P1 block, seed 71 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    600 reads, 59 decisions
+
+== low health, P1 block, seed 71 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    600 reads, 59 decisions
+
+== actions ==
+PASS [1 IDLE] IDLE: the action is right on 6474 of 6474 reads
+FAIL [1 APPROACH] APPROACH: the action is right on 0 of 0 reads
+      HINT: APPROACH: in _act(), set it.move to the sign of (opponent x - own x), so P2 walks toward P1.
+FAIL [1 RETREAT] RETREAT: the action is right on 0 of 0 reads
+      HINT: RETREAT: it.move is the opposite sign: away from P1.
+FAIL [1 BLOCK] BLOCK: the action is right on 0 of 0 reads
+      HINT: BLOCK: set it.block = true and nothing else, on every read of the state.
+FAIL [1 KICK] KICK: the action is right on 0 of 0 reads
+      HINT: KICK: press it.attack = "kick" once, on the read that enters KICK; _enter() sets _kick_pending and _act() clears it after the press. Holding it every read is not one kick.
+FAIL [2] a KICK decision made while P2 was free (idle or walking) starts a kick that tick: 0 of 0 (all KICK decisions: 0 of 0)
+      HINT: the Intent's attack must be "kick" on the decision read itself, not one read later.
+FAIL [3] BLOCK is held 20 reads before the next decision (0 BLOCKs, 0 wrong)
+      HINT: in _enter(), set ticks_to_decision to BLOCK_TICKS when entering BLOCK, DECISION_TICKS otherwise.
+FAIL [4] kicks are at least 40 reads apart (0 pairs, 0 too close)
+      HINT: _enter() starts the cooldown (given), read() counts it down once per read (exercise 1) and _decide() kicks only when it is 0 (exercise 2): check all three.
+PASS [5] close_a and close_b (same scene, same seeds): 389 reads, identical 
+PASS [5] low_a and low_b (same scene, same seeds): 497 reads, identical 
+FAIL [6 far] far opening: P2 closes the distance, 200 -> 200 px in 240 reads
+      HINT: if P2 stays put, APPROACH is not moving it: check _act().
+FAIL [6 close] close exchange: P2 lands a kick on a still P1 within 300 reads
+      HINT: if P2 decides KICK but P1 is never hit, the kick is not pressed: check _act().
+FAIL [6 low] low health: when P1 attacks, P2 blocks more often below 25 HP, 0 of 100 = 0.00, than at full health, 0 of 105 = 0.00
+      HINT: below 25 HP the block chance is BLOCK_CHANCE_LOW (0.75): check that _decide() uses it, and that BLOCK holds (exercise 3, _enter()).
+    NOTE (not checked): RETREAT share of decisions against a blocking P1: 0.00 below 25 HP, 0.00 at full health
+
+13 checks, 10 failed

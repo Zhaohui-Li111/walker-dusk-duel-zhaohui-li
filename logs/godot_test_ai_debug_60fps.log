@@ -30,3 +30,7 @@ ai_debug: on
     SETUP: P2 health = 20
 PASS [D4] LOW HP shown exactly while P2 is below 25 HP (60 of 120 ticks low, 0 wrong)
 10 checks, 0 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

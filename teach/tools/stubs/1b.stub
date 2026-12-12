@@ -1,0 +1,11 @@
+# >>> EXERCISE 1b: read(), the update function
+## Called by the fighter once per fight tick.
+## TODO exercise 1: this is the FSM's update function. It should
+##   - count the call in `reads`, and count `cooldown` down by one (never below 0);
+##   - if `state` is not one of State.values(): count it in `errors`, push_error() it, go back to
+##     IDLE and return an empty Intent at once;
+##   - otherwise, when `ticks_to_decision` has reached 0, call _decide(f); count
+##     `ticks_to_decision` down by one; and return the current state's action, _act(f).
+func read(f: Fighter) -> Intent:
+	return Intent.new()
+# <<< EXERCISE 1b

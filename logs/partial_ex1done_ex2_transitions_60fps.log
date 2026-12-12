@@ -1,0 +1,73 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== far opening, P1 still, seed 1 (res://scenes/far_opening.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    240 reads, 23 decisions
+
+== close exchange, P1 random, seed 11 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    864 reads, 86 decisions
+
+== close exchange, P1 random, seed 12 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    864 reads, 86 decisions
+
+== close exchange, P1 random, seed 13 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    729 reads, 72 decisions
+
+== close exchange, P1 random, seed 14 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    469 reads, 46 decisions
+
+== close exchange, P1 block, seed 21 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    600 reads, 59 decisions
+
+== low health, P1 random, seed 31 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    362 reads, 36 decisions
+
+== low health, P1 random, seed 32 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    473 reads, 47 decisions
+
+== low health, P1 random, seed 33 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    629 reads, 62 decisions
+
+== low health, P1 random, seed 34 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    896 reads, 89 decisions
+
+== low health, P1 block, seed 41 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    600 reads, 59 decisions
+
+== the rules, at 665 decisions ==
+FAIL [1] P1 attacking within 150 px: BLOCK, or on a failed roll the next rule (187 decisions, 187 not allowed)
+      HINT: rule 1 comes first: test `opponent.is_attacking()` and the distance before anything else, and roll the block chance only there.
+        first: read 20, 50 px, P1 kick (attacking), P2 100 HP, cooldown 0: chose IDLE; allowed ["BLOCK", "RETREAT"]
+FAIL [2] low health, kick cooling down, near: RETREAT (0 decisions, 0 not allowed)
+      HINT: rule 2 (own survival) comes before the distance rules. Low health is health < MAX_HEALTH * LOW_HEALTH; kick ready is cooldown == 0.
+FAIL [3 far] farther than 150 px: APPROACH (27 decisions, 27 not allowed)
+      HINT: check the order of conditions in _decide(): at more than FAR px, nothing but rule 1 can win over APPROACH.
+        first: read 10, 200 px, P1 idle, P2 100 HP, cooldown 0: chose IDLE; allowed ["APPROACH"]
+FAIL [3 middle] 60-150 px: APPROACH, or KICK against a blocking P1 when the kick is ready (224 decisions, 224 not allowed)
+      HINT: in the middle band only a blocking opponent (state == "block") with the kick ready gives a kick roll; everything else approaches.
+        first: read 40, 61 px, P1 idle, P2 86 HP, cooldown 0: chose IDLE; allowed ["APPROACH"]
+FAIL [3 near] nearer than 60 px: KICK on the kick roll when ready and P1 is not attacking, else RETREAT (227 decisions, 227 not allowed)
+      HINT: near, a kick needs both the kick ready and P1 not attacking; when there is no chance to attack, RETREAT.
+        first: read 10, 50 px, P1 crouch, P2 100 HP, cooldown 0: chose IDLE; allowed ["KICK", "RETREAT"]
+    situations seen: ["1 attacked / 3 middle, P1 attacking 127", "1 attacked / 3 near, no chance 60", "3 far 27", "3 middle, P1 blocking, ready 93", "3 middle, P1 crouch 11", "3 middle, P1 idle 34", "3 middle, P1 jump 16", "3 middle, P1 walk 70", "3 near, chance to attack 227"]
+FAIL [1] BLOCK when P1 attacks, P2 at full health: 0 of 69 = 0.00, rule 0.55 +/- 0.18
+      HINT: roll rng.randf() < BLOCK_CHANCE once, only when P1 is attacking within FAR. Rolling twice, or rolling for every decision, changes the rate.
+FAIL [1 low] BLOCK when P1 attacks, P2 below 25 HP: 0 of 118 = 0.00, rule 0.75 +/- 0.12
+      HINT: below 25 % health the block chance is BLOCK_CHANCE_LOW: pick the chance from `low` before the rules.
+FAIL [3 kick] KICK when there is a kick roll, P2 at full health: 0 of 201 = 0.00, rule 0.50 +/- 0.12
+      HINT: roll rng.randf() < KICK_CHANCE only when the rule allows a kick (middle vs a blocker, or near with a chance to attack).
+FAIL [3 kick low] KICK when there is a kick roll, P2 below 25 HP: 0 of 119 = 0.00, rule 0.30 +/- 0.13
+      HINT: below 25 % health the kick chance is KICK_CHANCE_LOW.
+
+9 checks, 9 failed
