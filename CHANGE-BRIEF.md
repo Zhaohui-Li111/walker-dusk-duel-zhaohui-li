@@ -670,3 +670,22 @@ and "Budget" (answer 9: 0.5 ms per agent). Two items remain, both Claude Code's 
 the build step for Zhaohui's approval: the check file names, and the tolerance in the check for
 predicted failure 1 (under option B the FSM is not expected to match the old CPU, so that check
 compares kick and block counts per seeded round against the FSM's own first pinned baseline).
+
+## Revision 4 · 2026-12-12 · Two conflicts settled; Step 2 plan approved — Zhaohui
+
+Zhaohui's answers in chat, as given: "A RETREAT / C 中距离规则 / 1-3 同意 / 是".
+
+- **A — near, chance to attack, kick roll fails** (0.5; 0.3 below 25 % HP): → **`RETREAT`**.
+- **C — opponent attacking at 93–150 px:** the **middle-distance rule** applies (opponent attacking
+  → `BLOCK`); the 92 px range of N17 applies inside it.
+- **Confirmed:** the debug toggle is a new `debug_ai` action on F2 in `godot/game/controls.gd`
+  (player bindings unchanged); the HUD hint at `main.gd:130` is not changed; two agents exist only
+  in the cost measurement (P1 handed to a second FSM there), not as a game mode.
+- **Plan approved** ("是"): Step 2a, pins of the game's current CPU in `test_pins_a9.gd`, first.
+
+### Review notes on Revision 4 — Claude Code
+
+- **N25 — Two sub-questions still open.** (1) At middle distance against a blocking opponent with
+  the cooldown over, is `KICK` rolled with the kick chance (0.5 / 0.3), or certain? (2) For C,
+  is the middle-distance `BLOCK` (93–150 px) certain, or rolled with the block chance
+  (0.55 / 0.75) like N17? **[OPEN]** Neither affects Step 2a.
