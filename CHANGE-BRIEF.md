@@ -689,3 +689,21 @@ Zhaohui's answers in chat, as given: "A RETREAT / C 中距离规则 / 1-3 同意
   the cooldown over, is `KICK` rolled with the kick chance (0.5 / 0.3), or certain? (2) For C,
   is the middle-distance `BLOCK` (93–150 px) certain, or rolled with the block chance
   (0.55 / 0.75) like N17? **[OPEN]** Neither affects Step 2a.
+- **N25 — answered (Zhaohui, in chat, as given: "两处都掷概率"):** (1) middle distance, opponent
+  blocking, cooldown over → `KICK` rolled with the kick chance (0.5 / 0.3), else `APPROACH`;
+  (2) opponent attacking at 93–150 px → `BLOCK` rolled with the block chance (0.55 / 0.75), else
+  the next rule by priority.
+- **N21 — resolved by probe (Claude Code, 2026-12-12):** headless `push_error()` prints
+  `ERROR: …` with a GDScript backtrace, not `SCRIPT ERROR`; the wrapper exits 0 (temporary probe,
+  deleted). The illegal-state error log cannot fail a check for the wrong reason.
+
+### Review notes during Step 2b — Claude Code
+
+- **N26 — One reading in the build, for Zhaohui to confirm [OPEN].** Answer 3 says: near, no
+  chance to attack → `BLOCK` if the opponent is attacking, otherwise `RETREAT`. Rule 1 (priority 1,
+  N17) already rolls the block chance for an attacking opponent within 150 px, and on a failed
+  roll goes to "the next rule". If the near rule then chose `BLOCK` again, the roll would never
+  matter at near distance (the CPU would always block). The build reads the near rule's `BLOCK`
+  as rule 1 itself: near, opponent attacking, failed roll → `RETREAT`
+  (`godot/fighter/cpu_fsm.gd`, `_decide`). If Zhaohui wants a certain block at near distance,
+  the change is one line, and the test's oracle changes with it.

@@ -63,25 +63,25 @@ PASS [harness] Enter on the title started round 1; the intro ran into the fight 
     INPUT: L (block) held from after tick 996
     INPUT: D held and J tapped every 24 ticks from after tick 1196, until a K.O.
 PASS [harness] the round ended in a K.O. (phase ko)
-    results: { "P1 whiff": 9, "P2 blocked": 3, "P1 blocked": 15, "P1 hit": 13, "P2 hit": 3, "P2 interrupted": 3, "P1 interrupted": 1 }
+    results: { "P1 whiff": 10, "P2 whiff": 2, "P2 blocked": 2, "P1 blocked": 15, "P1 hit": 13, "P1 interrupted": 3, "P2 hit": 3 }
 PASS [harness] the round produced hits by both fighters, blocks and whiffs
-    INPUT: Enter (rematch on the result screen) pressed after tick 2252
-PASS [6] real path: on the round_started tick (2252) no slot is emitting and none fires in the next 40 ticks (last burst fired 90 ticks earlier, so this path cannot show a live burst being cleared)
-PASS [1, 2] scene: 16 fires for 16 hits, one per hit on its tick within 1 px of its point; none on 31 other results or any other tick
+    INPUT: Enter (rematch on the result screen) pressed after tick 2303
+PASS [6] real path: on the round_started tick (2303) no slot is emitting and none fires in the next 40 ticks (last burst fired 90 ticks earlier, so this path cannot show a live burst being cleared)
+PASS [1, 2] scene: 16 fires for 16 hits, one per hit on its tick within 1 px of its point; none on 32 other results or any other tick
     rule 3 fallback (all four slots busy at a hit): 0 time(s); not exercised in this scene
-PASS [5] scene: speed_scale 0 on all 4 slots on every tick with main.paused or main.hitstop > 0 (64 hitstop ticks), 1 on the other 1321 ticks
+PASS [5] scene: speed_scale 0 on all 4 slots on every tick with main.paused or main.hitstop > 0 (64 hitstop ticks), 1 on the other 1372 ticks
 PASS [4] freeing Main freed all 4 slots with it
 
 == E: P pressed mid-burst for 40 ticks, then P again (input only) (rule 5) ==
 PASS [harness] main's _physics_process is on and P1 is driven by its PlayerController
-    INPUT: Enter (title) pressed after tick 2299
+    INPUT: Enter (title) pressed after tick 2350
 PASS [harness] Enter on the title started round 1; the intro ran into the fight (phase fight)
     HARNESS (writes no fight state): P2's controller set to null when the round starts, so Aotake stands still
-    INPUT: D (walk right) held from after tick 2359
+    INPUT: D (walk right) held from after tick 2410
 PASS [harness] P1 walked to punch range with the D key (gap 57.5 px, target <= 58.6) and stopped
-    INPUT: J (punch) pressed after tick 2455
-    INPUT: P (pause) pressed after tick 2471
-    INPUT: P (resume) pressed after tick 2515
+    INPUT: J (punch) pressed after tick 2506
+    INPUT: P (pause) pressed after tick 2522
+    INPUT: P (resume) pressed after tick 2566
 PASS [5] speed_scale 0 on all 4 slots on all 44 paused ticks and 44 paused frames
 PASS [5] the burst's clock stopped while paused: emitting false 83 ticks after the hit = 39 unpaused (scenario B) + 44 paused
 PASS [1, 2] scene: 1 fires for 1 hits, one per hit on its tick within 1 px of its point; none on 0 other results or any other tick
@@ -91,26 +91,22 @@ PASS [4] freeing Main freed all 4 slots with it
 
 == F: SETUP main.start_fight_now() mid-burst, then a new punch (rule 6, Zhaohui's choice (b)) ==
 PASS [harness] main's _physics_process is on and P1 is driven by its PlayerController
-    INPUT: Enter (title) pressed after tick 2568
+    INPUT: Enter (title) pressed after tick 2619
 PASS [harness] Enter on the title started round 1; the intro ran into the fight (phase fight)
     HARNESS (writes no fight state): P2's controller set to null when the round starts, so Aotake stands still
-    INPUT: D (walk right) held from after tick 2628
+    INPUT: D (walk right) held from after tick 2679
 PASS [harness] P1 walked to punch range with the D key (gap 57.5 px, target <= 58.6) and stopped
-    INPUT: J (punch 1) pressed after tick 2724
+    INPUT: J (punch 1) pressed after tick 2775
 PASS [harness] slot 0 is mid-burst (hit tick +10)
     SETUP (not input): main.start_fight_now() on tick T+11, slot 0 emitting
 PASS [6] on the SETUP tick every slot stopped emitting (slot 0 was mid-burst), and no slot fired in the next 46 ticks
     'finished' after the SETUP on ticks ["0: 35", "1: 35", "2: 35", "3: 35"] (slot: ticks after SETUP)
-    INPUT: D (walk right) held from after tick 2787
+    INPUT: D (walk right) held from after tick 2838
 PASS [harness] P1 walked to punch range with the D key (gap 57.5 px, target <= 58.6) and stopped
-    INPUT: J (punch 2, in the new round) pressed after tick 2883
+    INPUT: J (punch 2, in the new round) pressed after tick 2934
 PASS [6] after the reset the next hit fires one slot (["slot 0 at (412.6949, 230.4152)"]) at its point
 PASS [1, 2] scene: 2 fires for 2 hits, one per hit on its tick within 1 px of its point; none on 0 other results or any other tick
     rule 3 fallback (all four slots busy at a hit): 0 time(s); not exercised in this scene
 PASS [5] scene: speed_scale 0 on all 4 slots on every tick with main.paused or main.hitstop > 0 (8 hitstop ticks), 1 on the other 319 ticks
 PASS [4] freeing Main freed all 4 slots with it
 57 checks, 0 failed
-WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 4 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

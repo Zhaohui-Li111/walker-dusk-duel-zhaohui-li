@@ -5,7 +5,7 @@ A9 pins: Godot 4.7.2-stable (official), 60 physics ticks/s; headless, nothing is
 == run A ==
 PASS [pin harness] main's _physics_process is on and P1 is driven by its PlayerController
     INPUT: Enter (title) pressed at fight tick -1
-    P2's controller: CpuController; P1 x 220, P2 x 420
+    P2's controller: CpuFsm; P1 x 220, P2 x 420
     INPUT: L (block) held from fight tick 40 for 40 ticks
     INPUT: K (kick) pressed at fight tick 90
     INPUT: J (punch) pressed at fight tick 140
@@ -17,11 +17,15 @@ PASS [pin harness] main's _physics_process is on and P1 is driven by its PlayerC
     INPUT: K (kick) pressed at fight tick 440
     INPUT: A (walk left) held from fight tick 500 for 40 ticks
     INPUT: W (jump) pressed at fight tick 560
+    INPUT: K (kick) pressed at fight tick 640
+    INPUT: L (block) held from fight tick 700 for 50 ticks
+    INPUT: J (punch) pressed at fight tick 780
+    INPUT: K (kick) pressed at fight tick 820
 
 == run B (fresh main, same script) ==
 PASS [pin harness] main's _physics_process is on and P1 is driven by its PlayerController
     INPUT: Enter (title) pressed at fight tick -1
-    P2's controller: CpuController; P1 x 220, P2 x 420
+    P2's controller: CpuFsm; P1 x 220, P2 x 420
     INPUT: L (block) held from fight tick 40 for 40 ticks
     INPUT: K (kick) pressed at fight tick 90
     INPUT: J (punch) pressed at fight tick 140
@@ -33,27 +37,35 @@ PASS [pin harness] main's _physics_process is on and P1 is driven by its PlayerC
     INPUT: K (kick) pressed at fight tick 440
     INPUT: A (walk left) held from fight tick 500 for 40 ticks
     INPUT: W (jump) pressed at fight tick 560
+    INPUT: K (kick) pressed at fight tick 640
+    INPUT: L (block) held from fight tick 700 for 50 ticks
+    INPUT: J (punch) pressed at fight tick 780
+    INPUT: K (kick) pressed at fight tick 820
 
 == pin 1: the controller main.gd gives P2 ==
-PASS [pin 1] P2's controller after the round starts is CpuController (got CpuController)
+FAIL [pin 1] P2's controller after the round starts is CpuController (got CpuFsm)
 
 == pin 2: one scripted round segment, 900 ticks ==
-    P2 state changes (ticks since fight start, state): [[0, "idle"], [1, "walk"], [91, "block"], [111, "kick"], [143, "idle"], [144, "walk"], [155, "idle"], [185, "kick"], [217, "idle"], [229, "kick"], [261, "idle"], [273, "kick"], [305, "idle"], [327, "kick"], [355, "idle"], [356, "walk"], [367, "idle"], [387, "kick"], [419, "idle"], [441, "block"], [461, "idle"], [481, "kick"], [513, "idle"], [514, "walk"], [545, "kick"], [577, "idle"], [578, "walk"], [589, "idle"], [609, "kick"]]
-    measured: md5 526c053a447407de3edf096e6d6d276e counts { "phase at end": "ko", "P2 kicks entered": 9, "P2 blocks entered": 2, "P2 walks entered": 5, "P1 health": 0, "P2 health": 100, "P2 x": 189.0, "P1 kick whiff": 2, "P2 kick hit": 8, "P1 kick interrupted": 1, "P2 kick blocked": 1 }
-PASS [pin 2] P2's state-change sequence MD5 is 526c053a447407de3edf096e6d6d276e (got 526c053a447407de3edf096e6d6d276e)
-PASS [pin 2] P1 health = 0 (got 0)
-PASS [pin 2] P1 kick interrupted = 1 (got 1)
-PASS [pin 2] P1 kick whiff = 2 (got 2)
-PASS [pin 2] P2 blocks entered = 2 (got 2)
-PASS [pin 2] P2 health = 100 (got 100)
-PASS [pin 2] P2 kick blocked = 1 (got 1)
-PASS [pin 2] P2 kick hit = 8 (got 8)
-PASS [pin 2] P2 kicks entered = 9 (got 9)
-PASS [pin 2] P2 walks entered = 5 (got 5)
-PASS [pin 2] P2 x = 189.0 (got 189.0)
-PASS [pin 2] phase at end = ko (got ko)
+    P2 state changes (ticks since fight start, state): [[0, "idle"], [11, "walk"], [51, "kick"], [79, "idle"], [80, "walk"], [101, "block"], [121, "walk"], [147, "hurt"], [169, "idle"], [170, "walk"], [195, "kick"], [227, "idle"], [228, "walk"], [239, "block"], [259, "walk"], [269, "kick"], [301, "idle"], [302, "walk"], [333, "kick"], [361, "idle"], [362, "walk"], [393, "kick"], [425, "idle"], [426, "walk"], [447, "block"], [467, "walk"], [527, "kick"], [559, "idle"], [560, "walk"], [581, "kick"], [613, "idle"], [614, "walk"], [649, "hurt"], [671, "idle"], [672, "block"], [679, "walk"], [689, "kick"], [721, "idle"], [722, "walk"], [733, "kick"], [761, "idle"], [762, "walk"], [783, "block"], [803, "walk"], [823, "block"], [843, "walk"], [863, "kick"], [895, "idle"], [896, "walk"]]
+    measured: md5 f4bed821d6c6c0a4109e8292e867956b counts { "phase at end": "fight", "P2 kicks entered": 10, "P2 blocks entered": 6, "P2 walks entered": 18, "P1 health": 2, "P2 health": 78, "P2 x": 188.52, "P2 kick whiff": 1, "P1 kick whiff": 1, "P1 punch hit": 1, "P2 kick hit": 7, "P1 kick blocked": 3, "P2 kick blocked": 2, "P1 kick hit": 1, "P1 punch blocked": 1 }
+FAIL [pin 2] P2's state-change sequence MD5 is 526c053a447407de3edf096e6d6d276e (got f4bed821d6c6c0a4109e8292e867956b)
+FAIL [pin 2] P1 health = 0 (got 2)
+FAIL [pin 2] P1 kick blocked = not pinned (got 3)
+FAIL [pin 2] P1 kick hit = not pinned (got 1)
+FAIL [pin 2] P1 kick whiff = 2 (got 1)
+FAIL [pin 2] P1 punch blocked = not pinned (got 1)
+FAIL [pin 2] P1 punch hit = not pinned (got 1)
+FAIL [pin 2] P2 blocks entered = 2 (got 6)
+FAIL [pin 2] P2 health = 100 (got 78)
+FAIL [pin 2] P2 kick blocked = 1 (got 2)
+FAIL [pin 2] P2 kick hit = 8 (got 7)
+FAIL [pin 2] P2 kick whiff = not pinned (got 1)
+FAIL [pin 2] P2 kicks entered = 9 (got 10)
+FAIL [pin 2] P2 walks entered = 5 (got 18)
+FAIL [pin 2] P2 x = 189.0 (got 188.52)
+FAIL [pin 2] phase at end = ko (got fight)
 
 == pin 3: determinism ==
-PASS [pin 3] a fresh main with the same input gives the identical P2 state sequence (29 changes vs 29)
+PASS [pin 3] a fresh main with the same input gives the identical P2 state sequence (49 changes vs 49)
 PASS [pin 3] and identical counts, healths and P2 position
-17 checks, 0 failed
+21 checks, 17 failed

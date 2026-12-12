@@ -34,7 +34,7 @@ func _ready() -> void:
 	p1.opponent = p2
 	p2.opponent = p1
 	p1.controller = PlayerController.new()
-	p2.controller = CpuController.new()
+	p2.controller = CpuFsm.new()
 	hud.p1 = p1
 	hud.p2 = p2
 	hud.audio = audio
@@ -91,7 +91,7 @@ func start_round() -> void:
 	round_number += 1
 	p1.reset(220.0, 1)
 	p2.reset(420.0, -1)
-	p2.controller = CpuController.new(7270 + round_number)
+	p2.controller = CpuFsm.new(7270 + round_number)
 	effects.clear()
 	winner = null
 	hitstop = 0

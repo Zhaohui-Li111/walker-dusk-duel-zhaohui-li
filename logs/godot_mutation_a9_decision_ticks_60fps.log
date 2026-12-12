@@ -1,0 +1,148 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+A9 FSM rules: Godot 4.7.2-stable (official), 60 physics ticks/s; headless, nothing is drawn
+PASS [R12] cpu_fsm.gd assigns nothing on a Fighter (f., o., opponent.)
+
+== A: far opening, P1 idle (R1, R3) ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(7271)
+FAIL [R1] the first 10 reads are IDLE with no decision
+FAIL [R1] and P2 does not move during them (x stays 420.0)
+FAIL [R1] the first decision is on read 10 (got 5)
+PASS [R3] at 200 px (> 150) it is APPROACH (got APPROACH)
+PASS [R3] and P2 walks toward P1 (x falls by more than 5 px in the next 10 ticks)
+
+== B seed 101: mixed P1 input, normal health ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(101)
+    round ended by K.O. after 694 reads, 99 decisions; P1 0 HP, P2 84 HP
+
+== B seed 102: mixed P1 input, normal health ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(102)
+    round ended by K.O. after 704 reads, 107 decisions; P1 0 HP, P2 78 HP
+
+== B seed 103: mixed P1 input, normal health ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(103)
+    round ended by K.O. after 839 reads, 125 decisions; P1 0 HP, P2 50 HP
+
+== B seed 104: mixed P1 input, normal health ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(104)
+    round ended by K.O. after 864 reads, 130 decisions; P1 0 HP, P2 78 HP
+
+== C seed 201: mixed P1 input, P2 at 20 HP ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(201)
+    SETUP: P2 health = 20 at the start of the fight
+    round ended by K.O. after 1029 reads, 139 decisions; P1 0 HP, P2 20 HP
+
+== C seed 202: mixed P1 input, P2 at 20 HP ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(202)
+    SETUP: P2 health = 20 at the start of the fight
+    round ended by K.O. after 764 reads, 125 decisions; P1 0 HP, P2 6 HP
+
+== C seed 203: mixed P1 input, P2 at 20 HP ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(203)
+    SETUP: P2 health = 20 at the start of the fight
+    round ended by K.O. after 884 reads, 140 decisions; P1 0 HP, P2 12 HP
+
+== C seed 204: mixed P1 input, P2 at 20 HP ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(204)
+    SETUP: P2 health = 20 at the start of the fight
+    round ended by K.O. after 984 reads, 142 decisions; P1 0 HP, P2 4 HP
+
+== C seed 205: mixed P1 input, P2 at 20 HP ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(205)
+    SETUP: P2 health = 20 at the start of the fight
+    round ended by K.O. after 541 reads, 87 decisions; P1 44 HP, P2 0 HP
+
+== C seed 206: mixed P1 input, P2 at 20 HP ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(206)
+    SETUP: P2 health = 20 at the start of the fight
+    round ended by K.O. after 862 reads, 127 decisions; P1 16 HP, P2 0 HP
+
+== D seed 401: P1 holds block all round ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(401)
+    INPUT: L held from the start
+    round ran 2400 reads, 479 decisions; P1 100 HP, P2 100 HP
+
+== D seed 402: P1 holds block all round, P2 at 20 HP ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(402)
+    SETUP: P2 health = 20 at the start of the fight
+    INPUT: L held from the start
+    round ran 2400 reads, 479 decisions; P1 100 HP, P2 20 HP
+
+== B seed 101 again: same seed, same input ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(101)
+    round ended by K.O. after 694 reads, 99 decisions; P1 0 HP, P2 84 HP
+
+== E: illegal state written once (R11) ==
+    INPUT: Enter (title)
+    HARNESS (writes no fight state): P2's controller wrapped in a Spy around CpuFsm.new(301)
+    SETUP: CpuFsm.state = 99 after read 45 (writes no fight state)
+ERROR: CpuFsm: illegal state 99; back to IDLE
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] read (res://fighter/cpu_fsm.gd:65)
+       [1] read (res://tests/test_ai_fsm.gd:71)
+       [2] step (res://fighter/fighter.gd:89)
+       [3] step (res://game/main.gd:65)
+       [4] _physics_process (res://game/main.gd:52)
+PASS [R11] the next read returns to IDLE with reason 'illegal state' (got IDLE, illegal state)
+PASS [R11] the error is counted once (got 1)
+PASS [R11] that read gives no action: no move, block or attack
+PASS [R11] decisions continue afterwards (5 in the next 24 reads)
+
+== R2, R8, R9 over 13 rounds ==
+FAIL [R2] 2194 decisions fall every 10 reads (20 after BLOCK), and the state changes only on them (2059 wrong)
+        decision on read 5, expected 10 (previous IDLE on read -1)
+        decision on read 10, expected 15 (previous APPROACH on read 5)
+        decision on read 15, expected 20 (previous APPROACH on read 10)
+        decision on read 20, expected 25 (previous APPROACH on read 15)
+        decision on read 25, expected 30 (previous APPROACH on read 20)
+PASS [R8] KICK was chosen at least once (189 times)
+PASS [R8] KICK decisions and P2's kicks are at least 40 apart
+PASS [R9] KICK was decided where P2 could act (173 times)
+PASS [R9] BLOCK was decided where P2 could act (77 times)
+PASS [R9] APPROACH was decided where P2 could act (526 times)
+PASS [R9] RETREAT was decided where P2 could act (383 times)
+PASS [R9] on those ticks P2 kicks, blocks, or walks toward / away as the state says
+
+== R3-R7: every decision against the brief's rules ==
+    bucket block                        n   82  first option   52
+    bucket block low                    n  113  first option   85
+    bucket far                          n   84  first option   84
+    bucket kick middle                  n   66  first option   31
+    bucket kick middle low              n   95  first option   27
+    bucket kick near                    n   99  first option   64
+    bucket kick near low                n  258  first option   67
+    bucket low, cooling, near           n  277  first option  277
+    bucket middle, opponent retreating  n   63  first option   63
+    bucket middle, other                n  776  first option  776
+    bucket near, no chance              n  281  first option  281
+PASS [R3-R7] every decision is one the brief's rules allow
+PASS [R3] rule exercised: far (84 decisions)
+PASS [R4] rule exercised: middle, other (776 decisions)
+PASS [R4] rule exercised: middle, opponent retreating (63 decisions)
+PASS [R5] rule exercised: near, no chance (281 decisions)
+PASS [R7] rule exercised: low, cooling, near (277 decisions)
+PASS [R6] block: chosen 52 of 82 = 0.63, brief 0.55 (tolerance 0.16)
+PASS [R7] block low: chosen 85 of 113 = 0.75, brief 0.75 (tolerance 0.12)
+PASS [R5] kick near: chosen 64 of 99 = 0.65, brief 0.50 (tolerance 0.15)
+PASS [R7] kick near low: chosen 67 of 258 = 0.26, brief 0.30 (tolerance 0.12)
+PASS [R4] kick middle: chosen 31 of 66 = 0.47, brief 0.50 (tolerance 0.18)
+PASS [R7] kick middle low: chosen 27 of 95 = 0.28, brief 0.30 (tolerance 0.14)
+
+== R10: determinism ==
+PASS [R10] seed 101 with the same input gives identical decisions (99 vs 99)
+31 checks, 4 failed
