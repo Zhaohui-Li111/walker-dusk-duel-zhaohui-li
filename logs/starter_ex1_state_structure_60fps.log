@@ -13,8 +13,8 @@ FAIL [4] on all 200 reads the state is one of ["IDLE", "APPROACH", "RETREAT", "B
       HINT: the state must only ever take values from the State enum; set it only through _enter().
 FAIL [5] 0 decisions, every 10 reads, and the state changes only on them (0 wrong)
       HINT: between decisions read() must keep the state and only count down. If decisions come every read, check that you decide only when ticks_to_decision has reached 0.
-    SETUP: CpuFsm.state = 99 after read 0 (a value outside State)
-FAIL [6] the next read puts the FSM back in IDLE (got ILLEGAL(-1))
+    SETUP: CpuFsm.state = 99 after read 200 (a value outside State)
+FAIL [6] the next read puts the FSM back in IDLE (got ILLEGAL(99))
       HINT: EXERCISE 1b: at the start of read(), if State.values() does not contain `state`, set it to IDLE before anything else runs.
 FAIL [6] the illegal state is counted once in `errors` (got 0)
       HINT: add 1 to `errors` and log it with push_error(), so the bug is visible instead of silent.

@@ -1,0 +1,241 @@
+# DEBUGGING — the FSM tutorial
+
+> **Author: Claude Code** (2026-12-12), from the A9 session record, the commit messages and the
+> logs cited in each entry. For Zhaohui to review. Every entry is a failure that actually
+> happened. Part 1: while the FSM and its checks were built (agent mistakes, caught).
+> Part 2: deliberate bugs (mutants) and what the checks printed. Part 3: what each exercise check
+> prints on unfinished code. Parts 4 and 5 (the tryout, and following the tutorial from a fresh
+> clone) are empty until those happen.
+
+Run a check from the repository root (Git Bash):
+
+```bash
+GODOT_PROJECT=teach/starter scripts/run-test.sh ex1_state_structure.gd 60
+```
+
+The log is `logs/starter_ex1_state_structure_60fps.log`. Read it from the top: one `PASS` or
+`FAIL` line per assertion, a `HINT:` under each `FAIL`, and the last line `N checks, M failed`.
+Exit code 0 = all passed, 1 = something failed.
+
+**First, tell the two kinds of failure apart.**
+
+| The log shows | Meaning | Where to look |
+|---|---|---|
+| `FAIL [...]` lines, then `N checks, M failed` | your FSM ran and did something the rules do not allow | the `HINT:` line, then the exercise region it names |
+| `SCRIPT ERROR: Parse Error: ...` and **no** `PASS`/`FAIL` lines | the code did not compile, so nothing ran | the file and line after `at: GDScript::reload (...)` |
+| `ERROR: CpuFsm: illegal state 99; back to IDLE` | expected: ex1 check 6 puts an illegal state in on purpose | nothing; it is `push_error()`, which prints `ERROR:`, not `SCRIPT ERROR` (probed 2026-12-12, brief N21) |
+
+---
+
+## Part 1 — failures while building (agent mistakes, caught)
+
+### 1.1 "Cannot infer the type of … variable"
+
+- **Symptom.** The run exits 1 with no `PASS`/`FAIL` lines at all.
+- **Revealed by.** Nine variables in five files during this assignment, for example:
+  ```
+  SCRIPT ERROR: Parse Error: Cannot infer the type of "at" variable because the value doesn't have a set type.
+     at: GDScript::reload (res://tests/ex1_state_structure.gd:61)
+  ```
+  Also `"keys"` (`godot/tests/test_pins_a9.gd`), `"walked_in"`, `"got"`, `"lines"`
+  (`test_ai_fsm.gd`), `"low"`, `"x"`, `"ox"` (`godot/game/ai_debug.gd`) and `"active"`
+  (`teach/solution/fighter/fighter.gd:237`).
+- **Cause.** `:=` asks GDScript to infer a type. The value came from something without a fixed
+  type: a `Dictionary` lookup (`a["startup"]`), an untyped variable (`var fsm = spy.fsm`), or
+  an expression built on one. Godot then refuses to load the whole script, so no check runs.
+- **Fix.** Name the type: `var at: int = fsm.reads`, `var active: bool = frame > a["startup"] ...`.
+  In your FSM this happens most often with `var x := some_dict["key"]`.
+
+### 1.2 "Identifier "CpuFsm" not declared in the current scope"
+
+- **Symptom.** A new script with `class_name CpuFsm` exists, but every script that names
+  `CpuFsm` fails to load.
+- **Revealed by.**
+  ```
+  SCRIPT ERROR: Parse Error: Identifier "CpuFsm" not declared in the current scope.
+  ERROR: Failed to load script "res://game/main.gd" with error "Parse error".
+  ```
+- **Cause.** Godot finds `class_name`s through a class cache in the project's `.godot/` folder.
+  A headless run does not rebuild it.
+- **Fix.** Import once after adding or renaming a `class_name`, and after cloning:
+  `godot --headless --path teach/starter --import`.
+
+### 1.3 A check that passed on nothing
+
+- **Symptom.** A check meant to count decisions by state found none, and an assertion about
+  ticks after a kick had nothing to test.
+- **Revealed by.** `godot/tests/test_ai_fsm.gd`, first full run (Step 2b):
+  ```
+  FAIL [R9] KICK was decided where P2 could act (0 times)
+  FAIL [R9] BLOCK was decided where P2 could act (0 times)
+  FAIL [R9] APPROACH was decided where P2 could act (0 times)
+  FAIL [R9] RETREAT was decided where P2 could act (0 times)
+  ```
+- **Cause.** A bug in the test, not the FSM. The per-tick log was cleared at the start of each
+  round, so the records of earlier rounds had nothing to join with. The cooldown assertion that
+  read the same log was passing on zero samples.
+- **Fix.** Attach each round's tick records to that round's reads before the round ends
+  (`_with_ticks`). The lesson the exercise checks keep: every count is asserted to be greater
+  than zero (`seen.get(s, 0) > 0`, `n > 0`, `blocks > 0`). A check that passes on nothing proves
+  nothing.
+
+### 1.4 Too few samples to measure a chance
+
+- **Symptom.** The kick chance at middle distance could not be checked.
+- **Revealed by.** The same run:
+  ```
+  FAIL [R4] kick middle: at least 30 samples to measure chance 0.50 (got 11)
+  FAIL [R7] kick middle low: at least 30 samples to measure chance 0.30 (got 9)
+  ```
+- **Cause.** The middle-distance kick needs P1 to be *blocking* at 60–150 px with the kick ready.
+  P1's random actions rarely produce that.
+- **Fix.** Add a scenario that produces the situation: P1 holds block (`block_wall_round`, seeds
+  401 and 402). The rule's numbers (0.5 and 0.3) were not changed, and the 30-sample minimum and
+  the tolerance were not widened. The exercise checks use the same scenario (`"block"` mode in
+  `check_base.gd`).
+
+### 1.5 Same seed, different decisions — because the input differed
+
+- **Symptom.** A determinism check failed with the FSM unchanged.
+- **Revealed by.** `godot/tests/test_ai_debug.gd`, first run (Step 2c), D6 ("identical decisions
+  with the view on and off").
+- **Cause.** The run with the view on pressed F2 once more than the reference run, and that key
+  event shifted P1's scripted input by 4 ticks. Same seed, different input, different fight.
+- **Fix.** The reference run presses F12 (bound to nothing) at the same moment, so both runs get
+  the same input timing (commit `3efb96b`). For your FSM: *repeatable* means same seed **and**
+  same inputs on the same ticks. If two runs differ, compare their inputs before suspecting the
+  random generator.
+
+### 1.6 An exercise check that depended on a later exercise
+
+- **Symptom.** With exercises 1 and 2 solved and 3 still stubbed, ex2 failed on rule 2.
+- **Revealed by.** A partial starter (Step 3):
+  ```
+  FAIL [2] low health, kick cooling down, near: RETREAT (0 decisions, 0 not allowed)
+  ```
+- **Cause.** Rule 2 needs the kick to be cooling down. The cooldown is started in `_enter()`,
+  which was all of exercise 3, so it was never started and rule 2 never came up.
+- **Fix.** Starting the cooldown is now given in the exercise 3 stub
+  (`teach/tools/stubs/3.stub`). With ex1 and ex2 solved, ex2 passes 9 / 0
+  (`logs/partial_ex12done_ex2_transitions_60fps.log`).
+
+### 1.7 A design claim the measurement did not support
+
+- **Symptom.** The first scenario 3 check, "below 25 HP, P2 retreats more", failed on the
+  solution.
+- **Revealed by.** `ex3_actions.gd`, first run on the solution (Step 3):
+  ```
+  FAIL [6 low] against a blocking P1, P2 retreats more below 25 HP: 0.34 of decisions vs 0.44 at full health
+  ```
+- **Cause.** Not a code bug. Against a blocking P1, a lower kick chance also means more
+  *middle-distance* `APPROACH` (a failed kick roll there approaches), so the retreat share does
+  not rise.
+- **Fix.** The numbers were not tuned (brief, implementation note). The check now tests the rule
+  itself, "blocks more often when attacked below 25 HP": 0.77 vs 0.64 on the solution
+  (`logs/solution_ex3_actions_60fps.log`). The retreat shares are printed as a `NOTE`, not
+  checked, and the finding goes to Zhaohui.
+
+### 1.8 A check that reported the wrong value
+
+- **Symptom.** On the starter, ex1 check 6 sets the state to 99 and should report what came back,
+  but it reported `-1`, the starter's own starting value.
+- **Revealed by.** `logs/starter_ex1_state_structure_60fps.log`, while this file was being
+  written: `FAIL [6] the next read puts the FSM back in IDLE (got ILLEGAL(-1))`.
+- **Cause.** A bug in the check. It found "the next read" with the FSM's own counter `reads`,
+  which an unfinished `read()` never increases. It looked at read 0, not at the read after the
+  change.
+- **Fix.** The check counts the reads the game actually made (`spy.obs.size()`). It now prints
+  `(got ILLEGAL(99))`. On the solution it is still 9 / 0. The lesson: a check must not measure
+  the learner's code with the learner's own counters.
+
+---
+
+## Part 2 — deliberate bugs (mutants) and what the checks printed
+
+Each was put in by hand (in the game's CPU code or its debug view), run once, then restored. The logs are kept.
+
+| Bug put in | Check | What it printed | Log |
+|---|---|---|---|
+| `KICK_CHANCE` 0.5 → 0.6 (the old CPU, before the FSM) | `test_pins_a9.gd` | `FAIL [pin 2] P2 kicks entered = 9 (got 10)` and 9 more; 10 of 19 failed | `logs/godot_mutation_a9_kick_chance_60fps.log` |
+| `BLOCK_CHANCE` 0.55 → 0.25 | `test_ai_fsm.gd` | `FAIL [R6] block: chosen 21 of 66 = 0.32, brief 0.55 (tolerance 0.18)` | `logs/godot_mutation_a9_block_chance_60fps.log` |
+| `DECISION_TICKS` 10 → 5 | `test_ai_fsm.gd` | `FAIL [R1] the first decision is on read 10 (got 5)`; `FAIL [R2] ... (2059 wrong)` | `logs/godot_mutation_a9_decision_ticks_60fps.log` |
+| the debug view sets the FSM's cooldown to 0 while drawing | `test_ai_debug.gd` | `FAIL [D6] ... (55 vs 54)`, first difference at decision 9: `KICK` with the view on, `RETREAT` off | `logs/godot_mutation_a9_view_writes_60fps.log` |
+
+The last row is the bug in learner challenge 3 (mixing decisions with what the character or the
+view does). A view that *writes* to the AI changes the fight. The view must only read.
+
+A small shift is not caught. The chance checks use wide margins (at least ± 0.12) so that a
+correct FSM does not fail by bad luck. So 0.55 → 0.25 was caught, but a shift smaller than the
+margin cannot be (by construction; no such mutant was run).
+
+---
+
+## Part 3 — what each check prints on unfinished code
+
+These are real runs of the three checks on the generated starter and on two partial starters
+(`teach/tools/make_starter.sh <dir> 2 3`: only exercise 1 solved; `... 3`: exercises 1 and 2
+solved). Each check fails only on its own exercise, and never with `SCRIPT ERROR`.
+
+| Project | ex1 | ex2 | ex3 |
+|---|---|---|---|
+| solution | 9 / 0 | 9 / 0 | 13 / 0 |
+| starter (nothing solved) | 8 of 9 fail | 1 of 1 fails | 1 of 1 fails |
+| exercise 1 solved | 9 / 0 | 9 of 9 fail | 10 of 13 fail |
+| exercises 1 and 2 solved | 9 / 0 | 9 / 0 | 8 of 13 fail |
+
+Logs: `logs/<solution|starter|partial_ex1done|partial_ex12done>_<check>_60fps.log`.
+
+### Exercise 1 — `ex1_state_structure.gd`
+
+Seen on the starter (`logs/starter_ex1_state_structure_60fps.log`):
+
+| You see | It means | Fix |
+|---|---|---|
+| `FAIL [1] the FSM starts in IDLE (got ILLEGAL(-1))` | `state` starts outside the enum | EXERCISE 1a: start in `State.IDLE` |
+| ``FAIL [2] read() counts its calls: the game called it 40 times, `reads` = 0`` | `read()` does not count its calls | add 1 to `reads` at the start of `read()` |
+| `FAIL [3] the first decision is on read 10 (got no decision in 200 reads)` | `read()` never calls `_decide()` | count `ticks_to_decision` down; call `_decide(f)` when it reaches 0 |
+| `FAIL [6] the next read puts the FSM back in IDLE (got ILLEGAL(99))` | an unknown state is not caught | at the start of `read()`, if `State.values()` lacks `state`: back to IDLE, `errors += 1`, `push_error()`, return `Intent.new()` |
+
+### Exercise 2 — `ex2_transitions.gd`
+
+On the starter, the only line is `FAIL [0] the FSM made decisions in the scenarios (it made none)`:
+exercise 1 comes first. With exercise 1 solved and `_decide()` still the stub
+(`logs/partial_ex1done_ex2_transitions_60fps.log`), every rule fails and the `first:` line under
+each shows the situation the wrong state was chosen in:
+
+```
+FAIL [3 far] farther than 150 px: APPROACH (27 decisions, 27 not allowed)
+        first: read 10, 200 px, P1 idle, P2 100 HP, cooldown 0: chose IDLE; allowed ["APPROACH"]
+FAIL [1] P1 attacking within 150 px: BLOCK, or on a failed roll the next rule (187 decisions, 187 not allowed)
+        first: read 20, 50 px, P1 kick (attacking), P2 100 HP, cooldown 0: chose IDLE; allowed ["BLOCK", "RETREAT"]
+FAIL [1] BLOCK when P1 attacks, P2 at full health: 0 of 69 = 0.00, rule 0.55 +/- 0.18
+```
+
+Read the `first:` line as a test case: the distance, P1's state, P2's health and the cooldown
+are the inputs, and `allowed` is the answer the rules give. Find which branch of your `_decide()`
+those inputs reach first.
+
+### Exercise 3 — `ex3_actions.gd`
+
+On the starter: `FAIL [0]`, as in exercise 2. With exercises 1 and 2 solved and exercise 3
+still the stub (`logs/partial_ex12done_ex3_actions_60fps.log`):
+
+| You see | It means | Fix |
+|---|---|---|
+| `FAIL [1 APPROACH] APPROACH: the action is right on 0 of 2720 reads`, then `first wrong: far, read 10 (decision): move 0.0, block false, attack ""` | `_act()` returns an empty Intent | set `it.move` toward P1 (`signf(opponent x - own x)`) |
+| `FAIL [1 BLOCK] BLOCK: the action is right on 0 of 1324 reads` | BLOCK does nothing | `it.block = true` on every read of BLOCK |
+| `FAIL [2] a KICK decision made while P2 was free (idle or walking) starts a kick that tick: 0 of 60` | the kick is never pressed | `_enter()` sets `_kick_pending`; `_act()` presses `"kick"` once and clears it |
+| `FAIL [3] BLOCK is held 20 reads before the next decision (126 BLOCKs, 126 wrong)` | BLOCK lasts one decision period | in `_enter()`, `ticks_to_decision = BLOCK_TICKS` when entering BLOCK |
+| `FAIL [6 far] far opening: P2 closes the distance, 200 -> 200 px in 240 reads` | P2 never moves | the same fix as `[1 APPROACH]` |
+
+---
+
+## Part 4 — the tryout
+
+No entries yet: the tryout has not happened. Each entry will give the date, the exercise, where
+the person got stuck, what the check printed, and their own words.
+
+## Part 5 — following the tutorial from a fresh clone
+
+No entries yet: `teach/TUTORIAL.md` is not written. Every place where following it exactly as
+written breaks will be recorded here.

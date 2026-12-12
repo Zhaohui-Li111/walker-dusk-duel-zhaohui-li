@@ -58,7 +58,7 @@ func _run() -> void:
 	for i in mini(bad.size(), 3):
 		print("        ", bad[i])
 
-	var at: int = fsm.reads
+	var at: int = spy.obs.size()     # reads the game has made (not the FSM's own count)
 	fsm.state = 99
 	print("    SETUP: CpuFsm.state = 99 after read %d (a value outside State)" % at)
 	var errors_before: int = obs[-1]["errors"] if obs.size() > 0 else 0
