@@ -718,3 +718,195 @@ Zhaohui's words, as given in chat, with Claude Code's translation. Claude Code d
 
 No point where Zhaohui overruled a reading of Claude's; the one reading that was wrong (the line's
 cause) was overturned by Claude Code's own scratch renders.
+
+---
+
+# Assignment 9 — teach one game-AI technique (finite state machine)
+
+> Automated results recorded by Claude Code, 2026-12-12. Godot 4.7.2 stable, GL Compatibility,
+> Windows 11 Home, Intel UHD Graphics (OpenGL 3.3). Source revision for every result below:
+> **`971f4a8`**, except the cost script, run at `55c8dc2` (since then `cpu_fsm.gd` gained only
+> comments, the exercise markers). All runs through `scripts/run-test.sh` (A9 wrapper; exit 1 on a
+> failed check and on `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource`), headless,
+> `--fixed-fps` as given. No log below contains any of the three. Sections marked **TO DO (human)**
+> need Zhaohui's own check and words; Claude Code did not watch the game.
+
+## Baseline (earlier suites), before and after
+
+Before: revision `b728396` (CLAUDE.md, A9 baseline). After: `971f4a8`. Earlier tests were not
+edited; the game's old `CpuController` and the tests that name it are unchanged (option B).
+
+| Test | fps | Before (`b728396`) | After (`971f4a8`) |
+|---|---|---|---|
+| `test_runner.gd` | 60 | 94 / 0 | 94 / 0 |
+| `check_props3d.gd` | 60 | 49 / 0 | 49 / 0 |
+| `test_hurt_flash.gd` | 30, 60, 144 | 69 / 0 each | 69 / 0 each |
+| `test_materials.gd` | 60 | 96 / 0 | 96 / 0 |
+| `test_hit_spark_config.gd` | 60 | 69 / 0 | 69 / 0 |
+| `test_hit_spark_state.gd` | 60 | 57 / 0 | 57 / 0 (scenario D now fights the FSM, `:9`) |
+| `test_embers_config.gd` | 60 | 85 / 0 | 85 / 0 |
+| `test_embers_state.gd` | 60 | 38 / 0 | 38 / 0 |
+| `test_pins_a7.gd` | 60 | 19 / 0 | 19 / 0 |
+| `test_lantern_readback.gd` | 60 | 47 / 0 | 47 / 0 |
+| `test_kick_readback.gd` | 60 | 52 / 0 | 52 / 0 |
+| `test_anim_states.gd` | 60 | 58 / 0 | 58 / 0 |
+| `test_kick_edges.gd` | 60 | 38 / 0 | 38 / 0 |
+
+Logs: `logs/godot_<test>_<fps>fps.log`.
+
+## Pins of the game's CPU (`test_pins_a9.gd`, 60)
+
+Committed before the FSM (`41ca84d`): 17 / 0, run twice, against the old `CpuController`. A
+mutant (`KICK_CHANCE` 0.5 → 0.6) failed 10 of 19 (`logs/godot_mutation_a9_kick_chance_60fps.log`).
+When `main.gd` switched P2 to the FSM (`48620c9`), 17 of 21 failed as predicted (pins 1–2:
+controller and behaviour); pin 3, same input → same fight, held. Re-pinned to the FSM in a
+separate commit (`764ee62`), old values kept in the file's comments. At `971f4a8`: **21 / 0.**
+
+The same 900-tick scripted segment, old CPU against the FSM (behaviour, not a pass condition
+under option B; brief predicted failure 1):
+
+| | Old `CpuController` (`41ca84d`) | `CpuFsm` (`971f4a8`) |
+|---|---|---|
+| P2 kicks / blocks / walks entered | 9 / 2 / 5 | 10 / 6 / 18 |
+| P2 kick hit / blocked | 8 / 1 | 7 / 2 |
+| End of segment | P1 K.O. (0 HP), P2 100 HP | still fighting, P1 2 HP, P2 78 HP |
+
+The FSM blocks three times as often and walks more; it is a little less lethal in this segment.
+
+## The observable rules (`test_ai_fsm.gd`, 60): 31 / 0
+
+Real loop, P1 driven only by key events (scripted or from the test's seeded generator). P2's
+FSM is wrapped in a Spy (HARNESS) that notes what P2 could see at each `read()`; the test never
+calls the decision function. 15 rounds: far opening, 4 mixed rounds at full health (seeds
+101–104), 6 at 20 HP (201–206), 2 with P1 holding block (401, 402 at 20 HP), one illegal-state
+round (301), one repeat of seed 101.
+
+| Rule (brief) | Check | Output |
+|---|---|---|
+| Round start: `IDLE`, held 10 ticks | R1 | first 10 reads IDLE, no decision, P2 x stays 420.0; first decision on read 10 |
+| Far (> 150 px) → `APPROACH` | R3 | at 200 px `APPROACH`; P2 walks in by more than 5 px in the next 10 ticks; 47 far decisions, all allowed |
+| Middle (60–150): attacking → `BLOCK` roll; retreating, idle, other → `APPROACH`; blocking + kick ready → `KICK` roll | R4, R3–R7 | 290 "middle, other" + 34 "middle, opponent retreating" decisions, all allowed; middle kick 28 / 56 = 0.50 (rule 0.50 ± 0.20) |
+| Near (< 60): chance to attack → `KICK` roll, else `RETREAT` | R5 | 134 "near, no chance" decisions allowed; near kick 67 / 110 = 0.61 (rule 0.50 ± 0.14) |
+| Opponent attacking within 150 → `BLOCK` with the block chance | R6 | 46 / 70 = 0.66 (rule 0.55 ± 0.18) |
+| Low health (< 25 HP): block 0.75, kick 0.3; cooling down and near → `RETREAT` | R7 | block 51 / 65 = 0.78 (0.75 ± 0.16); near kick 45 / 172 = 0.26 (0.30 ± 0.12); middle kick 15 / 69 = 0.22 (0.30 ± 0.17); 86 "low, cooling, near" decisions allowed |
+| Opponent leaves range: `KICK` → `APPROACH` | R3–R7 (oracle) | the "middle, opponent retreating" decisions above are `APPROACH` |
+| One decision every 10 ticks, `BLOCK` 20; no change between | R2 | 1133 decisions on schedule, 0 changes between |
+| Kick cooldown 40 | R8 | 155 `KICK`s; decisions and P2's kicks at least 40 ticks apart |
+| Each state does its action | R9 | on ticks where P2 could act (147 KICK, 46 BLOCK, 292 APPROACH, 230 RETREAT) it kicks, blocks or walks as the state says |
+| Same seed, same input → same decisions | R10 | seed 101 twice: 60 vs 60 decisions, identical |
+| Illegal state → `IDLE`, error logged, no action | R11 | back to IDLE with reason "illegal state"; error counted once; that read gives no action; decisions continue |
+| The AI writes only its `Intent` | R12 | `cpu_fsm.gd` assigns nothing on a `Fighter` (source scan) |
+
+The chance checks have wide margins (at least ± 0.12) so that a correct FSM does not fail by
+bad luck. A mutant `BLOCK_CHANCE` 0.25 was caught (R6 0.32, `logs/godot_mutation_a9_block_chance_60fps.log`),
+and `DECISION_TICKS` 5 was caught (R1, R2, `logs/godot_mutation_a9_decision_ticks_60fps.log`). A
+shift smaller than the margin cannot be caught.
+
+**Not checked:** predicted failure 2, *state chatter* (`APPROACH` ↔ `RETREAT` flips per 600 ticks
+at a fixed distance). The brief lists the check ("Checks for the predicted failures"); it was not
+written. R2 only shows that changes happen on decision ticks, not how often the state flips.
+
+## Debug view (`test_ai_debug.gd`, 60): 10 / 0
+
+F2 sent as a key event. D1 hidden at start; D2 F2 shows it, and on all 600 ticks P2's lines
+equal its FSM (state, rule, next decision, cooldown), 0 wrong; D3 P1 gets no lines; D4 `LOW HP`
+exactly while P2 is below 25 HP (60 of 120 ticks, 0 wrong); D5 F2 again hides it; D6 the same
+seed and input give identical decisions with the view on and off (54 vs 54). Mutant (the view
+zeroes the FSM's cooldown while drawing): D6 failed, 55 vs 54, first difference at decision 9
+(`KICK` with the view on, `RETREAT` off; `logs/godot_mutation_a9_view_writes_60fps.log`).
+
+## Price (`cost_ai.gd`, `scripts/run-test.sh cost_ai.gd 60 300`, three fresh processes)
+
+Empty-scene baseline, 60 warm-up and 300 timed frames, `--fixed-fps 60`, debug view off, at the
+most agents the design allows (2: P1 handed to a second FSM in this script only). Medians in µs
+per frame; logs `logs/godot_cost_ai_60fps_run{1,2,3}.log`, 21 / 0 each.
+
+| Case | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| E empty scene | 9.0 | 4.0 | 5.0 |
+| N fight, no AI | 43.0 | 43.0 | 43.0 |
+| F1 fight, P2 on a `CpuFsm` | 51.0 | 52.0 | 51.0 |
+| F2 fight, two `CpuFsm`s | 68.0 | 54.0 | 54.0 |
+| **(F2 − N) / 2, per agent** | **12.5** | **5.5** | **5.5** |
+| `read()` alone (T2, 554 calls): mean / max | 2.84 / 15 | 2.98 / 22 | 2.94 / 32 |
+
+Budget (Zhaohui, Revision 2): **500 µs per agent per frame**. Measured per agent: 5.5–12.5 µs
+(1–2.5 % of the budget); the slowest single `read()` 32 µs. 554 reads, not 600: hitstop skips the
+step. These are headless numbers on this machine; a windowed frame adds drawing the AI does not
+touch (the view is off).
+
+## Exercise checks (`teach/`), starter and solution
+
+`GODOT_PROJECT=teach/<solution|starter> scripts/run-test.sh <check>.gd 60`. The check files
+are identical in both projects (`diff -r` clean); the starter is generated from the solution
+by `teach/tools/make_starter.sh` (stubs in `teach/tools/stubs/`).
+
+| Check | Solution | Starter | Starter fails on |
+|---|---|---|---|
+| `ex1_state_structure.gd` | 9 / 0, exit 0 | 8 of 9 failed, exit 1 | `FAIL [1] the FSM starts in IDLE (got ILLEGAL(-1))` and 7 more |
+| `ex2_transitions.gd` | 9 / 0, exit 0 | 1 of 1 failed, exit 1 | `FAIL [0] the FSM made decisions in the scenarios (it made none)` |
+| `ex3_actions.gd` | 13 / 0, exit 0 | 1 of 1 failed, exit 1 | `FAIL [0] ...` (as ex2) |
+
+Every starter failure is a `FAIL` line with a `HINT`; 0 `SCRIPT ERROR`. Logs:
+`logs/solution_<check>_60fps.log`, `logs/starter_<check>_60fps.log`.
+
+ex2 and ex3 fail on the starter on their precondition (exercise 1 first). To show each fails on
+*its own* exercise, two partial starters were generated (`make_starter.sh <dir> 2 3`: exercise 1
+solved; `... 3`: exercises 1 and 2 solved) and run, at `6577031` (checks unchanged since, except
+ex1's check 6 message, below):
+
+| Project | ex1 | ex2 | ex3 |
+|---|---|---|---|
+| exercise 1 solved | 9 / 0 | 9 of 9 failed | 10 of 13 failed |
+| exercises 1 and 2 solved | 9 / 0 | 9 / 0 | 8 of 13 failed |
+
+Logs `logs/partial_ex1done_*`, `logs/partial_ex12done_*`. `git diff` of `teach/starter/ai/cpu_fsm.gd`
+against the solution touches only the four `EXERCISE` regions.
+
+## Inspect-and-revise cycles (A9)
+
+1. **A check message that would mislead a learner.** Writing DEBUGGING.md, Claude Code read
+   the starter log line `FAIL [6] the next read puts the FSM back in IDLE (got ILLEGAL(-1))`: the
+   check had set the state to 99, so `-1` was the wrong value to report. Cause: the check found
+   "the next read" with the learner's own counter `reads`, which an unfinished `read()` never
+   increases. Fix: count the reads the game made (`spy.obs.size()`); it now prints
+   `(got ILLEGAL(99))`; solution still 9 / 0 (`98bb9f8`).
+2. **An exercise check that depended on a later exercise.** On the partial starter with
+   exercises 1–2 solved, ex2 failed `FAIL [2] low health, kick cooling down, near: RETREAT
+   (0 decisions, 0 not allowed)`: the cooldown is started in `_enter()`, exercise 3. Fix: starting
+   the cooldown is given in the exercise 3 stub; ex2 then 9 / 0 (`6577031`).
+3. **A design claim the measurement did not support.** The first scenario 3 check, "below 25 HP,
+   P2 retreats more", failed on the solution: 0.34 of decisions vs 0.44 at full health, against a
+   blocking P1. The values were not tuned. The check now asserts the rule itself (blocks more
+   when attacked below 25 HP: 0.77 vs 0.64); the retreat shares are printed as a `NOTE`. Reported
+   to Zhaohui; the claim "retreating also becomes more likely" (Revision 2, answer 4) is open
+   for Zhaohui to keep, reword or back with a rule.
+4. **The debug key in play.** Zhaohui pressed F2 and nothing appeared. The game's console log
+   had no `ai_debug: on`, so the key never reached the game; after Fn+F2 it read `on`, `off`,
+   `on`. No code change; README controls note Fn (`971f4a8`, DEBUGGING.md 1.9).
+
+## What the agent got wrong (A9)
+
+All caught before a commit; details, outputs and fixes in `teach/DEBUGGING.md` Part 1:
+untyped `:=` parse errors in five files; a new `class_name` used before `--import`; a test that
+counted per-round records after clearing them (R9 "0 times"); too few samples for the middle
+kick (got 11 of 30, fixed with a new scenario, not a wider tolerance); a reference run with one
+key press fewer (D6, 4 ticks of P1 input shift); the ex2 → ex3 dependency and the ex1 message,
+above.
+
+## Human checks
+
+| Check | Result |
+|---|---|
+| **Debug view, toggled in play (HUMAN CHECK)** | Zhaohui, 2026-12-12, running game at `98bb9f8` (Fn+F2 on this laptop): "我看了，没问题" (I looked; no problems). Claude Code did not watch. |
+| **In play, every scenario, several times (HUMAN CHECK)** | **TO DO (human):** far opening, close exchange and low health, each several times: does the FSM do its job, and do the boundaries hold (movement, collision, input, the A7 animations)? |
+| **Fresh-clone walkthrough of the tutorial (HUMAN CHECK)** | **TO DO (human):** `teach/TUTORIAL.md` is not written yet. |
+| **Tryout (HUMAN CHECK)** | **TO DO (human):** not yet held. Until it is, every claim about the tutorial's effectiveness is a prediction. |
+
+## Honest limitations (A9)
+
+- The chance checks catch large shifts only (margin at least ± 0.12).
+- State chatter (predicted failure 2) has no check.
+- The cost is a headless measurement on one machine.
+- Whether the FSM reads as a fair, natural opponent is not a headless question: it waits for
+  the in-play check and the tryout.
