@@ -43,29 +43,29 @@ PASS [pin harness] main's _physics_process is on and P1 is driven by its PlayerC
     INPUT: K (kick) pressed at fight tick 820
 
 == pin 1: the controller main.gd gives P2 ==
-FAIL [pin 1] P2's controller after the round starts is CpuController (got CpuFsm)
+PASS [pin 1] P2's controller after the round starts is CpuFsm (got CpuFsm)
 
 == pin 2: one scripted round segment, 900 ticks ==
     P2 state changes (ticks since fight start, state): [[0, "idle"], [11, "walk"], [51, "kick"], [79, "idle"], [80, "walk"], [101, "block"], [121, "walk"], [147, "hurt"], [169, "idle"], [170, "walk"], [195, "kick"], [227, "idle"], [228, "walk"], [239, "block"], [259, "walk"], [269, "kick"], [301, "idle"], [302, "walk"], [333, "kick"], [361, "idle"], [362, "walk"], [393, "kick"], [425, "idle"], [426, "walk"], [447, "block"], [467, "walk"], [527, "kick"], [559, "idle"], [560, "walk"], [581, "kick"], [613, "idle"], [614, "walk"], [649, "hurt"], [671, "idle"], [672, "block"], [679, "walk"], [689, "kick"], [721, "idle"], [722, "walk"], [733, "kick"], [761, "idle"], [762, "walk"], [783, "block"], [803, "walk"], [823, "block"], [843, "walk"], [863, "kick"], [895, "idle"], [896, "walk"]]
     measured: md5 f4bed821d6c6c0a4109e8292e867956b counts { "phase at end": "fight", "P2 kicks entered": 10, "P2 blocks entered": 6, "P2 walks entered": 18, "P1 health": 2, "P2 health": 78, "P2 x": 188.52, "P2 kick whiff": 1, "P1 kick whiff": 1, "P1 punch hit": 1, "P2 kick hit": 7, "P1 kick blocked": 3, "P2 kick blocked": 2, "P1 kick hit": 1, "P1 punch blocked": 1 }
-FAIL [pin 2] P2's state-change sequence MD5 is 526c053a447407de3edf096e6d6d276e (got f4bed821d6c6c0a4109e8292e867956b)
-FAIL [pin 2] P1 health = 0 (got 2)
-FAIL [pin 2] P1 kick blocked = not pinned (got 3)
-FAIL [pin 2] P1 kick hit = not pinned (got 1)
-FAIL [pin 2] P1 kick whiff = 2 (got 1)
-FAIL [pin 2] P1 punch blocked = not pinned (got 1)
-FAIL [pin 2] P1 punch hit = not pinned (got 1)
-FAIL [pin 2] P2 blocks entered = 2 (got 6)
-FAIL [pin 2] P2 health = 100 (got 78)
-FAIL [pin 2] P2 kick blocked = 1 (got 2)
-FAIL [pin 2] P2 kick hit = 8 (got 7)
-FAIL [pin 2] P2 kick whiff = not pinned (got 1)
-FAIL [pin 2] P2 kicks entered = 9 (got 10)
-FAIL [pin 2] P2 walks entered = 5 (got 18)
-FAIL [pin 2] P2 x = 189.0 (got 188.52)
-FAIL [pin 2] phase at end = ko (got fight)
+PASS [pin 2] P2's state-change sequence MD5 is f4bed821d6c6c0a4109e8292e867956b (got f4bed821d6c6c0a4109e8292e867956b)
+PASS [pin 2] P1 health = 2 (got 2)
+PASS [pin 2] P1 kick blocked = 3 (got 3)
+PASS [pin 2] P1 kick hit = 1 (got 1)
+PASS [pin 2] P1 kick whiff = 1 (got 1)
+PASS [pin 2] P1 punch blocked = 1 (got 1)
+PASS [pin 2] P1 punch hit = 1 (got 1)
+PASS [pin 2] P2 blocks entered = 6 (got 6)
+PASS [pin 2] P2 health = 78 (got 78)
+PASS [pin 2] P2 kick blocked = 2 (got 2)
+PASS [pin 2] P2 kick hit = 7 (got 7)
+PASS [pin 2] P2 kick whiff = 1 (got 1)
+PASS [pin 2] P2 kicks entered = 10 (got 10)
+PASS [pin 2] P2 walks entered = 18 (got 18)
+PASS [pin 2] P2 x = 188.52 (got 188.52)
+PASS [pin 2] phase at end = fight (got fight)
 
 == pin 3: determinism ==
 PASS [pin 3] a fresh main with the same input gives the identical P2 state sequence (49 changes vs 49)
 PASS [pin 3] and identical counts, healths and P2 position
-21 checks, 17 failed
+21 checks, 0 failed

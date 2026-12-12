@@ -16,28 +16,37 @@ extends SceneTree
 ##      blocks and walks entered, every attack result by fighter, both healths and P2's x at the end
 ##   3  the same script in a fresh main gives the identical P2 state sequence (determinism)
 ## Values were pinned as measured by this test's first run (2026-12-12); see TEST-REPORT.md.
+##
+## Re-pinned 2026-12-12 (A9 step 2b re-pin): main.gd now gives P2 a CpuFsm (commit 48620c9).
+## Pins 1-2 below are the FSM's, measured by the run logged at 48620c9 (17 of 21 failed against
+## the old values, pin 3 held). The old CpuController values (2a, commit 41ca84d) were:
+##   controller CpuController; MD5 526c053a447407de3edf096e6d6d276e; phase ko; P2 kicks 9,
+##   blocks 2, walks 5; P1 0 HP, P2 100 HP; P2 x 189.0; P1 kick whiff 2, P1 kick interrupted 1,
+##   P2 kick hit 8, P2 kick blocked 1. (The old CPU knocked P1 out before the segment ended.)
 
 const HOLD_TICKS := 3
 const WALL_LIMIT_MS := 100000
 const SEGMENT_TICKS := 900
 
-## Pinned as measured, first run 2026-12-12, old CpuController (game revision ba57917).
-const PIN_CONTROLLER := "CpuController"
-## In this run the old CPU knocks P1 out before the segment ends (8 kick hits x 14 = 112 > 100),
-## so the record stops at the K.O.; P1's later script steps are not reached.
-const PIN_SEQ_MD5 := "526c053a447407de3edf096e6d6d276e"
+const PIN_CONTROLLER := "CpuFsm"
+## With the FSM, P1 survives the 900-tick segment on 2 HP; the round is still in the fight.
+const PIN_SEQ_MD5 := "f4bed821d6c6c0a4109e8292e867956b"
 const PIN_COUNTS := {
-	"phase at end": "ko",
-	"P2 kicks entered": 9,
-	"P2 blocks entered": 2,
-	"P2 walks entered": 5,
-	"P1 health": 0,
-	"P2 health": 100,
-	"P2 x": 189.0,
-	"P1 kick whiff": 2,
-	"P1 kick interrupted": 1,
-	"P2 kick hit": 8,
-	"P2 kick blocked": 1,
+	"phase at end": "fight",
+	"P2 kicks entered": 10,
+	"P2 blocks entered": 6,
+	"P2 walks entered": 18,
+	"P1 health": 2,
+	"P2 health": 78,
+	"P2 x": 188.52,
+	"P1 kick whiff": 1,
+	"P1 kick blocked": 3,
+	"P1 kick hit": 1,
+	"P1 punch hit": 1,
+	"P1 punch blocked": 1,
+	"P2 kick hit": 7,
+	"P2 kick blocked": 2,
+	"P2 kick whiff": 1,
 }
 
 var checks := 0
