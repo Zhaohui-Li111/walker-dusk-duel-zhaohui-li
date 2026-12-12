@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+cost_ai: Godot 4.7.2-stable (official), 60 physics ticks/s; headless dummy renderer, CPU time only
+Each case: 60 warm-up frames, then 300 measured frames; cases E N F1 F2 T2
+-- E: empty scene
+PASS [harness] E: 301 measured frames, each delta 1/60 s (--fixed-fps 60)
+PASS [harness] E: one physics tick per measured frame
+-- N: fight, no AI (both controllers null)
+    SETUP: start_fight_now(); P1 null, P2 null; AiDebug visible false
+PASS [harness] N: 301 measured frames, each delta 1/60 s (--fixed-fps 60)
+PASS [harness] N: one physics tick per measured frame
+PASS [harness] N: every measured frame is in the fight (0 not)
+PASS [harness] N: debug view off while timing
+    end of case: P1 100 HP, P2 100 HP
+-- F1: fight, P2 on a CpuFsm
+    SETUP: start_fight_now(); P1 null, P2 CpuFsm; AiDebug visible false
+PASS [harness] F1: 301 measured frames, each delta 1/60 s (--fixed-fps 60)
+PASS [harness] F1: one physics tick per measured frame
+PASS [harness] F1: every measured frame is in the fight (0 not)
+PASS [harness] F1: debug view off while timing
+    end of case: P1 30 HP, P2 100 HP
+-- F2: fight, P1 and P2 on CpuFsms (2 agents)
+    SETUP: start_fight_now(); P1 CpuFsm, P2 CpuFsm; AiDebug visible false
+PASS [harness] F2: 301 measured frames, each delta 1/60 s (--fixed-fps 60)
+PASS [harness] F2: one physics tick per measured frame
+PASS [harness] F2: every measured frame is in the fight (0 not)
+PASS [harness] F2: debug view off while timing
+    end of case: P1 58 HP, P2 58 HP
+-- T2: F2 with read() timed
+    SETUP: start_fight_now(); P1 TimedFsm(CpuFsm), P2 TimedFsm(CpuFsm); AiDebug visible false
+PASS [harness] T2: 301 measured frames, each delta 1/60 s (--fixed-fps 60)
+PASS [harness] T2: one physics tick per measured frame
+PASS [harness] T2: every measured frame is in the fight (0 not)
+PASS [harness] T2: debug view off while timing
+    end of case: P1 58 HP, P2 58 HP
+
+== results, engine µs per frame (wall - harness) ==
+    E   empty scene                                mean      5.2  median     5.0  n 301
+    N   fight, no AI (both controllers null)       mean     43.5  median    43.0  n 301
+    F1  fight, P2 on a CpuFsm                      mean     60.8  median    51.0  n 301
+    F2  fight, P1 and P2 on CpuFsms (2 agents)     mean     65.9  median    54.0  n 301
+    T2  F2 with read() timed                       mean     67.8  median    55.0  n 301
+    F1 - N (1 agent):  median +8.0 µs, mean +17.3 µs
+    F2 - N (2 agents): median +11.0 µs, mean +22.4 µs; per agent median +5.5 µs
+    read() alone (T2, 554 calls): mean 2.94 µs, median 3.0 µs, max 32 µs; per agent per frame = one read
+PASS [control] the empty scene costs less than the game (5.0 < 43.0 µs): the script is not measuring itself
+PASS [budget] per agent at 2 agents, frame-time difference: 5.5 µs <= 500 µs
+PASS [budget] the slowest single read() of 554: 32 µs <= 500 µs
+21 checks, 0 failed
