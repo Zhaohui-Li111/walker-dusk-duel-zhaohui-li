@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+A9 state chatter: Godot 4.7.2-stable (official); headless, nothing is drawn
+
+== P1 still (seed 7271, 600 fight ticks) ==
+    HARNESS: P2's controller wrapped in a Spy around CpuFsm.new(7271)
+
+== P1 holds block (seed 7272, 600 fight ticks) ==
+    HARNESS: P2's controller wrapped in a Spy around CpuFsm.new(7272)
+    INPUT: L held
+
+== P1 walks in and out (seed 7273, 600 fight ticks) ==
+    HARNESS: P2's controller wrapped in a Spy around CpuFsm.new(7273)
+    INPUT: D 30 ticks, A 30 ticks, repeated
+
+== P1 still: 600 reads, 59 decisions { "APPROACH": 30, "RETREAT": 28, "KICK": 1 }; end: phase fight, P1 86 HP, P2 100 HP ==
+    APPROACH<->RETREAT flips: 29 (distance crossed 60 px: 2; P1 / cooldown / health changed: 1; no cause: 26)
+    flips per 600 ticks: 29.0; longest run of consecutive flips: 5 decisions
+PASS [C1] P1 still: 59 decisions in the window (at least 40)
+FAIL [C2] P1 still: every APPROACH<->RETREAT flip has a cause (29 flips, 26 without)
+        reads 40 -> 50: APPROACH at 155.0 px -> RETREAT at 140.0 px, P1 idle
+        reads 50 -> 60: RETREAT at 140.0 px -> APPROACH at 151.7 px, P1 idle
+        reads 70 -> 80: APPROACH at 136.7 px -> RETREAT at 121.7 px, P1 idle
+        reads 80 -> 90: RETREAT at 121.7 px -> APPROACH at 133.3 px, P1 idle
+        reads 110 -> 120: APPROACH at 103.3 px -> RETREAT at 88.3 px, P1 idle
+
+== P1 holds block: 600 reads, 59 decisions { "APPROACH": 25, "KICK": 12, "RETREAT": 22 }; end: phase fight, P1 100 HP, P2 100 HP ==
+    APPROACH<->RETREAT flips: 17 (distance crossed 60 px: 9; P1 / cooldown / health changed: 0; no cause: 8)
+    flips per 600 ticks: 17.0; longest run of consecutive flips: 5 decisions
+PASS [C1] P1 holds block: 59 decisions in the window (at least 40)
+FAIL [C2] P1 holds block: every APPROACH<->RETREAT flip has a cause (17 flips, 8 without)
+        reads 70 -> 80: RETREAT at 140.0 px -> APPROACH at 141.2 px, P1 block
+        reads 110 -> 120: RETREAT at 126.2 px -> APPROACH at 127.3 px, P1 block
+        reads 170 -> 180: RETREAT at 69.2 px -> APPROACH at 72.6 px, P1 block
+        reads 250 -> 260: RETREAT at 73.5 px -> APPROACH at 76.9 px, P1 block
+        reads 290 -> 300: APPROACH at 62.3 px -> RETREAT at 65.7 px, P1 block
+
+== P1 walks in and out: 600 reads, 59 decisions { "APPROACH": 21, "RETREAT": 32, "KICK": 6 }; end: phase fight, P1 16 HP, P2 100 HP ==
+    APPROACH<->RETREAT flips: 15 (distance crossed 60 px: 1; P1 / cooldown / health changed: 0; no cause: 14)
+    flips per 600 ticks: 15.0; longest run of consecutive flips: 6 decisions
+PASS [C1] P1 walks in and out: 59 decisions in the window (at least 40)
+FAIL [C2] P1 walks in and out: every APPROACH<->RETREAT flip has a cause (15 flips, 14 without)
+        reads 20 -> 30: APPROACH at 153.5 px -> RETREAT at 126.2 px, P1 walk
+        reads 40 -> 50: RETREAT at 149.5 px -> APPROACH at 172.8 px, P1 walk
+        reads 80 -> 90: APPROACH at 106.8 px -> RETREAT at 79.5 px, P1 walk
+        reads 90 -> 100: RETREAT at 79.5 px -> APPROACH at 102.8 px, P1 walk
+        reads 230 -> 240: RETREAT at 100.6 px -> APPROACH at 100.0 px, P1 walk
+
+6 checks, 3 failed

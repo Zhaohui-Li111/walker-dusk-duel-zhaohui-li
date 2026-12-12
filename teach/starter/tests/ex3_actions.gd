@@ -12,7 +12,7 @@ extends "res://tests/check_base.gd"
 ##   4  two KICK decisions are at least 40 reads apart (the kick cooldown)
 ##   5  the same scenario with the same seed twice gives the same decisions and the same actions
 ##   6  the scenarios: far opening, P2 closes the distance; close exchange, P2 lands a kick on a
-##      still P1; low health, P2 retreats more than at full health
+##      still P1; low health, P2 blocks more often when attacked than at full health
 
 
 func _run() -> void:

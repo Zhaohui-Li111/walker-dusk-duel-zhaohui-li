@@ -709,3 +709,26 @@ Zhaohui's answers in chat, as given: "A RETREAT / C 中距离规则 / 1-3 同意
   the change is one line, and the test's oracle changes with it.
 - **N26 — answered (Zhaohui, in chat, 2026-12-12, as given: "Yes, RETREAT"):** near distance,
   opponent attacking, failed block roll → `RETREAT`, as built. No code or oracle change.
+
+## Revision 5 · 2026-12-12 · Low-health retreat claim dropped — Zhaohui
+
+Zhaohui's answer in chat, as given: "我觉得可以不留" ("I think it need not stay"), on Claude Code's
+report that the measurement does not support "retreating also becomes more likely" below 25 % HP
+(Revision 2, answer 4): against a blocking P1, `RETREAT` was 0.34 of decisions below 25 HP and
+0.44 at full health (`teach/solution/tests/ex3_actions.gd`, printed as a `NOTE`).
+
+- The claim is dropped. The low-health rules stay as built: block chance 0.75, kick chance 0.3,
+  rule 2 (low health, kick cooling down, near → `RETREAT`). No code, value or check changes; the
+  scenario 3 check asserts the block rate (0.77 vs 0.64).
+- Zhaohui's in-play check, in chat, as given: "我玩了，没问题" (recorded in TEST-REPORT.md).
+
+### Review notes on Revision 5 — Claude Code
+
+- **N27 — State chatter, measured [OPEN].** `godot/tests/test_ai_chatter.gd` (predicted failure 2):
+  in 600 fight ticks from the round start, P2 flips between `APPROACH` and `RETREAT` 16 times with
+  P1 still (18.1 per 600 ticks, runs of up to 5), 10 with P1 blocking, 8 with P1 pacing. Every
+  flip is the distance crossing 60 px: near and no kick → `RETREAT`, middle → `APPROACH`. The rules
+  give one line for both directions (no hysteresis), so this is the rules, not a fault; the check
+  asserts only that no flip lacks a cause. "Against a limit" (Checks for the predicted failures)
+  has no number: a limit, or a rule change such as a gap between the retreat and approach lines,
+  is Zhaohui's to decide. Nothing was tuned.

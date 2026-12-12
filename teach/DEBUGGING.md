@@ -133,7 +133,7 @@ Exit code 0 = all passed, 1 = something failed.
 - **Fix.** The numbers were not tuned (brief, implementation note). The check now tests the rule
   itself, "blocks more often when attacked below 25 HP": 0.77 vs 0.64 on the solution
   (`logs/solution_ex3_actions_60fps.log`). The retreat shares are printed as a `NOTE`, not
-  checked, and the finding goes to Zhaohui.
+  checked. Zhaohui then dropped the claim ("我觉得可以不留", brief Revision 5).
 
 ### 1.8 A check that reported the wrong value
 

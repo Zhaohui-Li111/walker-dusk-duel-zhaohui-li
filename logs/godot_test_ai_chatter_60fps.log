@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+A9 state chatter: Godot 4.7.2-stable (official); headless, nothing is drawn
+
+== P1 still (seed 7271, 600 fight ticks) ==
+    HARNESS: P2's controller wrapped in a Spy around CpuFsm.new(7271)
+
+== P1 holds block (seed 7272, 600 fight ticks) ==
+    HARNESS: P2's controller wrapped in a Spy around CpuFsm.new(7272)
+    INPUT: L held
+
+== P1 walks in and out (seed 7273, 600 fight ticks) ==
+    HARNESS: P2's controller wrapped in a Spy around CpuFsm.new(7273)
+    INPUT: D 30 ticks, A 30 ticks, repeated
+
+== P1 still: 529 reads, 52 decisions { "APPROACH": 28, "KICK": 8, "RETREAT": 16 }; end: phase ko, P1 0 HP, P2 100 HP ==
+    APPROACH<->RETREAT flips: 16 (distance crossed 60 px: 16; P1 / cooldown / health changed: 0; no cause: 0)
+    flips per 600 ticks: 18.1; longest run of consecutive flips: 5 decisions
+PASS [C1] P1 still: 52 decisions in the window (at least 40)
+PASS [C2] P1 still: every APPROACH<->RETREAT flip has a cause (16 flips, 0 without)
+
+== P1 holds block: 600 reads, 59 decisions { "APPROACH": 36, "KICK": 11, "RETREAT": 12 }; end: phase fight, P1 100 HP, P2 100 HP ==
+    APPROACH<->RETREAT flips: 10 (distance crossed 60 px: 10; P1 / cooldown / health changed: 0; no cause: 0)
+    flips per 600 ticks: 10.0; longest run of consecutive flips: 4 decisions
+PASS [C1] P1 holds block: 59 decisions in the window (at least 40)
+PASS [C2] P1 holds block: every APPROACH<->RETREAT flip has a cause (10 flips, 0 without)
+
+== P1 walks in and out: 499 reads, 49 decisions { "APPROACH": 19, "KICK": 8, "RETREAT": 22 }; end: phase ko, P1 0 HP, P2 100 HP ==
+    APPROACH<->RETREAT flips: 8 (distance crossed 60 px: 8; P1 / cooldown / health changed: 0; no cause: 0)
+    flips per 600 ticks: 9.6; longest run of consecutive flips: 2 decisions
+PASS [C1] P1 walks in and out: 49 decisions in the window (at least 40)
+PASS [C2] P1 walks in and out: every APPROACH<->RETREAT flip has a cause (8 flips, 0 without)
+
+6 checks, 0 failed
+WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

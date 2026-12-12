@@ -802,9 +802,25 @@ bad luck. A mutant `BLOCK_CHANCE` 0.25 was caught (R6 0.32, `logs/godot_mutation
 and `DECISION_TICKS` 5 was caught (R1, R2, `logs/godot_mutation_a9_decision_ticks_60fps.log`). A
 shift smaller than the margin cannot be caught.
 
-**Not checked:** predicted failure 2, *state chatter* (`APPROACH` ↔ `RETREAT` flips per 600 ticks
-at a fixed distance). The brief lists the check ("Checks for the predicted failures"); it was not
-written. R2 only shows that changes happen on decision ticks, not how often the state flips.
+**State chatter (`test_ai_chatter.gd`, 60): 6 / 0, run twice.** Predicted failure 2. Real loop,
+the game's own round start (200 px), 600 fight ticks per round, P1 by key events. A flip is two
+consecutive decisions, one `APPROACH` and the other `RETREAT`; each flip is sorted by cause.
+
+| P1 | Decisions | Flips | Distance crossed 60 px | Other cause | No cause | Flips / 600 ticks | Longest run |
+|---|---|---|---|---|---|---|---|
+| still (round ends in a K.O. at read 529) | 52 | 16 | 16 | 0 | **0** | 18.1 | 5 |
+| holds block | 59 | 10 | 10 | 0 | **0** | 10.0 | 4 |
+| walks in and out, 30 + 30 ticks (K.O. at read 499) | 49 | 8 | 8 | 0 | **0** | 9.6 | 2 |
+
+Asserted: C1, at least 40 decisions in each window; C2, no flip without a cause. Mutant (middle
+band: `RETREAT` on a coin flip, a roll no rule calls for): C2 failed, 26 and 8 flips without a
+cause, exit 1 (`logs/godot_mutation_a9_chatter_60fps.log`); restored with `git checkout`.
+
+**Finding.** Every flip is the 60 px line: near and no kick → `RETREAT`, which carries P2 into the
+middle band → `APPROACH` → near again. That back-and-forth is what the rules say: one line at
+60 px decides both ways (no hysteresis). It is not an implementation fault. Whether up to 18
+flips per 10 s, in runs of up to 5, is acceptable is a design question: the brief's check says
+"against a limit" and gives no number, so the count is printed, not asserted (brief N27, [OPEN]).
 
 ## Debug view (`test_ai_debug.gd`, 60): 10 / 0
 
@@ -879,8 +895,8 @@ against the solution touches only the four `EXERCISE` regions.
    P2 retreats more", failed on the solution: 0.34 of decisions vs 0.44 at full health, against a
    blocking P1. The values were not tuned. The check now asserts the rule itself (blocks more
    when attacked below 25 HP: 0.77 vs 0.64); the retreat shares are printed as a `NOTE`. Reported
-   to Zhaohui; the claim "retreating also becomes more likely" (Revision 2, answer 4) is open
-   for Zhaohui to keep, reword or back with a rule.
+   to Zhaohui. Zhaohui dropped the claim "retreating also becomes more likely" (Revision 2,
+   answer 4): "我觉得可以不留" (I think it need not stay; brief, Revision 5). No code change.
 4. **The debug key in play.** Zhaohui pressed F2 and nothing appeared. The game's console log
    had no `ai_debug: on`, so the key never reached the game; after Fn+F2 it read `on`, `off`,
    `on`. No code change; README controls note Fn (`971f4a8`, DEBUGGING.md 1.9).
@@ -899,14 +915,14 @@ above.
 | Check | Result |
 |---|---|
 | **Debug view, toggled in play (HUMAN CHECK)** | Zhaohui, 2026-12-12, running game at `98bb9f8` (Fn+F2 on this laptop): "我看了，没问题" (I looked; no problems). Claude Code did not watch. |
-| **In play, every scenario, several times (HUMAN CHECK)** | **TO DO (human):** far opening, close exchange and low health, each several times: does the FSM do its job, and do the boundaries hold (movement, collision, input, the A7 animations)? |
+| **In play (HUMAN CHECK)** | Zhaohui, 2026-12-12, the game window Claude Code opened at `98bb9f8` (FSM code unchanged since): "我玩了，没问题" (I played; no problems). Zhaohui's words do not say which scenarios or how many rounds; Claude Code did not watch. |
 | **Fresh-clone walkthrough of the tutorial (HUMAN CHECK)** | **TO DO (human):** `teach/TUTORIAL.md` is not written yet. |
 | **Tryout (HUMAN CHECK)** | **TO DO (human):** not yet held. Until it is, every claim about the tutorial's effectiveness is a prediction. |
 
 ## Honest limitations (A9)
 
 - The chance checks catch large shifts only (margin at least ± 0.12).
-- State chatter (predicted failure 2) has no check.
+- State chatter is checked for cause only; the number of flips has no limit yet (brief N27).
 - The cost is a headless measurement on one machine.
-- Whether the FSM reads as a fair, natural opponent is not a headless question: it waits for
-  the in-play check and the tryout.
+- Whether the FSM reads as a fair, natural opponent is not a headless question: Zhaohui's play
+  check found no problem; the tryout is still to come.
