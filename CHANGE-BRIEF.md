@@ -707,3 +707,5 @@ Zhaohui's answers in chat, as given: "A RETREAT / C 中距离规则 / 1-3 同意
   as rule 1 itself: near, opponent attacking, failed roll → `RETREAT`
   (`godot/fighter/cpu_fsm.gd`, `_decide`). If Zhaohui wants a certain block at near distance,
   the change is one line, and the test's oracle changes with it.
+- **N26 — answered (Zhaohui, in chat, 2026-12-12, as given: "Yes, RETREAT"):** near distance,
+  opponent attacking, failed block roll → `RETREAT`, as built. No code or oracle change.
