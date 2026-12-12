@@ -11,41 +11,68 @@
   fighters on the physics tick (`godot/game/main.gd:51-52`, `:64-65`) and checks hits after
   (`:67-68`); `paused` and `hitstop` skip that step (`:56-62`). P1 Akaken is the player
   (`PlayerController`), P2 Aotake the CPU (`main.gd:36-37`).
-- **Kick, from the code** (`CHANGE-BRIEF.md:28-36`): frame 0–7 startup, 8–12 active
+- **The CPU today (A9's subject):** `CpuController` (`godot/fighter/cpu_controller.gd`), a
+  `RefCounted` whose `read(f)` returns an `Intent` (`godot/fighter/intent.gd`) every physics tick and
+  re-decides every 10 ticks with one if/elif chain (`cpu_controller.gd:41-59`), seeded RNG (`:24`).
+  Attached at `main.gd:37` and per round at `main.gd:94` (seed `7270 + round_number`). A9 adds an
+  FSM controller beside it (brief "The technique", `CHANGE-BRIEF.md:61`; option B, `:521-523`): the
+  old class and its tests stay unchanged.
+- **A7 references** below cite the A7 brief at tag `a7` (`git show a7:CHANGE-BRIEF.md`).
+- **Kick, from the code** (`a7:CHANGE-BRIEF.md:28-36`): frame 0–7 startup, 8–12 active
   (`check_hit()`, `fighter.gd:164-165`), 13–27 recovery, `idle` on frame 28 (`:106-108`).
 - **Clip 1, lantern flame (cycle):** route Sprite2D + AnimationPlayer frame track
-  (`CHANGE-BRIEF.md:59`). One scene, `godot/animations/lantern_flame.tscn`: `Sprite2D`,
+  (`a7:CHANGE-BRIEF.md:59`). One scene, `godot/animations/lantern_flame.tscn`: `Sprite2D`,
   `AnimationPlayer` with `flicker`, root script that only `play()`s and `seek()`s a per-instance
   start offset; `LanternLeft`/`LanternRight` in `main.tscn` after `Embers` (`godot/game/main.tscn:24-29`).
-  Sheet `godot/art/sheets/lantern_flame.png`, 12 × 16 cells, 4 × 2 (`CHANGE-BRIEF.md:90-99`).
-- **Clip 2, kick arc (committing):** route cutout rig keyed as resource text (`CHANGE-BRIEF.md:59`):
+  Sheet `godot/art/sheets/lantern_flame.png`, 12 × 16 cells, 4 × 2 (`a7:CHANGE-BRIEF.md:90-99`).
+- **Clip 2, kick arc (committing):** route cutout rig keyed as resource text (`a7:CHANGE-BRIEF.md:59`):
   `Node2D` pivot, `Polygon2D` segments, `AnimationPlayer`, rig controller, all in
-  `godot/fighter/fighter.tscn` (`CHANGE-BRIEF.md:60`), so on P1 and P2 (`main.tscn:23`, `:28`).
+  `godot/fighter/fighter.tscn` (`a7:CHANGE-BRIEF.md:60`), so on P1 and P2 (`main.tscn:23`, `:28`).
 - **Scenes:** `main.tscn` (`Stage`, `Embers`, `P1`, `P2`, `Effects`, A6 hit sparks, `HUD`, audio,
   `:15-65`); `fighter.tscn` = `Fighter` → `Sprite2D` → `HurtFlash` (`fighter.tscn:6-13`).
-- **Tests** — repo root, only `scripts/run-test.sh <file in godot/tests/> <fps|realtime> [timeout]`
-  (`scripts/run-test.sh:2`); `GODOT` names the console build if `godot` is not on PATH (`:4-8`).
-  Always `--headless`; a number adds `--fixed-fps N` → `logs/<name>_<N>fps.log`; `realtime` adds
-  none → `logs/<name>_realtime.log` (`:10-16`). Timeout 120 s default (`:16`, exit 124). Exit 1 on
-  `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource` in the log (`:18`).
+- **Tests** — repo root, only `scripts/run-test.sh <file in <project>/tests/> <fps|realtime> [timeout]`
+  (A9 wrapper, `scripts/run-test.sh:2`). The project is `GODOT_PROJECT` (default `godot`, `:11`),
+  so one script runs the game, `teach/starter` and `teach/solution`. `GODOT` names the console
+  build if `godot` is not on PATH (`:6-8`, `:10`). Always `--headless`; a number adds
+  `--fixed-fps N`, `realtime` adds none (`:13-17`). Log: `logs/<project basename>_<test>_<tag>.log`,
+  e.g. `logs/godot_test_runner_60fps.log` (`:18`); logs named without the project prefix are from
+  the A7 and earlier wrapper. Timeout 120 s default (`:19`, exit 124). Exit 1 on `SHADER ERROR`,
+  `SCRIPT ERROR` or `Failed loading resource` in the log (`:21`).
+
+  **The game** (`godot/tests/`). A9 baseline, revision `b728396`, 2026-12-12, all exit 0:
 
   ```bash
-  scripts/run-test.sh test_runner.gd 60            # 94 / 0 (logs/test_runner_60fps.log:24)
-  scripts/run-test.sh check_props3d.gd 60          # 49 / 0 (logs/check_props3d_60fps.log:22)
-  scripts/run-test.sh test_hurt_flash.gd 30        # 69 / 0 at 30, 60, 144 (logs/test_hurt_flash_*fps.log:172)
-  scripts/run-test.sh test_materials.gd 60         # 96 / 0 (logs/test_materials_60fps.log:125)
-  scripts/run-test.sh test_hit_spark_config.gd 60  # 69 / 0 (logs/test_hit_spark_config_60fps.log:77)
-  scripts/run-test.sh test_hit_spark_state.gd 60   # 57 / 0 (logs/test_hit_spark_state_60fps.log:112)
-  scripts/run-test.sh test_embers_config.gd 60     # 85 / 0 (logs/test_embers_config_60fps.log:93)
-  scripts/run-test.sh test_embers_state.gd 60      # 38 / 0 (logs/test_embers_state_60fps.log:75)
+  scripts/run-test.sh test_runner.gd 60            # 94 / 0 (logs/godot_test_runner_60fps.log:24)
+  scripts/run-test.sh check_props3d.gd 60          # 49 / 0 (logs/godot_check_props3d_60fps.log:22)
+  scripts/run-test.sh test_hurt_flash.gd 30        # 69 / 0 at 30, 60, 144 (logs/godot_test_hurt_flash_*fps.log:172)
+  scripts/run-test.sh test_materials.gd 60         # 96 / 0 (logs/godot_test_materials_60fps.log:125)
+  scripts/run-test.sh test_hit_spark_config.gd 60  # 69 / 0 (logs/godot_test_hit_spark_config_60fps.log:77)
+  scripts/run-test.sh test_hit_spark_state.gd 60   # 57 / 0 (logs/godot_test_hit_spark_state_60fps.log:112)
+  scripts/run-test.sh test_embers_config.gd 60     # 85 / 0 (logs/godot_test_embers_config_60fps.log:93)
+  scripts/run-test.sh test_embers_state.gd 60      # 38 / 0 (logs/godot_test_embers_state_60fps.log:75)
+  scripts/run-test.sh test_pins_a7.gd 60           # 19 / 0 (logs/godot_test_pins_a7_60fps.log:44)
+  scripts/run-test.sh test_lantern_readback.gd 60  # 47 / 0 (logs/godot_test_lantern_readback_60fps.log:51)
+  scripts/run-test.sh test_kick_readback.gd 60     # 52 / 0 (logs/godot_test_kick_readback_60fps.log:56)
+  scripts/run-test.sh test_anim_states.gd 60       # 58 / 0 (logs/godot_test_anim_states_60fps.log:86)
+  scripts/run-test.sh test_kick_edges.gd 60        # 38 / 0 (logs/godot_test_kick_edges_60fps.log:54)
   scripts/run-test.sh <new_test>.gd realtime 180   # real frame clock, still headless
+  ```
+
+  **The teaching projects** (`teach/solution/tests/`, `teach/starter/tests/`; created in Step 3,
+  not yet present). The same check file exists in both. Check names are proposed at Step 3
+  (`CHANGE-BRIEF.md:663-671`). On the solution every check exits 0; on the starter every check
+  exits 1 on an assertion (a FAIL line), never on `SCRIPT ERROR`:
+
+  ```bash
+  GODOT_PROJECT=teach/solution scripts/run-test.sh <check>.gd 60   # → logs/solution_<check>_60fps.log
+  GODOT_PROJECT=teach/starter scripts/run-test.sh <check>.gd 60    # → logs/starter_<check>_60fps.log
   ```
 
   `test_runner.gd` turns physics off and calls `main.step()` itself (`godot/tests/test_runner.gd:48`);
   `test_hurt_flash.gd` keeps `_physics_process` on and presses keys with
   `Input.parse_input_event` (`godot/tests/test_hurt_flash.gd:5-6`, `:548`): the model for pins,
   state and edge tests. Run `godot --headless --path godot --import` once after cloning
-  (`README.md:105-108`).
+  (`README.md:105-108`), and the same with `--path teach/starter` and `--path teach/solution`.
 
 ## Headless facts (this machine: Windows 11, Godot 4.7.2, Git Bash)
 
@@ -71,8 +98,17 @@
   reformats or "fixes" these files. If a shader looks wrong, report it and stop.
 - Clips live as resources in `godot/animations/` or in the scene that owns them (`.tscn`/`.tres`),
   and are never built in code at runtime. Scripts only play, stop and `seek()` clips.
-- The brief's intent, phase table, cycle spec, predictions and verdicts are Zhaohui's
-  (`CHANGE-BRIEF.md:3-15`). The brief is only appended to, with dated revisions.
+- **The tutorial's prose and the learning objectives are Zhaohui's.** Agents do not edit
+  `teach/TUTORIAL.md`'s explanations or the learning objectives (`CHANGE-BRIEF.md:103`), not even
+  to fix them: report a problem and stop. The same holds for the brief's other "— Zhaohui"
+  sections (technique, learner, rules, scenarios, exercise plan, predictions, short answers,
+  revisions) and for Zhaohui's verdicts. If Zhaohui adopts an edit Claude suggested for the
+  tutorial, it is recorded in `SOURCES.md`.
+- The brief marks each section's author in its heading ("— Zhaohui" / "— Claude Code",
+  `CHANGE-BRIEF.md:14-19`). It is only appended to, with dated revisions.
+- Each A9 rule's numbers (60 / 150 px, 0.55 / 0.75 block, 0.5 / 0.3 kick, 40-tick cooldown,
+  10-tick decision, 20-tick block) are Zhaohui's initial design values: never tuned to make a test
+  pass (`CHANGE-BRIEF.md:533-534`).
 
 ## One authority
 
@@ -81,8 +117,9 @@ has one; if a change needs one, stop and say so.
 
 | Animated node | Its one writer |
 |---|---|
-| Lantern `Sprite2D.frame` (each instance) | that lantern's `AnimationPlayer` (`CHANGE-BRIEF.md:61`) |
-| Arc `Pivot` and its `Polygon2D` segments (each fighter) | that fighter's rig `AnimationPlayer`, positioned by the rig controller's `seek()` (`CHANGE-BRIEF.md:61`, `:162`) |
+| A fighter's `Intent` (what its controller wants this tick) | that fighter's one `controller` (`PlayerController`, `CpuController`, the A9 FSM, or a test's scripted controller); the AI reads `Fighter` state and returns an `Intent`, and writes nothing else |
+| Lantern `Sprite2D.frame` (each instance) | that lantern's `AnimationPlayer` (`a7:CHANGE-BRIEF.md:61`) |
+| Arc `Pivot` and its `Polygon2D` segments (each fighter) | that fighter's rig `AnimationPlayer`, positioned by the rig controller's `seek()` (`a7:CHANGE-BRIEF.md:61`, `:162`) |
 | `KickRig` `position` and `scale` (hip pivot, size, facing) | `KickRig`'s own script, `godot/fighter/kick_rig.gd` (`_fit()`, `_physics_process`); no clip keys it |
 | Fighter `Sprite2D` (`texture`, `flip_h`, `offset`) | `fighter.gd` `_update_sprite()` (`fighter.gd:286-291`); no clip keys it |
 | Fighter `Sprite2D.material` / `hurt_amount` | `HurtFlash` (`godot/fighter/hurt_flash.gd:21`, `:28`) |
@@ -93,9 +130,9 @@ has one; if a change needs one, stop and say so.
   `Animation.loop_mode` (`LOOP_NONE`, `LOOP_LINEAR`), `Animation.step`, `Animation.length`,
   `AnimationPlayer.speed_scale`, `current_animation`, `callback_mode_process`
   (`ANIMATION_CALLBACK_MODE_PROCESS_IDLE` / `_PHYSICS` / `_MANUAL`), `Animation.UPDATE_DISCRETE`.
-  Never Godot 3 names: a boolean `loop` (absent, `CHANGE-BRIEF.md:47-48`), `playback_speed`
+  Never Godot 3 names: a boolean `loop` (absent, `a7:CHANGE-BRIEF.md:47-48`), `playback_speed`
   (absent), `AnimatedSprite`, `frames` or a settable `playing`.
-- Confirmed by the 2026-11-22 probes (`CHANGE-BRIEF.md:44-48`; review probe): `Animation` has
+- Confirmed by the 2026-11-22 probes (`a7:CHANGE-BRIEF.md:44-48`; review probe): `Animation` has
   `loop_mode`, `step`, `length`, `value_track_get_update_mode`; `AnimationPlayer` has
   `speed_scale`, `current_animation`, `callback_mode_process`; `ANIMATION_CALLBACK_MODE_PROCESS_MANUAL`
   = 2, and on it `seek(t, true)` applies keys within the call and the player never advances itself.
@@ -111,8 +148,14 @@ has one; if a change needs one, stop and say so.
   `stage.gd`, `art/env/bg.png`, sprite images, `data/poses.json`.
 - The sheet as committed (`godot/art/sheets/lantern_flame.png`) and its generator.
 - Existing tests and their counts (new checks go in new files); project settings and renderer.
+- A7 work: the lantern and kick-arc clips, `kick_rig.gd`, `lantern_flame.tscn`.
+- A9: the old `CpuController` and the tests that name it (option B). The FSM is a new controller;
+  `main.gd` changes only in which controller it gives P2 (and the debug toggle's wiring, once
+  approved).
+- `teach/starter/` never receives solution code to make a check pass; a check that passes on the
+  starter is a broken check.
 
 ## Unconfirmed
 
-- `blender/prop_taiko.blend` has an uncommitted change from before A5; never commit it with A7.
-- There is no `AGENTS.md` at the repository root (checked 2026-11-22), so none is imported.
+- `blender/prop_taiko.blend` has an uncommitted change from before A5; never commit it with A9.
+- There is no `AGENTS.md` at the repository root (checked 2026-12-12), so none is imported.
