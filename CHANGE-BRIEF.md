@@ -732,3 +732,20 @@ report that the measurement does not support "retreating also becomes more likel
   asserts only that no flip lacks a cause. "Against a limit" (Checks for the predicted failures)
   has no number: a limit, or a rule change such as a gap between the retreat and approach lines,
   is Zhaohui's to decide. Nothing was tuned.
+
+## Revision 6 · 2026-12-12 · Chatter limit — Zhaohui
+
+Zhaohui's answer in chat, as given: "1. 3次" ("3 times"), on N27's question of a limit for
+`APPROACH` ↔ `RETREAT` flips per 600 ticks.
+
+- **Limit: at most 3 flips per 600 fight ticks.** Asserted as C3 in `godot/tests/test_ai_chatter.gd`.
+
+### Review notes on Revision 6 — Claude Code
+
+- **N28 — The FSM as built fails the limit [OPEN].** C3 fails in all three scenarios: 18.1,
+  10.0 and 9.6 flips per 600 ticks (P1 still, blocking, pacing). C2 still passes: every flip is
+  the 60 px line, as the rules say. The check was not weakened and no value was tuned (brief,
+  implementation note). Meeting the limit needs a rule change, which is Zhaohui's to make: for
+  example a gap between the line where P2 starts retreating and the line where it starts
+  approaching, or holding `RETREAT` for longer than one decision. Until then the failure stands
+  and TEST-REPORT.md records it.

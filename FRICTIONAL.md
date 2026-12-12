@@ -1367,3 +1367,72 @@ exact commits are those in this repository's Git history.
   (`00bea31`). Claude Code checked the file, hash, format and that `godot/` was unchanged.
 - Zhaohui watched the whole export and said: "看完了，没问题，可以用" ("watched it, no problems,
   it can be used").
+
+# Assignment 9 — teach one game-AI technique (finite state machine)
+
+> Entries marked "recorded by Claude Code" are a factual record of what happened in the session,
+> with commits; they are not Zhaohui's experience. Zhaohui's own account is still to come, in
+> their words.
+
+## 2026-12-12 — The brief (recorded by Claude Code)
+
+- Zhaohui answered Claude Code's question list in Chinese; Claude Code translated it, kept the
+  original, and added project facts measured by a temporary probe (kick reach 72.18 px, round
+  start 200 px). Three stray website names in the paste were noted, not kept in the text.
+  `b728396`.
+- Authorship marks: Zhaohui objected to Claude Code's additions being labelled "(Claude Code)"
+  inline ("不要标成claude code"), then chose labels by section heading ("按章节标吧"). Every
+  heading now names its author; Claude Code's comments are numbered review notes.
+- Asked whether the answers were written with another AI, Zhaohui answered "自己写的，你每次问我让助教都以为是AI写的"
+  ("I wrote it myself; every time you ask, the TAs think it was written by AI"). Claude Code does
+  not ask again in A9.
+- Zhaohui's editor reformatted the brief and merged one line of the Chinese original into the
+  line above; restored on request ("恢复那一行"): `ba57917`.
+- Open items answered over Revisions 2–6 (values, option B, budget, N15–N19, N25, N26, the
+  chatter limit, the dropped retreat claim). Nothing was tuned to make a test pass.
+
+## 2026-12-12 — Steps 1–2: CLAUDE.md, pins, the FSM, the view, the cost (recorded by Claude Code)
+
+- CLAUDE.md draft `2b77fb5`, accepted unchanged by Zhaohui `ed2eef9`.
+- Pins of the old CPU before the FSM, `41ca84d`; the FSM, `48620c9` (pins failed as predicted);
+  re-pin in its own commit, `764ee62` (Zhaohui: "分两次提交").
+- Harness failures, not FSM failures, each fixed and recorded in `teach/DEBUGGING.md` Part 1:
+  untyped `:=` parse errors; a new `class_name` before `--import`; a test that read tick records
+  after clearing them (R9 "0 times"); too few middle-kick samples, fixed with a new scenario, not
+  a wider tolerance; a reference run with one key press fewer (D6).
+- Debug view `3efb96b`; cost `55c8dc2` (5.5–12.5 µs per agent against 500 µs).
+
+## 2026-12-12 — Step 3: the teaching projects (recorded by Claude Code)
+
+- `teach/solution` and the generated `teach/starter`, three checks: `6577031`. The starter fails
+  every check on an assertion, never on `SCRIPT ERROR`.
+- Two faults found by running partial starters: ex2 depended on exercise 3 (the cooldown), so the
+  cooldown start became given; and the first scenario 3 check ("retreats more at low health")
+  failed on the solution, 0.34 vs 0.44. Not tuned: the check was changed to the block rate and
+  the claim went to Zhaohui, who dropped it ("我觉得可以不留", Revision 5).
+- Writing DEBUGGING.md, Claude Code found ex1 check 6 reporting the wrong value on the starter
+  (`ILLEGAL(-1)` instead of 99): `98bb9f8`.
+
+## 2026-12-12 — In play (recorded by Claude Code)
+
+- Claude Code opened the game; Zhaohui pressed F2 and nothing appeared. The game log had no
+  `ai_debug: on`; Fn+F2 worked (`on`, `off`, `on`). README and DEBUGGING 1.9: `971f4a8`.
+- Zhaohui's human checks, as given: the debug view "我看了，没问题"; play "我玩了，没问题".
+  Claude Code did not watch.
+
+## 2026-12-12 — State chatter (recorded by Claude Code)
+
+- Zhaohui asked for the chatter check ("Write it"). Every `APPROACH` ↔ `RETREAT` flip was the
+  60 px line, as the rules say (`cc16d78`). Zhaohui set the limit at 3 per 600 ticks ("1. 3次",
+  Revision 6); the FSM as built gives 9.6–18.1, so the check fails. Left failing; a rule change
+  is Zhaohui's (N28).
+
+## 2026-12-12 — What Claude Code declined (recorded by Claude Code)
+
+- Asked to write the remaining items ("剩下两项你写吧"), Claude Code wrote REPORT.md, SOURCES,
+  this record and the README section, and declined `teach/TUTORIAL.md` (the handout says the
+  student writes it) and the fresh-clone walkthrough and tryout (they need a person).
+
+## Zhaohui's own account (A9)
+
+**TO DO (Zhaohui, in Zhaohui's words).**

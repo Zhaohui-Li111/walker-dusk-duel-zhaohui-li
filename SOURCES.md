@@ -160,6 +160,52 @@ expired sign-in (`sessions/a7/`), so every A7 agent step ran in the desktop sess
     the read-backs, the state, edge and mutation runs, the preview, the strip readings, the r1
     proposal and prediction, TEST-REPORT, README, these notes and the FRICTIONAL factual record.
 
+## Assignment 9: the FSM CPU, the teaching projects, tools and who did what
+
+**Assets:** none new. `teach/solution` and `teach/starter` are greybox: fighters, ground and
+hit boxes are drawn rectangles, text uses the engine's default font (`ThemeDB.fallback_font`,
+shipped with Godot 4.7.2); no image, sound or font file is in `teach/`. No generative model made
+anything for A9. The game itself is unchanged apart from its CPU (`main.gd:37`, `:94`) and the
+debug view.
+
+**Code reused inside this repository:** `teach/solution/ai/cpu_fsm.gd` and `ai/ai_debug.gd` are
+copies of `godot/fighter/cpu_fsm.gd` and `godot/game/ai_debug.gd`; `fighter/intent.gd` and
+`player_controller.gd` are copies of the game's; `ai/cpu_if_else.gd` is the game's
+`CpuController` renamed `CpuIfElse` for comparison; `fighter/fighter.gd` is a greybox rewrite of the
+game's fighter with the same states, frame data and interface. No outside code.
+
+**References consulted:** none outside the repository and the Godot 4.7.2 engine itself. The
+tutorial does not describe how any commercial game uses an FSM.
+
+**Tools:** Godot 4.7.2 stable (Compatibility); Claude Code 2.1.311 (Opus 5.5) in the desktop
+app, one interactive session (no `claude -p` run in A9); `scripts/run-test.sh`, the A9 wrapper
+(`GODOT_PROJECT`, log names with the project prefix).
+
+**Licence of `teach/`:** MIT (`teach/LICENSE`, a copy of the repository's `LICENSE`), chosen by
+Zhaohui on Claude Code's proposal.
+
+**Who did what in A9:**
+- **Zhaohui Li:**
+  - Chose the technique (finite state machine) and wrote, in Chinese, the technique, learner,
+    learning objectives, observable rules, scenarios, exercise plan, predicted learner challenges
+    and implementation failures, short answers and design advice (translated by Claude Code,
+    originals kept in the brief's appendix; "自己写的").
+  - Answered every open item: thresholds, middle and near rules, low-health values, priority,
+    cooldown and chances, option B, the 0.5 ms budget, the illegal-state behaviour, the
+    objective–exercise map (Revisions 2–4), N15, N17–N19, N25, N26, the chatter limit of 3
+    (Revision 6), and dropped the low-health retreat claim (Revision 5).
+  - Approved each step's plan and each commit; found that F2 needs Fn on the laptop; did the
+    debug-view and in-play human checks ("我看了，没问题", "我玩了，没问题").
+  - Still to do: `teach/TUTORIAL.md`, the fresh-clone walkthrough, the tryout, the film.
+- **Claude Code (Opus 5.5):**
+  - The brief's project facts, structure, translations and review notes N1–N28; CLAUDE.md.
+  - `cpu_fsm.gd`, the two-line `main.gd` change, `ai_debug.gd` and the F2 binding.
+  - Tests: `test_pins_a9.gd`, `test_ai_fsm.gd`, `test_ai_debug.gd`, `test_ai_chatter.gd`,
+    `cost_ai.gd`, and the mutant runs.
+  - `teach/`: both projects, the three checks, `tools/make_starter.sh` and its stubs,
+    DEBUGGING.md and REPORT.md.
+  - The A9 sections of TEST-REPORT, README, these notes and the FRICTIONAL factual record.
+
 ## References consulted (not copied)
 
 - GDQuest, godot-4-hitbox-hurtbox demo: https://github.com/gdquest-demos/godot-4-hitbox-hurtbox

@@ -17,14 +17,15 @@ extends SceneTree
 ##   C2  no flip without a cause: same side of 60 px, same P1 state, same kick readiness, same
 ##       health band, and yet the state flipped. Under the rules that cannot happen; an FSM that
 ##       re-decides every tick, rolls where no rule rolls, or reads a changing value would.
-## The number of flips per window and the longest run of consecutive flips are printed, not
-## asserted: the brief asks for a limit ("against a limit") and gives none. [OPEN] for Zhaohui.
+##   C3  at most MAX_FLIPS (3) APPROACH<->RETREAT flips per 600 fight ticks, counted over the whole
+##       window (Zhaohui, brief Revision 6). The longest run of consecutive flips is printed.
 
 const HOLD_TICKS := 3
 const WALL_LIMIT_MS := 100000
 const WINDOW := 600
 const NEAR := 60.0
 const MIN_DECISIONS := 40
+const MAX_FLIPS := 3              # per 600 fight ticks; Zhaohui's limit (brief Revision 6, N27)
 
 var checks := 0
 var failures := 0
@@ -142,6 +143,8 @@ func report(r: Dictionary) -> void:
 	print("    flips per 600 ticks: %.1f; longest run of consecutive flips: %d decisions" % [flips * 600.0 / maxi(obs.size(), 1), longest])
 	check(d.size() >= MIN_DECISIONS, "C1", "%s: %d decisions in the window (at least %d)" % [r["title"], d.size(), MIN_DECISIONS])
 	check(d.size() >= MIN_DECISIONS and no_cause.is_empty(), "C2", "%s: every APPROACH<->RETREAT flip has a cause (%d flips, %d without)" % [r["title"], flips, no_cause.size()])
+	var per600 := flips * 600.0 / maxi(obs.size(), 1)
+	check(d.size() >= MIN_DECISIONS and per600 <= MAX_FLIPS, "C3", "%s: at most %d APPROACH<->RETREAT flips per 600 ticks (got %d in %d reads = %.1f per 600)" % [r["title"], MAX_FLIPS, flips, obs.size(), per600])
 	for s in no_cause.slice(0, 5):
 		print("        ", s)
 

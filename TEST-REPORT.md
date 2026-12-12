@@ -802,7 +802,7 @@ bad luck. A mutant `BLOCK_CHANCE` 0.25 was caught (R6 0.32, `logs/godot_mutation
 and `DECISION_TICKS` 5 was caught (R1, R2, `logs/godot_mutation_a9_decision_ticks_60fps.log`). A
 shift smaller than the margin cannot be caught.
 
-**State chatter (`test_ai_chatter.gd`, 60): 6 / 0, run twice.** Predicted failure 2. Real loop,
+**State chatter (`test_ai_chatter.gd`, 60): 9 / 3 (9 checks, 3 failed), exit 1 — FAILS Zhaohui's limit.** Predicted failure 2. Real loop,
 the game's own round start (200 px), 600 fight ticks per round, P1 by key events. A flip is two
 consecutive decisions, one `APPROACH` and the other `RETREAT`; each flip is sorted by cause.
 
@@ -812,15 +812,17 @@ consecutive decisions, one `APPROACH` and the other `RETREAT`; each flip is sort
 | holds block | 59 | 10 | 10 | 0 | **0** | 10.0 | 4 |
 | walks in and out, 30 + 30 ticks (K.O. at read 499) | 49 | 8 | 8 | 0 | **0** | 9.6 | 2 |
 
-Asserted: C1, at least 40 decisions in each window; C2, no flip without a cause. Mutant (middle
+Asserted: C1, at least 40 decisions in each window (PASS ×3); C2, no flip without a cause (PASS ×3); C3, at most 3 flips per 600 ticks (Zhaohui, brief Revision 6): **FAIL ×3**. Mutant (middle
 band: `RETREAT` on a coin flip, a roll no rule calls for): C2 failed, 26 and 8 flips without a
 cause, exit 1 (`logs/godot_mutation_a9_chatter_60fps.log`); restored with `git checkout`.
 
 **Finding.** Every flip is the 60 px line: near and no kick → `RETREAT`, which carries P2 into the
 middle band → `APPROACH` → near again. That back-and-forth is what the rules say: one line at
-60 px decides both ways (no hysteresis). It is not an implementation fault. Whether up to 18
-flips per 10 s, in runs of up to 5, is acceptable is a design question: the brief's check says
-"against a limit" and gives no number, so the count is printed, not asserted (brief N27, [OPEN]).
+60 px decides both ways (no hysteresis). The code does what the rules say (C2); the rules as
+written do not meet Zhaohui's limit of 3 flips per 600 ticks (C3: 18.1, 10.0, 9.6). Predicted
+failure 2 happened. The check was not weakened and no value was tuned; meeting the limit needs a
+rule change, Zhaohui's to make (brief N28, [OPEN]). First recorded without a limit (6 / 0, twice,
+`cc16d78`); the limit was added after Zhaohui set it.
 
 ## Debug view (`test_ai_debug.gd`, 60): 10 / 0
 
@@ -922,7 +924,7 @@ above.
 ## Honest limitations (A9)
 
 - The chance checks catch large shifts only (margin at least ± 0.12).
-- State chatter is checked for cause only; the number of flips has no limit yet (brief N27).
+- State chatter fails Zhaohui's limit (18.1 flips per 600 ticks against 3): a rule change is pending (brief N28).
 - The cost is a headless measurement on one machine.
 - Whether the FSM reads as a fair, natural opponent is not a headless question: Zhaohui's play
   check found no problem; the tryout is still to come.

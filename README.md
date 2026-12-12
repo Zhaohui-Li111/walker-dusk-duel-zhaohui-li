@@ -351,6 +351,89 @@ godot --path godot res://previews/kick_arc_preview.tscn --write-movie "$PWD/capt
   - **Film source and evidence:** [youtube/claude-liam-walker-dusk-duel-zhaohui-li-a7-gamedev/](youtube/claude-liam-walker-dusk-duel-zhaohui-li-a7-gamedev/)
     (start with BUILD-LOG.md, FACTCHECK.md and _qc/REPORT.md).
 
+## Assignment 9: a finite state machine CPU, and a tutorial project
+
+The CPU opponent Aotake (P2) is now a finite state machine, `godot/fighter/cpu_fsm.gd`
+(`CpuFsm`), the first implementation stage of the A8 pitch's AI-opponent feature. Five states
+(`IDLE`, `APPROACH`, `RETREAT`, `BLOCK`, `KICK`), one decision every 10 physics ticks (`BLOCK`
+held 20), Zhaohui's rules in priority order (opponent attacking → low health → distance →
+cooldown), a seeded generator, and nothing written but the `Intent` it returns. `main.gd`
+changes only which controller P2 gets; the old if/elif `CpuController` and its tests are
+unchanged.
+
+- **Debug view:** **F2** (Fn+F2 on many laptops) shows, above P2, the state and the rule that
+  chose it, ticks to the next decision, the kick cooldown and `LOW HP`, with the 60 / 150 px lines
+  on the ground. Off at start; it only reads.
+- **Teaching material, in [teach/](teach/):** two standalone greybox Godot projects,
+  `teach/starter` (generated from the solution by `teach/tools/make_starter.sh`) and
+  `teach/solution`, three exercises with checks, [DEBUGGING.md](teach/DEBUGGING.md),
+  [REPORT.md](teach/REPORT.md), MIT licence ([teach/LICENSE](teach/LICENSE)). `teach/TUTORIAL.md`
+  is Zhaohui's and still to come.
+- **Documents:** [CHANGE-BRIEF.md](CHANGE-BRIEF.md) (A9, Revisions 2–6) · [CLAUDE.md](CLAUDE.md) ·
+  [TEST-REPORT.md](TEST-REPORT.md) (Assignment 9) · [FRICTIONAL.md](FRICTIONAL.md) ·
+  [SOURCES.md](SOURCES.md).
+
+Run once after cloning, for each project:
+
+```bash
+godot --headless --path godot --import
+```
+
+```bash
+godot --headless --path teach/starter --import
+```
+
+```bash
+godot --headless --path teach/solution --import
+```
+
+The A9 game checks (set `GODOT` to the console build if `godot` is not on PATH):
+
+```bash
+./scripts/run-test.sh test_pins_a9.gd 60
+```
+
+```bash
+./scripts/run-test.sh test_ai_fsm.gd 60
+```
+
+```bash
+./scripts/run-test.sh test_ai_debug.gd 60
+```
+
+```bash
+./scripts/run-test.sh test_ai_chatter.gd 60
+```
+
+```bash
+./scripts/run-test.sh cost_ai.gd 60 300
+```
+
+Expected: 21 / 0, 31 / 0, 10 / 0, **9 checks with 3 failed** (see limitations), 21 / 0. The
+earlier suites keep their counts. An exercise check, on the starter (fails on an assertion until
+the exercise is done) or on the solution (passes):
+
+```bash
+GODOT_PROJECT=teach/starter ./scripts/run-test.sh ex1_state_structure.gd 60
+```
+
+```bash
+GODOT_PROJECT=teach/solution ./scripts/run-test.sh ex1_state_structure.gd 60
+```
+
+The same for `ex2_transitions.gd` and `ex3_actions.gd`. Open either project in the editor and run
+it to play the three scenarios (keys 1 / 2 / 3, R restart, F2 the AI view).
+
+- **A9 known limitations:**
+  - State chatter: P2 flips between `APPROACH` and `RETREAT` at the 60 px line 9.6–18.1 times
+    per 600 ticks, against Zhaohui's limit of 3; `test_ai_chatter.gd` fails on it. The code
+    follows the rules; meeting the limit needs a rule change (brief N28).
+  - A kick chosen at 73–150 px against a blocking opponent cannot land (kick reach 72.18 px).
+  - The chance checks catch large shifts only (margin at least ± 0.12).
+  - The cost (5.5–12.5 µs per agent, budget 500 µs) is headless, on one machine.
+  - No tryout yet: claims about the tutorial's effect on learners are predictions.
+- **A9 film:** to come.
+
 ## Final film
 
 **"Dusk Duel, Generated"**: a Brutalist explainer made with the `godot-gamedev` skill in walker
