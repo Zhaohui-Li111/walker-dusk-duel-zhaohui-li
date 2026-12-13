@@ -927,7 +927,7 @@ Zhaohui changed the rule after the chatter check failed (brief Revision 7): retr
 approach outside 70 px, and in the buffer between them keep the last movement state (a kick
 roll still applies when the kick is ready). `cpu_fsm.gd`, the debug view (50 / 70 / 150 px lines)
 and both oracles (`test_ai_fsm.gd`, `ex2_transitions.gd`) follow it; the solution's copies are
-byte-identical to the game's. Readings in the build for Zhaohui to confirm: brief N29.
+byte-identical to the game's. Readings in the build: brief N29, confirmed by Zhaohui ("N29 三处都同意").
 
 | Check | Before Revision 7 | After |
 |---|---|---|

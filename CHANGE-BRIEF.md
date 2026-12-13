@@ -776,3 +776,7 @@ if the kick is ready, still roll the kick chance).
 - **N30 — What changes with it.** The exercise 2 oracle and `test_ai_fsm.gd`'s oracle follow the
   new rule; the pins of the game's CPU change and are re-pinned in their own commit; the debug
   view draws the 50 and 70 px lines. The exercise checks stay as they are otherwise.
+- **N29 — answered (Zhaohui, in chat, 2026-12-12, as given: "N29 三处都同意"):** all three readings
+  confirmed as built: rule 2 uses the retreat line (< 50 px); the last movement state is the most
+  recent `APPROACH` or `RETREAT` decision in the round, `APPROACH` if none; rule 1 is handled first
+  in the buffer. No code or oracle change.

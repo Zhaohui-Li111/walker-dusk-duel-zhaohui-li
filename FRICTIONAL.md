@@ -1439,8 +1439,8 @@ exact commits are those in this repository's Git history.
   (failing log kept, `logs/godot_test_pins_a9_60fps_r7_before_repin.log`).
 - The cost run was noisy (the game window had been left open). One run in six had a single
   `read()` of 1585 µs, over the budget; recorded as a failure, cause not established.
-- Three readings in the build await Zhaohui (N29); the debug-view and play checks predate the
-  change.
+- Zhaohui confirmed the three readings in the build ("N29 三处都同意"). The debug-view and play
+  checks predate the change.
 
 ## 2026-12-12 — What Claude Code declined (recorded by Claude Code)
 
