@@ -14,7 +14,7 @@ extends RefCounted
 ##   BLOCK     hold block
 ##   KICK      press kick once, on the decision tick that enters KICK
 ##
-## Transition rules, in priority order (CHANGE-BRIEF.md, Revisions 2-4 and 7; distances are origin
+## Transition rules, in priority order (CHANGE-BRIEF.md, Revisions 2-4, 7 and 8; distances are origin
 ## to origin, in px):
 ##   1  opponent attacking, within FAR (150): BLOCK with the block chance, else fall through
 ##   2  own health low (< 25 %), kick cooling down, near (< 30): RETREAT

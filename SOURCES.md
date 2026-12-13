@@ -199,7 +199,9 @@ Zhaohui on Claude Code's proposal.
   - Approved each step's plan and each commit; found that F2 needs Fn on the laptop; did the
     debug-view and in-play human checks ("我看了，没问题", "我玩了，没问题"; on the 30 / 90 px
     rule, "两样都没问题").
-  - Still to do: `teach/TUTORIAL.md`, the fresh-clone walkthrough, the tryout, the film.
+  - Wrote `teach/TUTORIAL.md` in Chinese (`teach/TUTORIAL.zh.md`, as written; English translation
+    by Claude Code) and adopted all seven of Claude Code's review edits, E1–E7 below.
+  - Still to do: the fresh-clone walkthrough, the tryout, the film.
 - **Claude Code (Opus 5.5):**
   - The brief's project facts, structure, translations and review notes N1–N33; the four
     candidate measurements for Revision 8; CLAUDE.md.
@@ -207,8 +209,28 @@ Zhaohui on Claude Code's proposal.
   - Tests: `test_pins_a9.gd`, `test_ai_fsm.gd`, `test_ai_debug.gd`, `test_ai_chatter.gd`,
     `cost_ai.gd`, and the mutant runs.
   - `teach/`: both projects, the three checks, `tools/make_starter.sh` and its stubs,
-    DEBUGGING.md and REPORT.md.
-  - The A9 sections of TEST-REPORT, README, these notes and the FRICTIONAL factual record.
+    DEBUGGING.md and REPORT.md; `TUTORIAL-CHECKLIST.md` (what the tutorial needs and the facts it
+    can cite, no tutorial prose) and the blank `TRYOUT-RECORD.md`.
+  - The A9 sections of TEST-REPORT (including the machine part of the fresh-clone run), README,
+    these notes, the FRICTIONAL factual record, and the draft SUBMISSION.md (A7's note kept as
+    SUBMISSION-A7.md).
+
+## Tutorial edits Claude Code suggested and Zhaohui adopted (A9, 2026-12-12)
+
+Zhaohui's answer, as given: "这 7 处我都采纳" ("I adopt all 7"). Each is marked in both
+`teach/TUTORIAL.md` and `teach/TUTORIAL.zh.md` between `<!-- En … -->` and `<!-- /En -->`.
+
+- **E1** Exercise 1: `read()` is the update function; what it does each call (count, cooldown,
+  decision every 10 calls, illegal state). Replaces two bullets that treated them as two things.
+- **E2** Exercise 1: the two regions, `EXERCISE 1a` and `EXERCISE 1b`.
+- **E3** Exercise 2: the rules with their distances (30 / 90 / 150 px), chances (0.55 / 0.75
+  block, 0.5 / 0.3 kick), cooldown (40) and timing (10, 20); "keep the last movement state" only
+  in the 30–90 px buffer; a pointer to the rules at the top of `cpu_fsm.gd`.
+- **E4** The diagram: fenced as Mermaid; "KICK → IDLE : round ends" removed (no such transition in
+  the code); one sentence on when the AI is in `IDLE`.
+- **E5** Before the first check: Git Bash, `GODOT`, and the one-time import of the starter.
+- **E6** The five learning objectives, copied word for word from the brief (Zhaohui's text).
+- **E7** The challenge may change code outside the exercise regions.
 
 ## References consulted (not copied)
 
