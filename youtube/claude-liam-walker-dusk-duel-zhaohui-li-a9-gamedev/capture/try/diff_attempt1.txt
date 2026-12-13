@@ -1,0 +1,30 @@
+--- transcript/cpu_fsm_starter.gd	2026-12-12 21:02:05.576900500 -0500
++++ transcript/cpu_fsm_attempt1.gd	2026-12-12 21:02:05.805825300 -0500
+@@ -49,7 +49,7 @@
+ var rng := RandomNumberGenerator.new()
+ # >>> EXERCISE 1a: the state the FSM starts in
+ # TODO exercise 1: -1 is not a State. Which state should the machine be in before its first tick?
+-var state: int = -1
++var state: int = State.IDLE
+ # <<< EXERCISE 1a
+ var reason := "round start"        # the rule that chose the current state
+ var ticks_to_decision := DECISION_TICKS
+@@ -73,7 +73,17 @@
+ ##   - otherwise, when `ticks_to_decision` has reached 0, call _decide(f); count
+ ##     `ticks_to_decision` down by one; and return the current state's action, _act(f).
+ func read(f: Fighter) -> Intent:
+-	return Intent.new()
++	reads += 1
++	cooldown = maxi(cooldown - 1, 0)
++	if not State.values().has(state):
++		errors += 1
++		push_error("CpuFsm: illegal state %s; back to IDLE" % [state])
++		state = State.IDLE
++		return Intent.new()
++	ticks_to_decision -= 1
++	if ticks_to_decision <= 0:
++		_decide(f)
++	return _act(f)
+ # <<< EXERCISE 1b
+ 
+ 

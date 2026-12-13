@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "game": "walker-dusk-duel",
+  "implemented_features": 7,
+  "planned_features": 0,
+  "evidence_intervals": 9,
+  "captures": {
+    "a9-play": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 48.433333
+    }
+  },
+  "scope": "Structural/media evidence only; visual truth, inventory completeness, native render provenance and final-film QC still require review."
+}

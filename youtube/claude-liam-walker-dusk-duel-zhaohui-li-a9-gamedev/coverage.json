@@ -1,0 +1,147 @@
+{
+ "schema_version": 1,
+ "game": {
+  "name": "walker-dusk-duel",
+  "build_id": "f72b6e0cc3147d595a9e8e288a6bcd091ee27748a6a16b42bb70b00166d749ed",
+  "build_id_method": "sha256 of `git ls-tree -r 195f8eb godot` output"
+ },
+ "captures": {
+  "a9-play": {
+   "path": "capture/a9_play.avi",
+   "sha256": "53a9b406d5e9cbc87ee17fec37afea219d73586f7ba25cf04ad9ce4c46f5cdac",
+   "build_id": "f72b6e0cc3147d595a9e8e288a6bcd091ee27748a6a16b42bb70b00166d749ed",
+   "method": "scripted-input",
+   "input_log": "capture/a9_play.log"
+  }
+ },
+ "features": [
+  {
+   "id": "debug-view-toggle",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "a9-play",
+     "beat_id": "B06",
+     "start_s": 1.983,
+     "action_s": 2.333,
+     "end_s": 3.317,
+     "observation": "F2 (debug_ai) sent during the intro; the two text lines and ground marks appear above P2.",
+     "riff": "The view starts off and costs nothing until asked for; a test shows it never changes a decision."
+    },
+    {
+     "capture": "a9-play",
+     "beat_id": "B09",
+     "start_s": 46.65,
+     "action_s": 47.417,
+     "end_s": 48.417,
+     "observation": "On the result screen F2 is sent again; the debug text and lines disappear.",
+     "riff": "Toggle, not a mode: it reads the machine and goes away."
+    }
+   ]
+  },
+  {
+   "id": "scenario-far-opening",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "a9-play",
+     "beat_id": "B06",
+     "start_s": 2.983,
+     "action_s": 3.167,
+     "end_s": 5.483,
+     "observation": "200 px apart, P1 still: IDLE 10 ticks, then APPROACH '3 far', '3 middle', KICK in the buffer.",
+     "riff": "The first decision is on read 10, exactly one period after the round start."
+    }
+   ]
+  },
+  {
+   "id": "decision-clock",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "a9-play",
+     "beat_id": "B11",
+     "start_s": 2.883,
+     "action_s": 3.167,
+     "end_s": 3.567,
+     "observation": "The 'next' counter runs down; the first decision lands on tick 191 (read 10).",
+     "riff": "Decide first, then count down: the order exercise 1 checks."
+    }
+   ]
+  },
+  {
+   "id": "scenario-close-exchange-block",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "a9-play",
+     "beat_id": "B08",
+     "start_s": 7.817,
+     "action_s": 8.933,
+     "end_s": 18.317,
+     "observation": "P1 walks in and kicks (scripted); P2's next decision is BLOCK '1 opponent attacking'.",
+     "riff": "The block is a roll (0.55) at a decision tick, so a kick can land first."
+    },
+    {
+     "capture": "a9-play",
+     "beat_id": "B13",
+     "start_s": 8.683,
+     "action_s": 8.933,
+     "end_s": 9.317,
+     "observation": "Replay: P1's kick hits at 529, BLOCK decided at 537, held to 557.",
+     "riff": "BLOCK holds two decision periods."
+    }
+   ]
+  },
+  {
+   "id": "two-line-buffer",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "a9-play",
+     "beat_id": "B15",
+     "start_s": 5.983,
+     "action_s": 6.233,
+     "end_s": 6.65,
+     "observation": "RETREAT '3 near, retreat' at 27.7 px, then RETREAT '3 buffer, keep moving' at 39.4 px.",
+     "riff": "Keeping the last movement in 30-90 px is what cut the chatter from 18.1 to 3.1 flips."
+    }
+   ]
+  },
+  {
+   "id": "kick-and-cooldown",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "a9-play",
+     "beat_id": "B17",
+     "start_s": 5.25,
+     "action_s": 5.333,
+     "end_s": 5.817,
+     "observation": "KICK chosen at 321, pressed once, hits at 328; cd counts down from 39.",
+     "riff": "One press per KICK entry; 40 ticks before the next kick can be chosen."
+    }
+   ]
+  },
+  {
+   "id": "scenario-low-health-defence",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "a9-play",
+     "beat_id": "B09",
+     "start_s": 33.15,
+     "action_s": 34.6,
+     "end_s": 44.4,
+     "observation": "P2 drops to 16 HP (LOW HP, its text clipped at the right edge), cornered at the right; 23 BLOCK and 11 RETREAT decisions until the K.O. at 2665.",
+     "riff": "Block chance 0.75 below 25 HP; cornered, retreat cannot open space, so blocks dominate."
+    }
+   ]
+  }
+ ],
+ "not_shown_in_play": [
+  "rule 2 (low health, kick cooling down, < 30 px -> RETREAT): did not fire in this capture (P2 was never within 30 px while below 25 HP); shown as code in B12; covered by test_ai_fsm.gd (30 decisions).",
+  "middle band KICK against a blocking opponent: not reached in this capture; code in B14; test_ai_fsm.gd.",
+  "illegal state -> IDLE: cannot arise through input; code in B10; ex1 check 6 in B20-B24."
+ ]
+}

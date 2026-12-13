@@ -1,0 +1,13 @@
+--- transcript/cpu_fsm_attempt1.gd	2026-12-12 21:02:05.805825300 -0500
++++ transcript/cpu_fsm_fixed.gd	2026-12-12 21:02:13.625987000 -0500
+@@ -80,9 +80,9 @@
+ 		push_error("CpuFsm: illegal state %s; back to IDLE" % [state])
+ 		state = State.IDLE
+ 		return Intent.new()
+-	ticks_to_decision -= 1
+ 	if ticks_to_decision <= 0:
+ 		_decide(f)
++	ticks_to_decision -= 1
+ 	return _act(f)
+ # <<< EXERCISE 1b
+ 

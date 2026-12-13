@@ -1,0 +1,27 @@
+$ GODOT_PROJECT=teach/starter ./scripts/run-test.sh ex1_state_structure.gd 60
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== far opening, P1 still (res://scenes/far_opening.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+FAIL [1] the FSM starts in IDLE (got ILLEGAL(-1))
+      HINT: EXERCISE 1a: give `var state` a starting value from the State enum. A machine must always be in exactly one known state, including before the first tick.
+FAIL [2] read() counts its calls: the game called it 40 times, `reads` = 0
+      HINT: EXERCISE 1b: read() is the update function the fighter calls once per tick. Add 1 to `reads` at its start.
+FAIL [3] the first decision is on read 10, counted from 0 (got no decision in 200 reads)
+      HINT: EXERCISE 1b: decide first, then count down. If `ticks_to_decision` has reached 0, call _decide(f); then, on every read, count `ticks_to_decision` down by one. It starts at DECISION_TICKS (10), so the first 10 calls stay IDLE and the 11th call makes the first decision (reads counted from 0: reads 0-9 stay IDLE, read 10 decides).
+FAIL [4] on all 200 reads the state is one of ["IDLE", "APPROACH", "RETREAT", "BLOCK", "KICK"] (200 were not)
+      HINT: the state must only ever take values from the State enum; set it only through _enter().
+FAIL [5] 0 decisions, every 10 reads, and the state changes only on them (0 wrong)
+      HINT: between decisions read() must keep the state and only count down. If decisions come every read, check that you decide only when ticks_to_decision has reached 0.
+    SETUP: CpuFsm.state = 99 after read 200 (a value outside State)
+FAIL [6] the next read puts the FSM back in IDLE (got ILLEGAL(99))
+      HINT: EXERCISE 1b: at the start of read(), if State.values() does not contain `state`, set it to IDLE before anything else runs.
+FAIL [6] the illegal state is counted once in `errors` (got 0)
+      HINT: add 1 to `errors` and log it with push_error(), so the bug is visible instead of silent.
+PASS [6] that read returns an empty Intent: no move, block or attack
+FAIL [7] decisions carry on afterwards (0 in the next 30 reads)
+      HINT: after recovering, read() should keep counting down and deciding as usual.
+
+9 checks, 8 failed
+[exit 1]

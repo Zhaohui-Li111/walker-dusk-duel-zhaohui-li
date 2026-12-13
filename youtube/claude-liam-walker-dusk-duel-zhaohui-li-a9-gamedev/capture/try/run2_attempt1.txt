@@ -1,0 +1,28 @@
+$ GODOT_PROJECT=teach/starter ./scripts/run-test.sh ex1_state_structure.gd 60
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== far opening, P1 still (res://scenes/far_opening.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+PASS [1] the FSM starts in IDLE (got IDLE)
+PASS [2] read() counts its calls: the game called it 40 times, `reads` = 40
+FAIL [3] the first decision is on read 10, counted from 0 (got 9)
+      HINT: EXERCISE 1b: decide first, then count down. If `ticks_to_decision` has reached 0, call _decide(f); then, on every read, count `ticks_to_decision` down by one. It starts at DECISION_TICKS (10), so the first 10 calls stay IDLE and the 11th call makes the first decision (reads counted from 0: reads 0-9 stay IDLE, read 10 decides).
+PASS [4] on all 200 reads the state is one of ["IDLE", "APPROACH", "RETREAT", "BLOCK", "KICK"] (0 were not)
+PASS [5] 20 decisions, every 10 reads, and the state changes only on them (0 wrong)
+    SETUP: CpuFsm.state = 99 after read 200 (a value outside State)
+ERROR: CpuFsm: illegal state 99; back to IDLE
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] read (res://ai/cpu_fsm.gd:80)
+       [1] read (res://tests/check_base.gd:44)
+       [2] step (res://fighter/fighter.gd:65)
+       [3] step (res://arena/arena.gd:52)
+       [4] _physics_process (res://arena/arena.gd:41)
+PASS [6] the next read puts the FSM back in IDLE (got IDLE)
+PASS [6] the illegal state is counted once in `errors` (got 1)
+PASS [6] that read returns an empty Intent: no move, block or attack
+PASS [7] decisions carry on afterwards (3 in the next 30 reads)
+
+9 checks, 1 failed
+[exit 1]

@@ -435,7 +435,16 @@ it to play the three scenarios (keys 1 / 2 / 3, R restart, F2 the AI view).
     Revision 7, on a slowed machine, one run in six had a single `read()` of 1585 µs, over the budget; it did not recur at Revision 8 (cause not established).
   - Zhaohui checked the debug view and play on the 30 / 90 px rule ("两样都没问题"); no learner has played it.
   - One tryout (a CSYE 7270 classmate, exercises 1–3, reported by Zhaohui in summary, `teach/TRYOUT-RECORD.md`); claims beyond it are predictions.
-- **A9 film:** to come.
+- **A9 film: "Dusk Duel, State by State".** A Brutalist explainer made with the `godot-waikthrough`
+  skill in walker mode (the `show-tell` skill the handout suggests for Explain is not in this
+  checkout). Explain → Show → Try, 8:53.9, 3840 × 2160, 30 fps. Watched by Zhaohui ("Watched, it's OK").
+  - **Link:** https://drive.google.com/file/d/1LNX-SuERzrRK8innNcZXKX40tKlmi_Do/view?usp=sharing
+  - **File name:** `claude-liam-walker-dusk-duel-zhaohui-li-a9-gamedev.mp4`
+  - **SHA-256:** `88da94faad8a4a0a5bb91c833364bef7c68025ec0951d41935c49cfde3c44f1a`
+  - **Source shown:** `godot/` at `195f8eb`, `teach/` at `faf7544` (`teach/starter` unchanged since `83776e3`).
+  - **Film source and evidence:** [youtube/claude-liam-walker-dusk-duel-zhaohui-li-a9-gamedev/](youtube/claude-liam-walker-dusk-duel-zhaohui-li-a9-gamedev/) (start with BUILD-LOG.md and FACTCHECK.md).
+  - **Shown in the film, not fixed:** at the right wall the debug text runs off the screen
+    (`godot/game/ai_debug.gd` does not clamp it), so "LOW HP" is cut off (B09).
 
 ## Final film
 
