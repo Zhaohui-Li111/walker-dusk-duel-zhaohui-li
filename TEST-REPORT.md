@@ -902,6 +902,16 @@ against the solution touches only the four `EXERCISE` regions.
 4. **The debug key in play.** Zhaohui pressed F2 and nothing appeared. The game's console log
    had no `ai_debug: on`, so the key never reached the game; after Fn+F2 it read `on`, `off`,
    `on`. No code change; README controls note Fn (`971f4a8`, DEBUGGING.md 1.9).
+5. **A check message a learner misread (fresh-clone walkthrough).** Zhaohui, doing exercise 1 in
+   a clean clone, got `FAIL [3] the first decision is on read 10 (got 9)` twice. The HINT said
+   "count `ticks_to_decision` down by one per read; when it reaches 0, call _decide(f)"; Zhaohui
+   followed it in that order (decrement, then decide), then tried `<= 1` with an `else`; both
+   decide one read early. The TODO and the tutorial give the opposite order; the HINT had reversed
+   it, and counted reads from 0 while check 2 counts from 1. Fix, approved by Zhaohui
+   ("改吧，按你写的改这条 HINT"): "decide first, then count down", the 11th call spelled out, "counted from 0" in
+   the FAIL line. Both misreadings still fail check 3, now with the new message; solution 9 / 0;
+   starter 8 of 9 failed, 0 `SCRIPT ERROR` (logs `walkthrough_zhaohui_ex1_old_hint_60fps.log`,
+   `walkthrough_hint_misread_{A,B}_ex1_60fps.log`; DEBUGGING.md 5.3).
 
 ## What the agent got wrong (A9)
 
@@ -910,7 +920,7 @@ untyped `:=` parse errors in five files; a new `class_name` used before `--impor
 counted per-round records after clearing them (R9 "0 times"); too few samples for the middle
 kick (got 11 of 30, fixed with a new scenario, not a wider tolerance); a reference run with one
 key press fewer (D6, 4 ticks of P1 input shift); the ex2 → ex3 dependency and the ex1 message,
-above.
+above. **Not caught before a commit:** the check 3 HINT gave the order of `read()`'s two steps backwards (committed in Step 3); Zhaohui's fresh-clone walkthrough found it (cycle 5, DEBUGGING.md 5.3).
 
 ## Human checks
 
@@ -919,7 +929,7 @@ above.
 | **Debug view, toggled in play (HUMAN CHECK)** | Zhaohui, 2026-12-12, running game at `98bb9f8` (Fn+F2 on this laptop): "我看了，没问题" (I looked; no problems). Claude Code did not watch. |
 | **Debug view and play, on the 30 / 90 px rule (HUMAN CHECK)** | Zhaohui, 2026-12-12, the game window Claude Code opened at `c8cb74a` (Revision 8), asked to look at the 30 / 90 / 150 px lines (Fn+F2) and at P2 retreating only inside 30 px and holding its movement between 30 and 90 px: "两样都没问题" (both fine). Zhaohui's words do not say how many rounds; Claude Code did not watch. |
 | **In play (HUMAN CHECK)** | Zhaohui, 2026-12-12, the game window Claude Code opened at `98bb9f8` (FSM code unchanged since): "我玩了，没问题" (I played; no problems). Zhaohui's words do not say which scenarios or how many rounds; Claude Code did not watch. |
-| **Fresh-clone walkthrough of the tutorial (HUMAN CHECK)** | **TO DO (human):** `teach/TUTORIAL.md` is not written yet. |
+| **Fresh-clone walkthrough of the tutorial (HUMAN CHECK)** | **In progress** (Zhaohui, 2026-12-12, clone of `195f8eb`, exercise 1). Breaks so far: opening Git Bash on Windows 11; spaces in the tab-indented file, reported as a parse error of the test, not of the learner's file; the check 3 HINT misread twice and reworded (cycle 5). Details: `teach/DEBUGGING.md` Part 5. |
 | **Tryout (HUMAN CHECK)** | **TO DO (human):** not yet held. Until it is, every claim about the tutorial's effectiveness is a prediction. |
 
 ## Revision 7: two lines, retreat < 50 px, approach > 70 px (re-run 2026-12-12)

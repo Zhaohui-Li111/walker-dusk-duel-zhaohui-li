@@ -214,7 +214,7 @@ Seen on the starter (`logs/starter_ex1_state_structure_60fps.log`):
 |---|---|---|
 | `FAIL [1] the FSM starts in IDLE (got ILLEGAL(-1))` | `state` starts outside the enum | EXERCISE 1a: start in `State.IDLE` |
 | ``FAIL [2] read() counts its calls: the game called it 40 times, `reads` = 0`` | `read()` does not count its calls | add 1 to `reads` at the start of `read()` |
-| `FAIL [3] the first decision is on read 10 (got no decision in 200 reads)` | `read()` never calls `_decide()` | count `ticks_to_decision` down; call `_decide(f)` when it reaches 0 |
+| `FAIL [3] the first decision is on read 10, counted from 0 (got no decision in 200 reads)` | `read()` never calls `_decide()` | decide first, then count down: if `ticks_to_decision` has reached 0, call `_decide(f)`; then count it down by one |
 | `FAIL [6] the next read puts the FSM back in IDLE (got ILLEGAL(99))` | an unknown state is not caught | at the start of `read()`, if `State.values()` lacks `state`: back to IDLE, `errors += 1`, `push_error()`, return `Intent.new()` |
 
 ### Exercise 2 — `ex2_transitions.gd`
@@ -258,5 +258,46 @@ the person got stuck, what the check printed, and their own words.
 
 ## Part 5 — following the tutorial from a fresh clone
 
-No entries yet: `teach/TUTORIAL.md` is not written. Every place where following it exactly as
-written breaks will be recorded here.
+**In progress.** Zhaohui, 2026-12-12, a clone of `195f8eb` in `D:\tmp\a9-walkthrough`, following
+`teach/TUTORIAL.md` and doing exercise 1. Recorded by Claude Code from the output Zhaohui pasted
+in chat and from the clone's files; Zhaohui's own notes are still to come.
+
+### 5.1 Opening Git Bash on Windows 11
+
+- **Symptom.** The tutorial says to use Git Bash; the folder's right-click menu showed only
+  "Open in Terminal".
+- **Revealed by.** Zhaohui: "右键只有open in terminal" ("right-click only has Open in Terminal").
+- **Fix (for the learner).** "Show more options" (Shift+F10) → "Open Git Bash here", or Git Bash from
+  the Start menu and `cd` to the folder. Tutorial change: Zhaohui's decision, pending.
+
+### 5.2 Spaces in a tab-indented file; the error names the test, not the file
+
+- **Symptom.** Every run of the check printed only parse errors, none naming the learner's file:
+  ```
+  SCRIPT ERROR: Parse Error: Could not resolve class "res://tests/check_base.gd".
+     at: GDScript::reload (res://tests/ex1_state_structure.gd:1)
+  SCRIPT ERROR: Parse Error: Could not resolve class "CpuFsm", because of a parser error.
+  ```
+- **Revealed by.** `"$GODOT" --headless --path teach/starter --check-only --script res://ai/cpu_fsm.gd 2>&1`:
+  `Parse Error: Used space character for indentation instead of tab as used before in the file.`
+  (`res://ai/cpu_fsm.gd:76`, then `:77`, `:80`, `:86` as each line was fixed). The editor showed tabs;
+  the bytes were four spaces, then four spaces followed by a tab (the editor auto-indented with
+  spaces on Enter, and the Tab key added a tab). It happened three times.
+- **Fix.** Indent with tabs only (`sed -i 's/^    \t/\t\t/' teach/starter/ai/cpu_fsm.gd` repaired
+  the mixed lines; VS Code "Indent Using Tabs", or Godot's own script editor). This is a check
+  failing for the wrong reason that no check can avoid: the learner's file does not parse, so the
+  check cannot load. Tutorial change: Zhaohui's decision, pending.
+
+### 5.3 The check 3 HINT, misread twice
+
+- **Symptom.** `FAIL [3] the first decision is on read 10 (got 9)`, twice.
+- **Revealed by.** The old HINT: "count `ticks_to_decision` down by one per read; when it reaches
+  0, call _decide(f)". Zhaohui read it in that order: first `ticks_to_decision -= 1`, then
+  `if ticks_to_decision <= 0: _decide(f)`; then `if ticks_to_decision <= 1: _decide(f) else:
+  ticks_to_decision -= 1`. Both decide on read 9. The TODO and the tutorial (E1) give the order the
+  other way round; the HINT reversed it, and its "read 10" counted from 0 while check 2's `reads`
+  counts from 1 (`logs/walkthrough_zhaohui_ex1_old_hint_60fps.log`).
+- **Fix.** The HINT now says "decide first, then count down", spells out the 11th call, and the
+  FAIL line says "counted from 0" (Zhaohui: "改吧，按你写的改这条 HINT"). Both misreadings still fail
+  check 3 under the new message (`logs/walkthrough_hint_misread_{A,B}_ex1_60fps.log`); the solution
+  still passes 9 / 0 and the starter fails 8 of 9 on assertions.

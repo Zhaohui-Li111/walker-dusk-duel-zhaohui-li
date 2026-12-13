@@ -33,8 +33,8 @@ func _run() -> void:
 	var obs: Array = spy.obs
 	var d := decisions(obs)
 	check(d.size() > 0 and d[0]["read"] == 10, "3",
-			"the first decision is on read 10 (got %s)" % [d[0]["read"] if d.size() > 0 else "no decision in %d reads" % obs.size()],
-			"EXERCISE 1b: count `ticks_to_decision` down by one per read; when it reaches 0, call _decide(f). It starts at DECISION_TICKS (10), so read 0-9 stay IDLE and read 10 decides.")
+			"the first decision is on read 10, counted from 0 (got %s)" % [d[0]["read"] if d.size() > 0 else "no decision in %d reads" % obs.size()],
+			"EXERCISE 1b: decide first, then count down. If `ticks_to_decision` has reached 0, call _decide(f); then, on every read, count `ticks_to_decision` down by one. It starts at DECISION_TICKS (10), so the first 10 calls stay IDLE and the 11th call makes the first decision (reads counted from 0: reads 0-9 stay IDLE, read 10 decides).")
 
 	var bad_value := obs.filter(func(r): return not CpuFsm.State.values().has(r["state"]))
 	check(obs.size() > 0 and bad_value.is_empty(), "4",

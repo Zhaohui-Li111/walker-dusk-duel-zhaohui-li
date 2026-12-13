@@ -1462,6 +1462,20 @@ exact commits are those in this repository's Git history.
 - Zhaohui accepted N32 as it stands ("N32就这样吧"): the chatter check stays failing in one
   scenario, a known limitation.
 
+## 2026-12-12 — The fresh-clone walkthrough, exercise 1 (recorded by Claude Code)
+
+- Zhaohui cloned `195f8eb` into `D:\tmp\a9-walkthrough` and followed the tutorial. Claude Code
+  answered in chat and read the clone's files; it did not write Zhaohui's exercise code.
+- Opening Git Bash: Windows 11's right-click menu shows only "Open in Terminal".
+- The check failed three times with parse errors that named the test, not the learner's file:
+  spaces, then spaces followed by a tab, in a tab-indented file. The editor showed tabs.
+  `--check-only` on `cpu_fsm.gd` found the real line each time.
+- Then `FAIL [3] ... (got 9)` twice: Zhaohui followed the HINT's order, which was backwards
+  (Claude Code's mistake, committed in Step 3). Reworded with Zhaohui's approval; both misreadings
+  re-run against the new message (TEST-REPORT, cycle 5).
+- Whether to change the tutorial for the first two breaks is Zhaohui's decision (DEBUGGING.md
+  5.1, 5.2). The walkthrough continues.
+
 ## 2026-12-12 — What Claude Code declined (recorded by Claude Code)
 
 - Asked to write the remaining items ("剩下两项你写吧"), Claude Code wrote REPORT.md, SOURCES,

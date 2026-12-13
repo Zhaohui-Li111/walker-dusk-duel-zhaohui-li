@@ -7,8 +7,8 @@ FAIL [1] the FSM starts in IDLE (got ILLEGAL(-1))
       HINT: EXERCISE 1a: give `var state` a starting value from the State enum. A machine must always be in exactly one known state, including before the first tick.
 FAIL [2] read() counts its calls: the game called it 40 times, `reads` = 0
       HINT: EXERCISE 1b: read() is the update function the fighter calls once per tick. Add 1 to `reads` at its start.
-FAIL [3] the first decision is on read 10 (got no decision in 200 reads)
-      HINT: EXERCISE 1b: count `ticks_to_decision` down by one per read; when it reaches 0, call _decide(f). It starts at DECISION_TICKS (10), so read 0-9 stay IDLE and read 10 decides.
+FAIL [3] the first decision is on read 10, counted from 0 (got no decision in 200 reads)
+      HINT: EXERCISE 1b: decide first, then count down. If `ticks_to_decision` has reached 0, call _decide(f); then, on every read, count `ticks_to_decision` down by one. It starts at DECISION_TICKS (10), so the first 10 calls stay IDLE and the 11th call makes the first decision (reads counted from 0: reads 0-9 stay IDLE, read 10 decides).
 FAIL [4] on all 200 reads the state is one of ["IDLE", "APPROACH", "RETREAT", "BLOCK", "KICK"] (200 were not)
       HINT: the state must only ever take values from the State enum; set it only through _enter().
 FAIL [5] 0 decisions, every 10 reads, and the state changes only on them (0 wrong)
