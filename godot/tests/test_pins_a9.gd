@@ -29,29 +29,34 @@ const WALL_LIMIT_MS := 100000
 const SEGMENT_TICKS := 900
 
 const PIN_CONTROLLER := "CpuFsm"
-## Re-pinned 2026-12-12 for Revision 7 (two lines, 50 / 70 px): measured by the run against the
-## Revision 7 FSM (11 of 20 failed against the values below in the comment, pin 3 held). With the
-## buffer, P2 knocks P1 out inside the 900-tick segment.
+## Re-pinned 2026-12-12 for Revision 8 (two lines, 30 / 90 px): measured by the run against the
+## Revision 8 FSM (7 of 19 failed, pin 3 held; logs/godot_test_pins_a9_60fps_r8_before_repin.log).
+## That run also showed a gap in this check: it compared only the counts the run produced, so
+## "P1 kick blocked" (3) and "P1 punch whiff" (1), pinned but absent, did not fail. Pin 2 now
+## checks every key, pinned or measured.
+## The Revision 7 FSM's values (50 / 70 px, re-pin 734c26d) were: MD5
+##   d1c7c36b48c0c55e543e35f279097cc9; phase ko; P2 kicks 11, blocks 6, walks 16; P1 0 HP,
+##   P2 84 HP; P2 x 177.88; P1 kick whiff 2, P1 kick blocked 3, P1 punch hit 2, P1 punch whiff 1;
+##   P2 kick hit 8, P2 kick blocked 2, P2 kick whiff 1.
 ## The single-line FSM's values (re-pin 764ee62) were: MD5 f4bed821d6c6c0a4109e8292e867956b; phase
 ##   fight; P2 kicks 10, blocks 6, walks 18; P1 2 HP, P2 78 HP; P2 x 188.52; P1 kick whiff 1,
 ##   P1 kick blocked 3, P1 kick hit 1, P1 punch hit 1, P1 punch blocked 1; P2 kick hit 7,
 ##   P2 kick blocked 2, P2 kick whiff 1.
-const PIN_SEQ_MD5 := "d1c7c36b48c0c55e543e35f279097cc9"
+const PIN_SEQ_MD5 := "df7ecd098ce887e943e36371dd394c5d"
 const PIN_COUNTS := {
 	"phase at end": "ko",
 	"P2 kicks entered": 11,
-	"P2 blocks entered": 6,
-	"P2 walks entered": 16,
+	"P2 blocks entered": 2,
+	"P2 walks entered": 14,
 	"P1 health": 0,
 	"P2 health": 84,
-	"P2 x": 177.88,
+	"P2 x": 150.64,
 	"P1 kick whiff": 2,
-	"P1 kick blocked": 3,
+	"P1 kick interrupted": 1,
 	"P1 punch hit": 2,
-	"P1 punch whiff": 1,
 	"P2 kick hit": 8,
-	"P2 kick blocked": 2,
-	"P2 kick whiff": 1,
+	"P2 kick blocked": 1,
+	"P2 kick whiff": 2,
 }
 
 var checks := 0
@@ -123,11 +128,14 @@ func _run() -> void:
 	print("    measured: md5 %s counts %s" % [a["md5"], a["counts"]])
 	check(a["md5"] == PIN_SEQ_MD5, "2",
 			"P2's state-change sequence MD5 is %s (got %s)" % [PIN_SEQ_MD5, a["md5"]])
-	var keys: Array = a["counts"].keys()
+	var keys: Array = PIN_COUNTS.keys()
+	for k in a["counts"].keys():
+		if not keys.has(k):
+			keys.append(k)
 	keys.sort()
 	for k in keys:
-		check(PIN_COUNTS.has(k) and PIN_COUNTS[k] == a["counts"][k], "2",
-				"%s = %s (got %s)" % [k, PIN_COUNTS.get(k, "not pinned"), a["counts"][k]])
+		check(PIN_COUNTS.has(k) and a["counts"].has(k) and same(PIN_COUNTS[k], a["counts"][k]), "2",
+				"%s = %s (got %s)" % [k, PIN_COUNTS.get(k, "not pinned"), a["counts"].get(k, "absent")])
 
 	print("\n== pin 3: determinism ==")
 	check(a["changes"] == b["changes"], "3",
@@ -266,3 +274,12 @@ func finish() -> void:
 	finished = true
 	print("%d checks, %d failed" % [checks, failures])
 	quit(1 if failures else 0)
+
+
+## Pinned and measured values agree. Floats (P2 x, snapped to 0.01) within 0.005: snappedf's
+## result and the written literal can differ in the last bit (150.64, Revision 8 re-pin).
+func same(pinned: Variant, got: Variant) -> bool:
+	if pinned is float or got is float:
+		return (pinned is float or pinned is int) and (got is float or got is int) \
+				and absf(float(pinned) - float(got)) < 0.005
+	return pinned == got
