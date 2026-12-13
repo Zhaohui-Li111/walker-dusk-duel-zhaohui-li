@@ -29,22 +29,27 @@ const WALL_LIMIT_MS := 100000
 const SEGMENT_TICKS := 900
 
 const PIN_CONTROLLER := "CpuFsm"
-## With the FSM, P1 survives the 900-tick segment on 2 HP; the round is still in the fight.
-const PIN_SEQ_MD5 := "f4bed821d6c6c0a4109e8292e867956b"
+## Re-pinned 2026-12-12 for Revision 7 (two lines, 50 / 70 px): measured by the run against the
+## Revision 7 FSM (11 of 20 failed against the values below in the comment, pin 3 held). With the
+## buffer, P2 knocks P1 out inside the 900-tick segment.
+## The single-line FSM's values (re-pin 764ee62) were: MD5 f4bed821d6c6c0a4109e8292e867956b; phase
+##   fight; P2 kicks 10, blocks 6, walks 18; P1 2 HP, P2 78 HP; P2 x 188.52; P1 kick whiff 1,
+##   P1 kick blocked 3, P1 kick hit 1, P1 punch hit 1, P1 punch blocked 1; P2 kick hit 7,
+##   P2 kick blocked 2, P2 kick whiff 1.
+const PIN_SEQ_MD5 := "d1c7c36b48c0c55e543e35f279097cc9"
 const PIN_COUNTS := {
-	"phase at end": "fight",
-	"P2 kicks entered": 10,
+	"phase at end": "ko",
+	"P2 kicks entered": 11,
 	"P2 blocks entered": 6,
-	"P2 walks entered": 18,
-	"P1 health": 2,
-	"P2 health": 78,
-	"P2 x": 188.52,
-	"P1 kick whiff": 1,
+	"P2 walks entered": 16,
+	"P1 health": 0,
+	"P2 health": 84,
+	"P2 x": 177.88,
+	"P1 kick whiff": 2,
 	"P1 kick blocked": 3,
-	"P1 kick hit": 1,
-	"P1 punch hit": 1,
-	"P1 punch blocked": 1,
-	"P2 kick hit": 7,
+	"P1 punch hit": 2,
+	"P1 punch whiff": 1,
+	"P2 kick hit": 8,
 	"P2 kick blocked": 2,
 	"P2 kick whiff": 1,
 }
