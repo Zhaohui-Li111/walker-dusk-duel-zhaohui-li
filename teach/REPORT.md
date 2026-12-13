@@ -2,8 +2,9 @@
 
 > **Author: Claude Code** (2026-12-12), for Zhaohui's review. Sources: `CHANGE-BRIEF.md` (the
 > learner, objectives, exercise plan and predictions are Zhaohui's, quoted and attributed here,
-> not rewritten), `TEST-REPORT.md` (Assignment 9) and the logs it cites. **No tryout has been held
-> yet**, so every statement about how learners do is a prediction, labelled as one.
+> not rewritten), `TEST-REPORT.md` (Assignment 9) and the logs it cites. **One tryout was held
+> (2026-12-12, a CSYE 7270 classmate, `teach/TRYOUT-RECORD.md`)**, reported to Claude Code by Zhaohui
+> in summary; statements about learners beyond that one report are predictions, labelled as such.
 
 ## 1. The learner, the objectives, and the progression
 
@@ -121,7 +122,7 @@ not established.
 
 ## 3. Predicted learner challenges, beside the evidence
 
-The tryout has not happened. Apart from the fresh-clone walkthrough (Zhaohui, the tutorial's
+One tryout (section 3a below). Apart from it and the fresh-clone walkthrough (Zhaohui, the tutorial's
 author, not a learner; noted in the column), the right-hand column is what the starter and the checks were built
 to show, measured on the generated starter and partial starters; it is **not** evidence about
 learners.
@@ -148,6 +149,21 @@ Predicted implementation failures (Zhaohui), against what happened:
 | 4 Test regression | did not happen: all earlier suites kept their counts |
 | 5 Cost | per frame, did not happen (about 1.2 % of the budget at Revision 8); at Revision 7, on a slowed machine, one run in six had a single `read()` of 1585 µs, over the budget; not seen at Revision 8, cause not established |
 
-**To be added after the tryout** (from `teach/TRYOUT-RECORD.md`, Zhaohui's record): who, when, which exercise, where they got stuck, what the
-check told them, their words, and what changed as a result. Until then, the claims in this
-section's first table remain predictions.
+### 3a. The tryout (2026-12-12)
+
+From `teach/TRYOUT-RECORD.md`, filled in from what Zhaohui told Claude Code in chat. A CSYE 7270
+classmate, on their own computer, attempted exercises 1, 2 and 3 in about half an hour. Zhaohui
+helped once, warning that tab-type indentation errors are easy to make. Whether the checks
+finished at 0 failed, the classmate's own words, and the revision used were not recorded. The
+feedback, as Zhaohui summarised it: hesitation over `IDLE` as the initial state; unsure of the
+order of the `ticks_to_decision` countdown (a FAIL appeared); after reading the FAIL and HINT,
+a clearer understanding of what the check required.
+
+Against the predictions: challenge 1 (*when* the state changes) was seen, as it was in the
+walkthrough; challenges 2–4 were not reported. One person, reported second-hand: weak evidence
+that the exercise 1 check messages help, and that the decision clock is where exercise 1 is hard.
+
+**Tutorial change in response:** E11 (why the AI starts in `IDLE`) and E12 (decide first, then count
+down, with a table of calls and `ticks_to_decision`) in exercise 1, suggested by Claude Code and
+adopted by Zhaohui (`teach/TRYOUT-RECORD.md` section 6). Whether they help is untested: no one has
+used the tutorial since.

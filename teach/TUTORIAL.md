@@ -130,6 +130,25 @@ This exercise asks you to:
     state's action, `_act()` (Exercise 3).
 <!-- /E1, E2 -->
 
+<!-- E11 (Claude Code's edit, adopted by Zhaohui 2026-12-12, from the tryout) -->
+The AI starts in `IDLE`: at the round start it has not decided anything yet. `IDLE` writes
+nothing to the `Intent`, and it lasts exactly one decision period (10 calls). The first decision
+chooses the first real state.
+<!-- /E11 -->
+
+<!-- E12 (Claude Code's edit, adopted by Zhaohui 2026-12-12, from the tryout) -->
+On each call, decide first, then count down:
+
+| Call (counted from 0) | `ticks_to_decision` before | Decides? | After |
+|---|---|---|---|
+| 0 | 10 | no | 9 |
+| 1 | 9 | no | 8 |
+| … | … | … | … |
+| 9 | 1 | no | 0 |
+| 10 | 0 | **yes** (`_enter()` sets it back to 10; to 20 for BLOCK) | 9 (19 for BLOCK) |
+| 20 | 0 | **yes** (if the decision at 10 was BLOCK: at 30 instead) | 9 |
+<!-- /E12 -->
+
 The code you need to change is in:
 `teach/starter/ai/cpu_fsm.gd`
 <!-- E2 (Claude Code's edit, adopted by Zhaohui 2026-12-12) -->

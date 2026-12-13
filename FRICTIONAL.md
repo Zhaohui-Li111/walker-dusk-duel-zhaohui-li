@@ -1484,6 +1484,21 @@ exact commits are those in this repository's Git history.
 - Zhaohui's own account of the walkthrough was not given; this entry is only what the chat and
   the files show.
 
+
+## 2026-12-12 — The tryout (recorded by Claude Code)
+
+- Zhaohui reported a tryout in chat: a CSYE 7270 classmate, today, on their own computer, did
+  exercises 1, 2 and 3 in about half an hour. Zhaohui told them tab errors are easy to make.
+- The feedback, in Zhaohui's summary: hesitation over `IDLE` as the initial state; unsure of the
+  `ticks_to_decision` countdown order (a FAIL appeared); the FAIL and HINT made the requirement
+  clearer.
+- Claude Code asked for the date, exercises, machine, check output, the classmate's own words and
+  any help, and recorded only what Zhaohui answered; the rest is marked "not recorded" in
+  `teach/TRYOUT-RECORD.md`.
+- Claude Code suggested two exercise 1 edits for the two sticking points; Zhaohui: "Adopt both"
+  (E11, E12). While inserting E12, Claude Code corrected its own proposed table before the commit:
+  after a BLOCK decision the next one is 20 calls later, not 10.
+
 ## 2026-12-12 — What Claude Code declined (recorded by Claude Code)
 
 - Asked to write the remaining items ("剩下两项你写吧"), Claude Code wrote REPORT.md, SOURCES,

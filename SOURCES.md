@@ -203,7 +203,9 @@ Zhaohui on Claude Code's proposal.
     by Claude Code) and adopted all seven of Claude Code's review edits, E1–E7 below.
   - Did the fresh-clone walkthrough of the tutorial (clone of `195f8eb`, all three exercises
     passed) and adopted E8–E10 from it.
-  - Still to do: the tryout, the film.
+  - Held the tryout with a CSYE 7270 classmate (`teach/TRYOUT-RECORD.md`) and adopted E11–E12
+    from it.
+  - Still to do: the film.
 - **Claude Code (Opus 5.5):**
   - The brief's project facts, structure, translations and review notes N1–N33; the four
     candidate measurements for Revision 8; CLAUDE.md.
@@ -245,6 +247,11 @@ Then, after the fresh-clone walkthrough, Zhaohui's answer, as given: "E8、E9、
 - **E10** Exercise 3: the `Intent`'s fields (`fighter/intent.gd`); `move` is a screen direction,
   so the direction to the opponent comes from the two positions; `attack` is pressed once, on the
   tick KICK is entered (DEBUGGING.md 5.4).
+
+After the tryout, Zhaohui's answer, as given: "Adopt both". Marked the same way.
+
+- **E11** Exercise 1: why the AI starts in `IDLE`, what `IDLE` does, and how long it lasts.
+- **E12** Exercise 1: "decide first, then count down", with a table of `ticks_to_decision` per call.
 
 ## References consulted (not copied)
 

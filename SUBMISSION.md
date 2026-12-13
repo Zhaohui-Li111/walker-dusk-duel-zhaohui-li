@@ -36,7 +36,8 @@
   frame (median frame-time difference), at 2 agents (P1 handed to a second FSM in the cost script
   only), budget 500 µs; `read()` mean 3.0–3.3 µs, slowest 25 µs. A6 method, three fresh processes,
   `--fixed-fps 60`, debug view off, on the machine above (`logs/godot_cost_ai_60fps_run{1,2,3}.log`).
-- **Tryout (who, date, which exercise; or "none, effectiveness labelled predicted"):** **TO DO.**
+- **Tryout (who, date, which exercise; or "none, effectiveness labelled predicted"):** a CSYE 7270
+  classmate, 2026-12-12, exercises 1, 2 and 3 (`teach/TRYOUT-RECORD.md`).
 - **Final film URL and filename:** **TO DO.**
 - **Final film SHA-256:** **TO DO.**
 - **Summary of my work:** **TO DO (Zhaohui's words).** For reference, Zhaohui's parts in the

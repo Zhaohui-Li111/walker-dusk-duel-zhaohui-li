@@ -4,8 +4,8 @@
 > logs cited in each entry. For Zhaohui to review. Every entry is a failure that actually
 > happened. Part 1: while the FSM and its checks were built (agent mistakes, caught).
 > Part 2: deliberate bugs (mutants) and what the checks printed. Part 3: what each exercise check
-> prints on unfinished code. Parts 4 and 5 (the tryout, and following the tutorial from a fresh
-> clone) are empty until those happen.
+> prints on unfinished code. Part 4: the tryout. Part 5: following the tutorial from a fresh
+> clone.
 
 Run a check from the repository root (Git Bash):
 
@@ -253,8 +253,19 @@ still the stub (`logs/partial_ex12done_ex3_actions_60fps.log`):
 
 ## Part 4 — the tryout
 
-No entries yet: the tryout has not happened. Each entry will give the date, the exercise, where
-the person got stuck, what the check printed, and their own words.
+One tryout, 2026-12-12: a CSYE 7270 classmate, on their own computer, exercises 1–3, about half
+an hour (`teach/TRYOUT-RECORD.md`). Reported to Claude Code by Zhaohui in summary; the classmate's
+own words and the check output were not kept.
+
+### 4.1 Unsure of the decision countdown's order (exercise 1)
+
+- **Symptom.** The classmate was "对 `ticks_to_decision` 的倒计时顺序不太确定" [not quite sure of the
+  order of the `ticks_to_decision` countdown], and hesitated over `IDLE` as the initial state.
+- **Revealed by.** A FAIL appeared (Zhaohui: "出现了"); its text was not kept. On this point the
+  failing check is check 3 (`FAIL [3] the first decision is on read 10, counted from 0 (got …)`).
+- **Fix.** The classmate got past it with the FAIL and HINT ("看到 FAIL 和 HINT 后，能够更清楚地理解测试要求",
+  Zhaohui's summary). The same order was misread twice in the walkthrough (5.3). Tutorial change
+  in response: E11 (why `IDLE` first) and E12 (decide first, then count down; a table), exercise 1.
 
 ## Part 5 — following the tutorial from a fresh clone
 
@@ -332,6 +343,6 @@ timed by a person.
 
 - Once the indentation was fixed, exercise 2 passed on its first run, and exercise 3 on its
   first run. So the FAIL messages and HINTs of exercises 2 and 3 were not read by a person in this
-  walkthrough: whether they help is untested until the tryout.
+  walkthrough. The tryout (Part 4) reported only that exercise 1's FAIL and HINT helped.
 - No check failed for a wrong reason other than 5.2 (a parse error in the learner's file, which no
   check can avoid).
