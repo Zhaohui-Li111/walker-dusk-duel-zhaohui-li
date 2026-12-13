@@ -7,19 +7,19 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 == close exchange, P1 random, seed 11 (res://scenes/close_exchange.tscn) ==
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
-    689 reads, 60 decisions
+    852 reads, 76 decisions
 
 == close exchange, P1 random, seed 12 (res://scenes/close_exchange.tscn) ==
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
-    859 reads, 76 decisions
+    589 reads, 55 decisions
 
 == close exchange, P1 random, seed 13 (res://scenes/close_exchange.tscn) ==
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
-    819 reads, 72 decisions
+    619 reads, 59 decisions
 
 == close exchange, P1 random, seed 14 (res://scenes/close_exchange.tscn) ==
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
-    769 reads, 69 decisions
+    848 reads, 75 decisions
 
 == close exchange, P1 block, seed 21 (res://scenes/close_exchange.tscn) ==
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
@@ -27,34 +27,35 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 == low health, P1 random, seed 31 (res://scenes/low_health.tscn) ==
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
-    673 reads, 56 decisions
+    350 reads, 30 decisions
 
 == low health, P1 random, seed 32 (res://scenes/low_health.tscn) ==
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
-    705 reads, 64 decisions
+    876 reads, 72 decisions
 
 == low health, P1 random, seed 33 (res://scenes/low_health.tscn) ==
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
-    206 reads, 17 decisions
+    250 reads, 19 decisions
 
 == low health, P1 random, seed 34 (res://scenes/low_health.tscn) ==
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
-    677 reads, 54 decisions
+    637 reads, 51 decisions
 
 == low health, P1 block, seed 41 (res://scenes/low_health.tscn) ==
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
     600 reads, 59 decisions
 
-== the rules, at 609 decisions ==
-PASS [1] P1 attacking within 150 px: BLOCK, or on a failed roll the next rule (103 decisions, 0 not allowed)
-PASS [2] low health, kick cooling down, near: RETREAT (44 decisions, 0 not allowed)
+== the rules, at 578 decisions ==
+PASS [1] P1 attacking within 150 px: BLOCK, or on a failed roll the next rule (84 decisions, 0 not allowed)
+PASS [2] low health, kick cooling down, near: RETREAT (15 decisions, 0 not allowed)
 PASS [3 far] farther than 150 px: APPROACH (4 decisions, 0 not allowed)
-PASS [3 middle] 60-150 px: APPROACH, or KICK against a blocking P1 when the kick is ready (195 decisions, 0 not allowed)
-PASS [3 near] nearer than 60 px: KICK on the kick roll when ready and P1 is not attacking, else RETREAT (263 decisions, 0 not allowed)
-    situations seen: ["1 attacked / 2 low, cooling, near 1", "1 attacked / 3 middle, P1 attacking 58", "1 attacked / 3 near, no chance 44", "2 low, cooling, near 44", "3 far 4", "3 middle, P1 block 39", "3 middle, P1 blocking, ready 48", "3 middle, P1 crouch 8", "3 middle, P1 hurt 18", "3 middle, P1 idle 42", "3 middle, P1 jump 8", "3 middle, P1 walk 32", "3 near, chance to attack 150", "3 near, no chance 113"]
-PASS [1] BLOCK when P1 attacks, P2 at full health: 33 of 53 = 0.62, rule 0.55 +/- 0.21
-PASS [1 low] BLOCK when P1 attacks, P2 below 25 HP: 33 of 50 = 0.66, rule 0.75 +/- 0.18
-PASS [3 kick] KICK when there is a kick roll, P2 at full health: 56 of 116 = 0.48, rule 0.50 +/- 0.14
-PASS [3 kick low] KICK when there is a kick roll, P2 below 25 HP: 28 of 82 = 0.34, rule 0.30 +/- 0.15
+PASS [3 middle] more than 70 to 150 px: APPROACH, or KICK against a blocking P1 when the kick is ready (107 decisions, 0 not allowed)
+PASS [3 buffer] 50-70 px: KICK on the kick roll when ready and P1 is not attacking, else keep the last movement state (252 decisions, 0 not allowed)
+PASS [3 near] nearer than 50 px: KICK on the kick roll when ready and P1 is not attacking, else RETREAT (116 decisions, 0 not allowed)
+    situations seen: ["1 attacked / 2 low, cooling, near 2", "1 attacked / 3 buffer, keep APPROACH 20", "1 attacked / 3 buffer, keep RETREAT 21", "1 attacked / 3 middle, P1 attacking 16", "1 attacked / 3 near, no chance 25", "2 low, cooling, near 15", "3 buffer, chance to attack 127", "3 buffer, keep APPROACH 52", "3 buffer, keep RETREAT 73", "3 far 4", "3 middle, P1 block 21", "3 middle, P1 blocking, ready 23", "3 middle, P1 crouch 3", "3 middle, P1 hurt 7", "3 middle, P1 idle 20", "3 middle, P1 jump 5", "3 middle, P1 walk 28", "3 near, chance to attack 69", "3 near, no chance 47"]
+PASS [1] BLOCK when P1 attacks, P2 at full health: 19 of 34 = 0.56, rule 0.55 +/- 0.26
+PASS [1 low] BLOCK when P1 attacks, P2 below 25 HP: 40 of 50 = 0.80, rule 0.75 +/- 0.18
+PASS [3 kick] KICK when there is a kick roll, P2 at full health: 53 of 111 = 0.48, rule 0.50 +/- 0.14
+PASS [3 kick low] KICK when there is a kick roll, P2 below 25 HP: 31 of 108 = 0.29, rule 0.30 +/- 0.13
 
-9 checks, 0 failed
+10 checks, 0 failed

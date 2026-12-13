@@ -14,7 +14,7 @@ PASS [harness] the fight started with P2 on its CpuFsm
     INPUT: F2
 ai_debug: on
 PASS [D2] F2 shows the view
-PASS [D2] on all 600 ticks P2's lines equal its FSM: state, rule, next decision, cooldown (0 wrong)
+PASS [D2] on all 582 ticks P2's lines equal its FSM: state, rule, next decision, cooldown (0 wrong)
 PASS [D3] P1 (PlayerController) gets no lines (0 ticks with lines)
 PASS [D6] the same seed and input give identical decisions with the view on and off (54 vs 54)
     INPUT: F2 again

@@ -749,3 +749,30 @@ Zhaohui's answer in chat, as given: "1. 3次" ("3 times"), on N27's question of 
   example a gap between the line where P2 starts retreating and the line where it starts
   approaching, or holding `RETREAT` for longer than one decision. Until then the failure stands
   and TEST-REPORT.md records it.
+
+## Revision 7 · 2026-12-12 · Two lines for retreat and approach — Zhaohui
+
+Zhaohui's decision in chat, as given: "改规则，后退和前进用两条线" ("change the rule: use two lines for
+retreating and approaching"), then two choices from options Claude Code laid out, as given:
+"近于 50 后退，远于 70 前进" and "保持上一个移动状态" (the option's text: keep the last movement state;
+if the kick is ready, still roll the kick chance).
+
+- **Retreat line 50 px, approach line 70 px** (replacing the single 60 px line). Far stays 150 px.
+- **Near (< 50 px):** as the old near rule: kick ready and opponent not attacking → `KICK` with the
+  kick chance, else `RETREAT`; otherwise `RETREAT`.
+- **Buffer (50–70 px):** kick ready and opponent not attacking → `KICK` with the kick chance;
+  otherwise, and on a failed roll, **the last movement state** (`APPROACH` or `RETREAT`).
+- **Middle (> 70 to 150 px):** as the old middle rule.
+- Rules 1 (opponent attacking) and the priority order are unchanged.
+
+### Review notes on Revision 7 — Claude Code
+
+- **N29 — Three readings in the build, for Zhaohui to confirm [OPEN].**
+  (1) Rule 2 (low health, kick cooling down, near → `RETREAT`) uses the retreat line: < 50 px
+  (was < 60). (2) "The last movement state" is the most recent decision that was `APPROACH` or
+  `RETREAT` in this round; if there is none yet, `APPROACH`. (3) In the buffer, "opponent
+  attacking" is handled by rule 1 first, as everywhere; the buffer rule only sees a failed block
+  roll or no attack.
+- **N30 — What changes with it.** The exercise 2 oracle and `test_ai_fsm.gd`'s oracle follow the
+  new rule; the pins of the game's CPU change and are re-pinned in their own commit; the debug
+  view draws the 50 and 70 px lines. The exercise checks stay as they are otherwise.

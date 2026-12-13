@@ -19,10 +19,12 @@ extends SceneTree
 ##   R1  round start: IDLE for the first 10 reads, no movement; the first decision is read 10
 ##   R2  decisions only every 10 reads; after BLOCK, 20
 ##   R3  far (> 150 px): APPROACH, and P2 walks toward P1
-##   R4  middle (60-150): opponent blocking and kick ready: KICK with the kick chance, else
+##   R4  middle (> 70 to 150): opponent blocking and kick ready: KICK with the kick chance, else
 ##       APPROACH; any other opponent state (incl. retreating): APPROACH
-##   R5  near (< 60): kick ready and opponent not attacking: KICK with the kick chance, else
-##       RETREAT; otherwise RETREAT
+##   R5  near (< 50): kick ready and opponent not attacking: KICK with the kick chance, else RETREAT;
+##       otherwise RETREAT. Buffer (50-70, Revision 7): kick ready and opponent not attacking: KICK
+##       with the kick chance; otherwise, and on a failed roll, the last APPROACH / RETREAT of the
+##       round (APPROACH if none). Buffer kick rolls are counted with the near ones.
 ##   R6  opponent attacking within 150 px: BLOCK with the block chance, else the next rule
 ##   R7  low health (< 25): block chance 0.75, kick chance 0.3; cooling down and near: RETREAT
 ##   R8  kick cooldown: KICK decisions >= 40 reads apart; P2's kicks >= 40 ticks apart
@@ -35,7 +37,8 @@ extends SceneTree
 const HOLD_TICKS := 3
 const WALL_LIMIT_MS := 110000
 const ROUND_TICKS := 2400
-const NEAR := 60.0
+const RETREAT_LINE := 50.0
+const APPROACH_LINE := 70.0
 const FAR := 150.0
 const LOW_HP := 25
 const COOLDOWN := 40
@@ -44,7 +47,7 @@ const CHANCES := {"block": 0.55, "block low": 0.75, "kick near": 0.5, "kick near
 const MIN_SAMPLES := 30
 const SEEDS_B := [101, 102, 103, 104]
 const SEEDS_C := [201, 202, 203, 204, 205, 206]
-const SEEDS_D := [401, 402]
+const SEEDS_D := [401, 402, 403]    # 403 added with Revision 7: the buffer left the middle kick 5 samples short
 
 var checks := 0
 var failures := 0
@@ -304,28 +307,32 @@ func check_actions(rounds: Array) -> void:
 
 ## The brief's rules, written again for the test. Returns [bucket, first option, second option];
 ## a roll allows either option, everything else exactly the first.
-func expected(r: Dictionary, kick_ready: bool) -> Array:
+func expected(r: Dictionary, kick_ready: bool, last_move: int) -> Array:
 	var low: bool = r["hp"] < LOW_HP
 	var dist: float = r["dist"]
 	var att: bool = r["o_attacking"]
-	var rest := _after_block_roll(r, kick_ready, low)
+	var rest := _after_block_roll(r, kick_ready, low, last_move)
 	if att and dist <= FAR:
 		return ["block low" if low else "block", CpuFsm.State.BLOCK, rest[1]]
 	return rest
 
 
-func _after_block_roll(r: Dictionary, kick_ready: bool, low: bool) -> Array:
+func _after_block_roll(r: Dictionary, kick_ready: bool, low: bool, last_move: int) -> Array:
 	var dist: float = r["dist"]
 	var att: bool = r["o_attacking"]
-	if low and not kick_ready and dist < NEAR:
+	if low and not kick_ready and dist < RETREAT_LINE:
 		return ["low, cooling, near", CpuFsm.State.RETREAT, CpuFsm.State.RETREAT]
 	if dist > FAR:
 		return ["far", CpuFsm.State.APPROACH, CpuFsm.State.APPROACH]
-	if dist >= NEAR:
+	if dist > APPROACH_LINE:
 		if r["o_state"] == "block" and kick_ready:
 			return ["kick middle low" if low else "kick middle", CpuFsm.State.KICK, CpuFsm.State.APPROACH]
 		var away: bool = r["o_state"] == "walk" and r["o_vx"] * signf(r["o_x"] - r["x"]) > 0.0
 		return ["middle, opponent retreating" if away else "middle, other", CpuFsm.State.APPROACH, CpuFsm.State.APPROACH]
+	if dist >= RETREAT_LINE:
+		if kick_ready and not att:
+			return ["kick near low" if low else "kick near", CpuFsm.State.KICK, last_move]
+		return ["buffer, keep moving", last_move, last_move]
 	if kick_ready and not att:
 		return ["kick near low" if low else "kick near", CpuFsm.State.KICK, CpuFsm.State.RETREAT]
 	return ["near, no chance", CpuFsm.State.RETREAT, CpuFsm.State.RETREAT]
@@ -336,10 +343,11 @@ func check_rules(rounds: Array) -> void:
 	var bad := []
 	for obs in rounds:
 		var last_kick := -1000
+		var last_move: int = CpuFsm.State.APPROACH
 		for r in obs:
 			if not r["decided"]:
 				continue
-			var e := expected(r, r["read"] - last_kick >= COOLDOWN)
+			var e := expected(r, r["read"] - last_kick >= COOLDOWN, last_move)
 			var b: Array = buckets.get(e[0], [0, 0])
 			b[0] += 1
 			if r["state"] == e[1]:
@@ -349,6 +357,8 @@ func check_rules(rounds: Array) -> void:
 				bad.append("read %d at %.1f px, P1 %s%s, P2 %d HP: %s, the brief allows %s (rule '%s')" % [
 					r["read"], r["dist"], r["o_state"], " attacking" if r["o_attacking"] else "", r["hp"],
 					CpuFsm.state_name(r["state"]), _names(e), e[0]])
+			if r["state"] == CpuFsm.State.APPROACH or r["state"] == CpuFsm.State.RETREAT:
+				last_move = r["state"]
 			if r["state"] == CpuFsm.State.KICK:
 				last_kick = r["read"]
 	var names: Array = buckets.keys()
@@ -356,7 +366,7 @@ func check_rules(rounds: Array) -> void:
 	for k in names:
 		print("    bucket %-28s n %4d  first option %4d" % [k, buckets[k][0], buckets[k][1]])
 	_report(bad, "R3-R7", "every decision is one the brief's rules allow")
-	for k in ["far", "middle, other", "middle, opponent retreating", "near, no chance", "low, cooling, near"]:
+	for k in ["far", "middle, other", "middle, opponent retreating", "buffer, keep moving", "near, no chance", "low, cooling, near"]:
 		check(buckets.get(k, [0])[0] > 0, _rule_of(k), "rule exercised: %s (%d decisions)" % [k, buckets.get(k, [0])[0]])
 	for k in CHANCES:
 		var b: Array = buckets.get(k, [0, 0])

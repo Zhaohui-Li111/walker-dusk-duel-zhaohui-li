@@ -11,11 +11,14 @@ extends "res://tests/check_base.gd"
 ##
 ##   1  P1 attacking, distance <= 150: BLOCK with the block chance (0.55, or 0.75 below 25 HP);
 ##      if the roll fails, the next rule decides
-##   2  P2 below 25 HP, kick cooling down, distance < 60: RETREAT
+##   2  P2 below 25 HP, kick cooling down, distance < 50: RETREAT
 ##   3  far (> 150): APPROACH
-##      middle (60-150): P1 blocking and kick ready: KICK with the kick chance, else APPROACH;
-##                       P1 doing anything else: APPROACH
-##      near (< 60): kick ready and P1 not attacking: KICK with the kick chance, else RETREAT;
+##      middle (> 70 to 150): P1 blocking and kick ready: KICK with the kick chance, else APPROACH;
+##                            P1 doing anything else: APPROACH
+##      buffer (50-70): kick ready and P1 not attacking: KICK with the kick chance; otherwise, and
+##                      on a failed roll, the last movement state: the round's most recent APPROACH
+##                      or RETREAT (APPROACH if there is none yet)
+##      near (< 50): kick ready and P1 not attacking: KICK with the kick chance, else RETREAT;
 ##                   otherwise RETREAT
 ##   "kick ready": the cooldown is 0 when _decide() runs (read() has already counted it down).
 ##
@@ -37,7 +40,12 @@ func _run() -> void:
 
 	var all_d := []
 	for obs in runs:
-		all_d.append_array(decisions(obs))
+		var last_move: int = CpuFsm.State.APPROACH    # the run's most recent APPROACH or RETREAT
+		for r in decisions(obs):
+			r["last_move"] = last_move
+			all_d.append(r)
+			if r["state"] == CpuFsm.State.APPROACH or r["state"] == CpuFsm.State.RETREAT:
+				last_move = r["state"]
 	print("\n== the rules, at %d decisions ==" % all_d.size())
 	if all_d.is_empty():
 		check(false, "0", "the FSM made decisions in the scenarios (it made none)",
@@ -76,9 +84,11 @@ func _run() -> void:
 					"rule 2 (own survival) comes before the distance rules. Low health is health < MAX_HEALTH * LOW_HEALTH; kick ready is cooldown == 0."],
 			"3 far": ["3 far", "farther than 150 px: APPROACH",
 					"check the order of conditions in _decide(): at more than FAR px, nothing but rule 1 can win over APPROACH."],
-			"3 middle": ["3 middle", "60-150 px: APPROACH, or KICK against a blocking P1 when the kick is ready",
+			"3 middle": ["3 middle", "more than 70 to 150 px: APPROACH, or KICK against a blocking P1 when the kick is ready",
 					"in the middle band only a blocking opponent (state == \"block\") with the kick ready gives a kick roll; everything else approaches."],
-			"3 near": ["3 near", "nearer than 60 px: KICK on the kick roll when ready and P1 is not attacking, else RETREAT",
+			"3 buffer": ["3 buffer", "50-70 px: KICK on the kick roll when ready and P1 is not attacking, else keep the last movement state",
+					"between the two lines, do not choose by distance: keep moving the way you last moved (last_move()); only a kick roll can change that."],
+			"3 near": ["3 near", "nearer than 50 px: KICK on the kick roll when ready and P1 is not attacking, else RETREAT",
 					"near, a kick needs both the kick ready and P1 not attacking; when there is no chance to attack, RETREAT."]}
 	for k in labels:
 		var w: Array = wrong.get(k, [0, ""])
@@ -98,7 +108,7 @@ func _run() -> void:
 	chance(block_n[2], block_n[3], CpuFsm.BLOCK_CHANCE_LOW, "1 low", "BLOCK when P1 attacks, P2 below 25 HP",
 			"below 25 % health the block chance is BLOCK_CHANCE_LOW: pick the chance from `low` before the rules.")
 	chance(kick_n[0], kick_n[1], CpuFsm.KICK_CHANCE, "3 kick", "KICK when there is a kick roll, P2 at full health",
-			"roll rng.randf() < KICK_CHANCE only when the rule allows a kick (middle vs a blocker, or near with a chance to attack).")
+			"roll rng.randf() < KICK_CHANCE only when the rule allows a kick (middle vs a blocker, or buffer or near with a chance to attack).")
 	chance(kick_n[2], kick_n[3], CpuFsm.KICK_CHANCE_LOW, "3 kick low", "KICK when there is a kick roll, P2 below 25 HP",
 			"below 25 % health the kick chance is KICK_CHANCE_LOW.")
 	finish()
@@ -117,7 +127,7 @@ func expected(r: Dictionary) -> Dictionary:
 		allowed.append(CpuFsm.State.BLOCK)
 	var rule := ""
 	var situation := ""
-	if low and not ready and dist < CpuFsm.NEAR:
+	if low and not ready and dist < CpuFsm.RETREAT_LINE:
 		rule = "2"
 		situation = "2 low, cooling, near"
 		allowed.append(CpuFsm.State.RETREAT)
@@ -125,7 +135,17 @@ func expected(r: Dictionary) -> Dictionary:
 		rule = "3 far"
 		situation = "3 far"
 		allowed.append(CpuFsm.State.APPROACH)
-	elif dist >= CpuFsm.NEAR:
+	elif dist >= CpuFsm.RETREAT_LINE and dist <= CpuFsm.APPROACH_LINE:
+		rule = "3 buffer"
+		var keep: int = r["last_move"]
+		if ready and not attacking:
+			situation = "3 buffer, chance to attack"
+			e["kick_roll"] = true
+			allowed.append_array([CpuFsm.State.KICK, keep])
+		else:
+			situation = "3 buffer, keep %s" % state_name(keep)
+			allowed.append(keep)
+	elif dist > CpuFsm.APPROACH_LINE:
 		rule = "3 middle"
 		if r["o_state"] == "block" and ready:
 			situation = "3 middle, P1 blocking, ready"
@@ -152,8 +172,8 @@ func expected(r: Dictionary) -> Dictionary:
 
 
 func describe(r: Dictionary) -> String:
-	return "read %d, %.0f px, P1 %s%s, P2 %d HP, cooldown %d" % [r["read"], r["dist"], r["o_state"],
-			" (attacking)" if r["o_attacking"] else "", r["hp"], maxi(r["cd_before"] - 1, 0)]
+	return "read %d, %.0f px, P1 %s%s, P2 %d HP, cooldown %d, last move %s" % [r["read"], r["dist"], r["o_state"],
+			" (attacking)" if r["o_attacking"] else "", r["hp"], maxi(r["cd_before"] - 1, 0), state_name(r["last_move"])]
 
 
 ## A rate checked against the rule's chance, with a wide margin; skipped (PASS with a note) when

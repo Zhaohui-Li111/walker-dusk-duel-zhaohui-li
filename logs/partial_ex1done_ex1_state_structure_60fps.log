@@ -12,7 +12,7 @@ PASS [5] 19 decisions, every 10 reads, and the state changes only on them (0 wro
 ERROR: CpuFsm: illegal state 99; back to IDLE
    at: push_error (core/variant/variant_utility.cpp:1023)
    GDScript backtrace (most recent call first):
-       [0] read (res://ai/cpu_fsm.gd:68)
+       [0] read (res://ai/cpu_fsm.gd:73)
        [1] read (res://tests/check_base.gd:44)
        [2] step (res://fighter/fighter.gd:65)
        [3] step (res://arena/arena.gd:52)

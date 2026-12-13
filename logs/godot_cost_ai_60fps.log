@@ -25,25 +25,25 @@ PASS [harness] F2: 301 measured frames, each delta 1/60 s (--fixed-fps 60)
 PASS [harness] F2: one physics tick per measured frame
 PASS [harness] F2: every measured frame is in the fight (0 not)
 PASS [harness] F2: debug view off while timing
-    end of case: P1 58 HP, P2 58 HP
+    end of case: P1 58 HP, P2 72 HP
 -- T2: F2 with read() timed
     SETUP: start_fight_now(); P1 TimedFsm(CpuFsm), P2 TimedFsm(CpuFsm); AiDebug visible false
 PASS [harness] T2: 301 measured frames, each delta 1/60 s (--fixed-fps 60)
 PASS [harness] T2: one physics tick per measured frame
 PASS [harness] T2: every measured frame is in the fight (0 not)
 PASS [harness] T2: debug view off while timing
-    end of case: P1 58 HP, P2 58 HP
+    end of case: P1 58 HP, P2 72 HP
 
 == results, engine µs per frame (wall - harness) ==
-    E   empty scene                                mean      5.2  median     5.0  n 301
-    N   fight, no AI (both controllers null)       mean     43.5  median    43.0  n 301
-    F1  fight, P2 on a CpuFsm                      mean     60.8  median    51.0  n 301
-    F2  fight, P1 and P2 on CpuFsms (2 agents)     mean     65.9  median    54.0  n 301
-    T2  F2 with read() timed                       mean     67.8  median    55.0  n 301
-    F1 - N (1 agent):  median +8.0 µs, mean +17.3 µs
-    F2 - N (2 agents): median +11.0 µs, mean +22.4 µs; per agent median +5.5 µs
-    read() alone (T2, 554 calls): mean 2.94 µs, median 3.0 µs, max 32 µs; per agent per frame = one read
-PASS [control] the empty scene costs less than the game (5.0 < 43.0 µs): the script is not measuring itself
-PASS [budget] per agent at 2 agents, frame-time difference: 5.5 µs <= 500 µs
-PASS [budget] the slowest single read() of 554: 32 µs <= 500 µs
+    E   empty scene                                mean     11.1  median    11.0  n 301
+    N   fight, no AI (both controllers null)       mean    176.4  median   175.0  n 301
+    F1  fight, P2 on a CpuFsm                      mean    109.5  median    80.0  n 301
+    F2  fight, P1 and P2 on CpuFsms (2 agents)     mean    284.8  median   233.0  n 301
+    T2  F2 with read() timed                       mean    268.0  median   233.0  n 301
+    F1 - N (1 agent):  median -95.0 µs, mean -66.9 µs
+    F2 - N (2 agents): median +58.0 µs, mean +108.3 µs; per agent median +29.0 µs
+    read() alone (T2, 562 calls): mean 12.99 µs, median 12.0 µs, max 193 µs; per agent per frame = one read
+PASS [control] the empty scene costs less than the game (11.0 < 175.0 µs): the script is not measuring itself
+PASS [budget] per agent at 2 agents, frame-time difference: 29.0 µs <= 500 µs
+PASS [budget] the slowest single read() of 562: 193 µs <= 500 µs
 21 checks, 0 failed

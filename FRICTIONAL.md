@@ -1427,6 +1427,21 @@ exact commits are those in this repository's Git history.
   Revision 6); the FSM as built gives 9.6–18.1, so the check fails. Left failing; a rule change
   is Zhaohui's (N28).
 
+## 2026-12-12 — Two lines (recorded by Claude Code)
+
+- Zhaohui changed the rule ("改规则，后退和前进用两条线") and chose: retreat inside 50 px, approach
+  outside 70 px, and the last movement state in between (Revision 7). Claude Code changed the FSM, the
+  debug view, the oracles of `test_ai_fsm.gd` and exercise 2, and the chatter check's bands.
+- Flips fell from 9.6–18.1 to 4.0–8.6 per 600 ticks; the limit of 3 still fails (N28 open).
+- Two things Claude Code had to fix, not tune: the middle-distance kick had 25 samples, short of
+  the check's 30, so a third seed was added (the minimum stayed); and the pins of the game's CPU
+  failed 11 of 20, as expected for a rule change, and were re-pinned in their own commit
+  (failing log kept, `logs/godot_test_pins_a9_60fps_r7_before_repin.log`).
+- The cost run was noisy (the game window had been left open). One run in six had a single
+  `read()` of 1585 µs, over the budget; recorded as a failure, cause not established.
+- Three readings in the build await Zhaohui (N29); the debug-view and play checks predate the
+  change.
+
 ## 2026-12-12 — What Claude Code declined (recorded by Claude Code)
 
 - Asked to write the remaining items ("剩下两项你写吧"), Claude Code wrote REPORT.md, SOURCES,

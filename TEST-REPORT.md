@@ -921,10 +921,61 @@ above.
 | **Fresh-clone walkthrough of the tutorial (HUMAN CHECK)** | **TO DO (human):** `teach/TUTORIAL.md` is not written yet. |
 | **Tryout (HUMAN CHECK)** | **TO DO (human):** not yet held. Until it is, every claim about the tutorial's effectiveness is a prediction. |
 
+## Revision 7: two lines, retreat < 50 px, approach > 70 px (re-run 2026-12-12)
+
+Zhaohui changed the rule after the chatter check failed (brief Revision 7): retreat inside 50 px,
+approach outside 70 px, and in the buffer between them keep the last movement state (a kick
+roll still applies when the kick is ready). `cpu_fsm.gd`, the debug view (50 / 70 / 150 px lines)
+and both oracles (`test_ai_fsm.gd`, `ex2_transitions.gd`) follow it; the solution's copies are
+byte-identical to the game's. Readings in the build for Zhaohui to confirm: brief N29.
+
+| Check | Before Revision 7 | After |
+|---|---|---|
+| Earlier suites (13, hurt flash at 30 / 60 / 144) | baseline counts | baseline counts, unchanged |
+| `test_ai_fsm.gd` | 31 / 0 | **32 / 0** (new: "buffer, keep moving" exercised, 305 decisions; seed 403 added to the block-wall rounds because the middle kick fell to 25 samples, 5 short of 30) |
+| `test_ai_debug.gd` | 10 / 0 | 10 / 0 |
+| `test_ai_chatter.gd` C3 (limit 3 per 600 ticks) | 18.1 / 10.0 / 9.6, FAIL | **8.6 / 4.0 / 8.6, still FAIL**; longest run of consecutive flips 5 → 1; C2 (every flip has a cause) PASS |
+| `test_pins_a9.gd` | 21 / 0 | 11 of 20 failed as expected (pin 3 held; `logs/godot_test_pins_a9_60fps_r7_before_repin.log`), then re-pinned in its own commit: **20 / 0**, twice |
+| `ex1` / `ex2` / `ex3`, solution | 9 / 0, 9 / 0, 13 / 0 | 9 / 0, **10 / 0**, 13 / 0 |
+| same, starter | 8 of 9, 1 of 1, 1 of 1 failed | unchanged; 0 `SCRIPT ERROR` |
+| partial starter, exercise 1 solved | 9 / 0, 9 of 9, 10 of 13 failed | 9 / 0, **10 of 10**, 10 of 13 failed |
+| partial starter, exercises 1–2 solved | 9 / 0, 9 / 0, 8 of 13 failed | 9 / 0, **10 / 0**, 8 of 13 failed |
+
+Rules after Revision 7 (`test_ai_fsm.gd`): block 21 / 35 = 0.60 (0.55 ± 0.25), block low 64 / 83
+= 0.77 (0.75 ± 0.14), near and buffer kick 107 / 189 = 0.57 (0.50 ± 0.12), low 57 / 235 = 0.24
+(0.30 ± 0.12), middle kick 29 / 44 = 0.66 (0.50 ± 0.23), low 10 / 37 = 0.27 (0.30 ± 0.23); R2
+1307 decisions on schedule; R10 identical. **Mutant** (the buffer always `APPROACH`, i.e. one line
+at 50 px): R3–R7 failed, 211 decisions not allowed, exit 1 (`logs/godot_mutation_a9_buffer_60fps.log`);
+restored, byte-identical to the solution's copy.
+
+**Chatter after Revision 7.** P2 no longer flips on consecutive decisions, but one cycle (retreat
+below 50 → keep retreating through the buffer → approach beyond 70 → keep approaching → below 50)
+still gives two flips, so a P1 who stands still sees 8.6 per 600 ticks against the limit of 3.
+The check stays failing; nothing was tuned. Whether to widen the buffer, hold a state longer, or
+change the limit is Zhaohui's (brief N28 still open).
+
+**Cost after Revision 7.** The machine was not in the state of the earlier measurement: with the
+game window open (first set, logs overwritten) and then even after closing it, the empty scene and
+"fight, no AI" ran about 4× slower than at `55c8dc2`, and swung between runs. The old FSM was run
+under the same conditions for comparison (a worktree at `801441d`). Medians, µs:
+
+| Set | Per agent (F2 − N) / 2 | `read()` mean | `read()` slowest | Checks |
+|---|---|---|---|---|
+| Revision 7, `logs/godot_cost_ai_60fps_run{1,2,3}.log` | 7.5 / 26.5 / 30.0 | 15.8 / 11.7 / 8.0 | **1585** / 75 / 54 | **run 1: 1 failed** (`[budget] the slowest single read() of 562: 1585 µs <= 500 µs`); runs 2–3: 21 / 0 |
+| Revision 7, `logs/godot_cost_ai_60fps_r7_set2_run{1,2,3}.log` | 22.5 / 2.5 / 29.0 | 11.2 / 13.0 / 13.0 | 171 / 169 / 193 | 21 / 0 each |
+| Old FSM, same conditions, `logs/godot_cost_ai_60fps_r7_oldfsm_run{1,2,3}.log` | 4.0 / 13.5 / 13.0 | 2.8 / 9.0 / 10.4 | 16 / 38 / 36 | 21 / 0 each |
+
+Per agent, the frame cost stays far under the 500 µs budget (at most 30 µs, 6 %). The slowest
+single `read()` is higher with Revision 7 in every run (54–193 µs, once 1585 µs) than with the
+old FSM (16–38 µs). One run in six went over the budget for one frame. The cause is not
+established: `last_move()` scans the round's decision history backwards, which is short here
+(about 30 entries), and the machine was noisy. Recorded as a failure, not explained away.
+
 ## Honest limitations (A9)
 
 - The chance checks catch large shifts only (margin at least ± 0.12).
-- State chatter fails Zhaohui's limit (18.1 flips per 600 ticks against 3): a rule change is pending (brief N28).
-- The cost is a headless measurement on one machine.
+- State chatter still fails Zhaohui's limit after Revision 7 (8.6 flips per 600 ticks against 3; was 18.1): brief N28.
+- The cost is a headless measurement on one noisy machine; after Revision 7 one run in six had a single `read()` over the budget (1585 µs), cause not established.
+- **Both human checks (debug view, play) were done before Revision 7.** The 50 / 70 px lines and the buffer behaviour have not been seen in play yet: TO DO (human).
 - Whether the FSM reads as a fair, natural opponent is not a headless question: Zhaohui's play
   check found no problem; the tryout is still to come.

@@ -193,12 +193,14 @@ Zhaohui on Claude Code's proposal.
   - Answered every open item: thresholds, middle and near rules, low-health values, priority,
     cooldown and chances, option B, the 0.5 ms budget, the illegal-state behaviour, the
     objective–exercise map (Revisions 2–4), N15, N17–N19, N25, N26, the chatter limit of 3
-    (Revision 6), and dropped the low-health retreat claim (Revision 5).
+    (Revision 6), dropped the low-health retreat claim (Revision 5), and changed the distance rule
+    to two lines, retreat < 50 px and approach > 70 px, keeping the last movement between
+    (Revision 7).
   - Approved each step's plan and each commit; found that F2 needs Fn on the laptop; did the
     debug-view and in-play human checks ("我看了，没问题", "我玩了，没问题").
   - Still to do: `teach/TUTORIAL.md`, the fresh-clone walkthrough, the tryout, the film.
 - **Claude Code (Opus 5.5):**
-  - The brief's project facts, structure, translations and review notes N1–N28; CLAUDE.md.
+  - The brief's project facts, structure, translations and review notes N1–N30; CLAUDE.md.
   - `cpu_fsm.gd`, the two-line `main.gd` change, `ai_debug.gd` and the F2 binding.
   - Tests: `test_pins_a9.gd`, `test_ai_fsm.gd`, `test_ai_debug.gd`, `test_ai_chatter.gd`,
     `cost_ai.gd`, and the mutant runs.

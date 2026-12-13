@@ -47,14 +47,15 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 == the rules, at 665 decisions ==
 PASS [1] P1 attacking within 150 px: BLOCK, or on a failed roll the next rule (187 decisions, 0 not allowed)
-PASS [2] low health, kick cooling down, near: RETREAT (8 decisions, 0 not allowed)
+PASS [2] low health, kick cooling down, near: RETREAT (5 decisions, 0 not allowed)
 PASS [3 far] farther than 150 px: APPROACH (27 decisions, 0 not allowed)
-PASS [3 middle] 60-150 px: APPROACH, or KICK against a blocking P1 when the kick is ready (224 decisions, 0 not allowed)
-PASS [3 near] nearer than 60 px: KICK on the kick roll when ready and P1 is not attacking, else RETREAT (219 decisions, 0 not allowed)
-    situations seen: ["1 attacked / 2 low, cooling, near 8", "1 attacked / 3 middle, P1 attacking 127", "1 attacked / 3 near, no chance 52", "2 low, cooling, near 8", "3 far 27", "3 middle, P1 block 38", "3 middle, P1 blocking, ready 55", "3 middle, P1 crouch 11", "3 middle, P1 idle 34", "3 middle, P1 jump 16", "3 middle, P1 walk 70", "3 near, chance to attack 110", "3 near, no chance 109"]
-PASS [1] BLOCK when P1 attacks, P2 at full health: 39 of 69 = 0.57, rule 0.55 +/- 0.18
+PASS [3 middle] more than 70 to 150 px: APPROACH, or KICK against a blocking P1 when the kick is ready (206 decisions, 0 not allowed)
+PASS [3 buffer] 50-70 px: KICK on the kick roll when ready and P1 is not attacking, else keep the last movement state (101 decisions, 0 not allowed)
+PASS [3 near] nearer than 50 px: KICK on the kick roll when ready and P1 is not attacking, else RETREAT (139 decisions, 0 not allowed)
+    situations seen: ["1 attacked / 2 low, cooling, near 7", "1 attacked / 3 buffer, keep APPROACH 22", "1 attacked / 3 buffer, keep RETREAT 13", "1 attacked / 3 middle, P1 attacking 108", "1 attacked / 3 near, no chance 37", "2 low, cooling, near 5", "3 buffer, chance to attack 55", "3 buffer, keep APPROACH 42", "3 buffer, keep RETREAT 4", "3 far 27", "3 middle, P1 block 38", "3 middle, P1 blocking, ready 54", "3 middle, P1 crouch 9", "3 middle, P1 idle 30", "3 middle, P1 jump 15", "3 middle, P1 walk 60", "3 near, chance to attack 67", "3 near, no chance 72"]
+PASS [1] BLOCK when P1 attacks, P2 at full health: 37 of 69 = 0.54, rule 0.55 +/- 0.18
 PASS [1 low] BLOCK when P1 attacks, P2 below 25 HP: 84 of 118 = 0.71, rule 0.75 +/- 0.12
-PASS [3 kick] KICK when there is a kick roll, P2 at full health: 46 of 91 = 0.51, rule 0.50 +/- 0.16
-PASS [3 kick low] KICK when there is a kick roll, P2 below 25 HP: 23 of 74 = 0.31, rule 0.30 +/- 0.16
+PASS [3 kick] KICK when there is a kick roll, P2 at full health: 48 of 92 = 0.52, rule 0.50 +/- 0.16
+PASS [3 kick low] KICK when there is a kick roll, P2 below 25 HP: 24 of 84 = 0.29, rule 0.30 +/- 0.15
 
-9 checks, 0 failed
+10 checks, 0 failed

@@ -14,15 +14,19 @@ extends RefCounted
 ##   BLOCK     hold block
 ##   KICK      press kick once, on the decision tick that enters KICK
 ##
-## Transition rules, in priority order (CHANGE-BRIEF.md, Revisions 2-4; distances are origin to
-## origin, in px):
+## Transition rules, in priority order (CHANGE-BRIEF.md, Revisions 2-4 and 7; distances are origin
+## to origin, in px):
 ##   1  opponent attacking, within FAR (150): BLOCK with the block chance, else fall through
-##   2  own health low (< 25 %), kick cooling down, near (< 60): RETREAT
+##   2  own health low (< 25 %), kick cooling down, near (< 50): RETREAT
 ##   3  far (> 150): APPROACH
-##      middle (60-150): opponent blocking and kick ready: KICK with the kick chance, else APPROACH;
-##                       any other opponent state: APPROACH
-##      near (< 60): kick ready and opponent not attacking: KICK with the kick chance, else RETREAT;
+##      middle (> 70 to 150): opponent blocking and kick ready: KICK with the kick chance, else
+##                            APPROACH; any other opponent state: APPROACH
+##      buffer (50-70): kick ready and opponent not attacking: KICK with the kick chance; otherwise,
+##                      and on a failed roll, the last movement state (APPROACH or RETREAT)
+##      near (< 50): kick ready and opponent not attacking: KICK with the kick chance, else RETREAT;
 ##                   otherwise: RETREAT
+## Two lines, not one: P2 starts retreating inside 50 px and approaching outside 70 px, so it
+## does not flip at a single line (Revision 7).
 ## Chances: block 0.55 (0.75 at low health), kick 0.5 (0.3 at low health). Kick cooldown 40 ticks.
 ##
 ## The FSM reads the fighters and writes only the Intent it returns. Everything it decides is kept
@@ -32,7 +36,8 @@ enum State { IDLE, APPROACH, RETREAT, BLOCK, KICK }
 
 const DECISION_TICKS := 10
 const BLOCK_TICKS := 20
-const NEAR := 60.0
+const RETREAT_LINE := 50.0       # nearer than this: near (retreat)
+const APPROACH_LINE := 70.0      # farther than this: middle (approach)
 const FAR := 150.0
 const LOW_HEALTH := 0.25           # fraction of Fighter.MAX_HEALTH
 const BLOCK_CHANCE := 0.55
@@ -82,6 +87,15 @@ static func state_name(s: int) -> String:
 	return State.find_key(s) if State.values().has(s) else "ILLEGAL(%s)" % [s]
 
 
+## The most recent APPROACH or RETREAT in `history` (this round), or APPROACH if there is none.
+func last_move() -> int:
+	for i in range(history.size() - 1, -1, -1):
+		var s: int = history[i]["state"]
+		if s == State.APPROACH or s == State.RETREAT:
+			return s
+	return State.APPROACH
+
+
 # >>> EXERCISE 2: the transition rules
 ## Evaluates the rules once and enters exactly one state.
 func _decide(f: Fighter) -> void:
@@ -97,19 +111,26 @@ func _decide(f: Fighter) -> void:
 	if o.is_attacking() and dist <= FAR and rng.randf() < block_chance:
 		next = State.BLOCK
 		why = "1 opponent attacking"
-	elif low and not kick_ready and dist < NEAR:
+	elif low and not kick_ready and dist < RETREAT_LINE:
 		next = State.RETREAT
 		why = "2 low health, cooling down, near"
 	elif dist > FAR:
 		next = State.APPROACH
 		why = "3 far"
-	elif dist >= NEAR:
+	elif dist > APPROACH_LINE:
 		if o.state == "block" and kick_ready and rng.randf() < kick_chance:
 			next = State.KICK
 			why = "3 middle, opponent blocking, kick"
 		else:
 			next = State.APPROACH
 			why = "3 middle"
+	elif dist >= RETREAT_LINE:
+		if kick_ready and not o.is_attacking() and rng.randf() < kick_chance:
+			next = State.KICK
+			why = "3 buffer, chance to attack, kick"
+		else:
+			next = last_move()
+			why = "3 buffer, keep moving"
 	elif kick_ready and not o.is_attacking() and rng.randf() < kick_chance:
 		next = State.KICK
 		why = "3 near, chance to attack, kick"

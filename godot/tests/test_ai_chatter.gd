@@ -10,11 +10,12 @@ extends SceneTree
 ##            and forwards the call unchanged (as in test_ai_fsm.gd).
 ##
 ## A flip is two consecutive decisions, one APPROACH and the other RETREAT. Under the rules a flip
-## has a cause: the distance crossed NEAR (60 px) between the two decisions, or P1's state changed
+## has a cause: the distance moved into another band (near < 50, buffer 50-70, middle > 70;
+## Revision 7) between the two decisions, or P1's state changed
 ## (attacking, blocking), or P2's health or kick cooldown changed which rule applies. The check
 ## counts every flip and sorts it by cause, and asserts:
 ##   C1  enough decisions to measure (at least MIN_DECISIONS in the window)
-##   C2  no flip without a cause: same side of 60 px, same P1 state, same kick readiness, same
+##   C2  no flip without a cause: same distance band, same P1 state, same kick readiness, same
 ##       health band, and yet the state flipped. Under the rules that cannot happen; an FSM that
 ##       re-decides every tick, rolls where no rule rolls, or reads a changing value would.
 ##   C3  at most MAX_FLIPS (3) APPROACH<->RETREAT flips per 600 fight ticks, counted over the whole
@@ -23,7 +24,8 @@ extends SceneTree
 const HOLD_TICKS := 3
 const WALL_LIMIT_MS := 100000
 const WINDOW := 600
-const NEAR := 60.0
+const RETREAT_LINE := 50.0
+const APPROACH_LINE := 70.0
 const MIN_DECISIONS := 40
 const MAX_FLIPS := 3              # per 600 fight ticks; Zhaohui's limit (brief Revision 6, N27)
 
@@ -119,7 +121,7 @@ func report(r: Dictionary) -> void:
 		if not (pair.has(CpuFsm.State.APPROACH) and pair.has(CpuFsm.State.RETREAT)) or a["state"] == b["state"]:
 			continue
 		flips += 1
-		if (a["dist"] < NEAR) != (b["dist"] < NEAR):
+		if band(a["dist"]) != band(b["dist"]):
 			crossed += 1
 		elif a["o_state"] != b["o_state"] or a["o_attacking"] != b["o_attacking"] \
 				or (a["cd_before"] <= 1) != (b["cd_before"] <= 1) or (a["hp"] < 25) != (b["hp"] < 25):
@@ -129,7 +131,7 @@ func report(r: Dictionary) -> void:
 					CpuFsm.state_name(a["state"]), a["dist"], CpuFsm.state_name(b["state"]), b["dist"], b["o_state"]])
 	print("\n== %s: %d reads, %d decisions %s; end: phase %s, P1 %d HP, P2 %d HP ==" % [r["title"], obs.size(),
 			d.size(), counts, r.get("phase", "?"), r.get("p1", 0), r.get("p2", 0)])
-	print("    APPROACH<->RETREAT flips: %d (distance crossed 60 px: %d; P1 / cooldown / health changed: %d; no cause: %d)" % [
+	print("    APPROACH<->RETREAT flips: %d (distance changed band: %d; P1 / cooldown / health changed: %d; no cause: %d)" % [
 			flips, crossed, other_cause, no_cause.size()])
 	var run := 0
 	var longest := 0
@@ -201,3 +203,8 @@ func finish() -> void:
 	finished = true
 	print("\n%d checks, %d failed" % [checks, failures])
 	quit(1 if failures else 0)
+
+
+## 0 near (< 50), 1 buffer (50-70), 2 middle and beyond (> 70).
+func band(d: float) -> int:
+	return 0 if d < RETREAT_LINE else (1 if d <= APPROACH_LINE else 2)

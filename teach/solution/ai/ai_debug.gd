@@ -3,13 +3,15 @@ extends Node2D
 ## start. For every fighter driven by a CpuFsm it shows, above that fighter:
 ##   - the current state and the rule that chose it ("APPROACH  3 far")
 ##   - ticks to the next decision, kick cooldown, and "LOW HP" below 25 %
-##   - the distance thresholds on the ground: NEAR (60 px) and FAR (150 px) on both sides,
+##   - the distance lines on the ground on both sides: RETREAT_LINE (50 px), APPROACH_LINE (70 px)
+##     and FAR (150 px),
 ##     and a line to the opponent coloured by the band it is in
 ## Presentation only: it reads the fighters and their FSM and writes nothing on them. The text is
 ## worked out on the physics tick, after main has stepped (priority 1000), so a headless test can
 ## read `lines` without anything being drawn.
 
 const COLOR_NEAR := Color(1.0, 0.35, 0.3)
+const COLOR_BUFFER := Color(1.0, 0.6, 0.85)
 const COLOR_MIDDLE := Color(1.0, 0.8, 0.3)
 const COLOR_FAR := Color(0.45, 0.75, 1.0)
 const TEXT_Y := -96.0
@@ -72,11 +74,13 @@ func _draw() -> void:
 		var x: float = f.position.x
 		var y: float = f.position.y
 		for side in [-1.0, 1.0]:
-			draw_line(Vector2(x + side * CpuFsm.NEAR, y - 30), Vector2(x + side * CpuFsm.NEAR, y + 4), COLOR_NEAR, 1.0)
+			draw_line(Vector2(x + side * CpuFsm.RETREAT_LINE, y - 30), Vector2(x + side * CpuFsm.RETREAT_LINE, y + 4), COLOR_NEAR, 1.0)
+			draw_line(Vector2(x + side * CpuFsm.APPROACH_LINE, y - 30), Vector2(x + side * CpuFsm.APPROACH_LINE, y + 4), COLOR_MIDDLE, 1.0)
 			draw_line(Vector2(x + side * CpuFsm.FAR, y - 30), Vector2(x + side * CpuFsm.FAR, y + 4), COLOR_FAR, 1.0)
 		var ox: float = f.opponent.position.x
 		var dist := absf(ox - x)
-		var band := COLOR_NEAR if dist < CpuFsm.NEAR else (COLOR_MIDDLE if dist <= CpuFsm.FAR else COLOR_FAR)
+		var band := COLOR_NEAR if dist < CpuFsm.RETREAT_LINE else (COLOR_BUFFER if dist <= CpuFsm.APPROACH_LINE \
+				else (COLOR_MIDDLE if dist <= CpuFsm.FAR else COLOR_FAR))
 		draw_line(Vector2(x, y + 2), Vector2(ox, y + 2), band, 1.0)
 		var text: Array = lines[f.name]
 		for i in text.size():

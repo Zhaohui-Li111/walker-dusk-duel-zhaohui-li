@@ -116,7 +116,8 @@ Exit code 0 = all passed, 1 = something failed.
 - **Cause.** Rule 2 needs the kick to be cooling down. The cooldown is started in `_enter()`,
   which was all of exercise 3, so it was never started and rule 2 never came up.
 - **Fix.** Starting the cooldown is now given in the exercise 3 stub
-  (`teach/tools/stubs/3.stub`). With ex1 and ex2 solved, ex2 passes 9 / 0
+  (`teach/tools/stubs/3.stub`). With ex1 and ex2 solved, ex2 passed 9 / 0; since the two-line
+  rule (brief Revision 7) added the buffer check it passes 10 / 0
   (`logs/partial_ex12done_ex2_transitions_60fps.log`).
 
 ### 1.7 A design claim the measurement did not support
@@ -192,10 +193,10 @@ solved). Each check fails only on its own exercise, and never with `SCRIPT ERROR
 
 | Project | ex1 | ex2 | ex3 |
 |---|---|---|---|
-| solution | 9 / 0 | 9 / 0 | 13 / 0 |
+| solution | 9 / 0 | 10 / 0 | 13 / 0 |
 | starter (nothing solved) | 8 of 9 fail | 1 of 1 fails | 1 of 1 fails |
-| exercise 1 solved | 9 / 0 | 9 of 9 fail | 10 of 13 fail |
-| exercises 1 and 2 solved | 9 / 0 | 9 / 0 | 8 of 13 fail |
+| exercise 1 solved | 9 / 0 | 10 of 10 fail | 10 of 13 fail |
+| exercises 1 and 2 solved | 9 / 0 | 10 / 0 | 8 of 13 fail |
 
 Logs: `logs/<solution|starter|partial_ex1done|partial_ex12done>_<check>_60fps.log`.
 
