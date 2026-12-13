@@ -433,7 +433,7 @@ it to play the three scenarios (keys 1 / 2 / 3, R restart, F2 the AI view).
   - The chance checks catch large shifts only (margin at least ± 0.12).
   - The cost (5.5–6.5 µs per agent at Revision 8, budget 500 µs) is headless, on one machine; at
     Revision 7, on a slowed machine, one run in six had a single `read()` of 1585 µs, over the budget; it did not recur at Revision 8 (cause not established).
-  - Zhaohui's debug-view and play checks were done before Revision 7.
+  - Zhaohui checked the debug view and play on the 30 / 90 px rule ("两样都没问题"); no learner has played it.
   - No tryout yet: claims about the tutorial's effect on learners are predictions.
 - **A9 film:** to come.
 

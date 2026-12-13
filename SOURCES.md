@@ -197,7 +197,8 @@ Zhaohui on Claude Code's proposal.
     to two lines, retreat and approach, keeping the last movement between (Revision 7: 50 / 70 px),
     and chose 30 / 90 px from four measured candidates (Revision 8).
   - Approved each step's plan and each commit; found that F2 needs Fn on the laptop; did the
-    debug-view and in-play human checks ("我看了，没问题", "我玩了，没问题").
+    debug-view and in-play human checks ("我看了，没问题", "我玩了，没问题"; on the 30 / 90 px
+    rule, "两样都没问题").
   - Still to do: `teach/TUTORIAL.md`, the fresh-clone walkthrough, the tryout, the film.
 - **Claude Code (Opus 5.5):**
   - The brief's project facts, structure, translations and review notes N1–N33; the four

@@ -115,8 +115,8 @@ not established.
   CPU kicks 9 times, blocks 2, walks 5 and wins unhurt; the FSM at Revision 8 kicks 11, blocks 2
   (6 before Revision 8), walks 14 and wins at 84 HP. A design difference under option B; not tuned.
 - **Headless is not play.** Whether the CPU reads as a fair, natural opponent was judged by
-  Zhaohui in play ("我玩了，没问题"), once, before Revision 7; not by a learner. The debug-view and
-  play checks have to be repeated on the two-line rule.
+  Zhaohui in play: "我玩了，没问题" before Revision 7, and on the 30 / 90 px rule, debug view and
+  play, "两样都没问题" (Revision 8). Not by a learner.
 
 ## 3. Predicted learner challenges, beside the evidence
 

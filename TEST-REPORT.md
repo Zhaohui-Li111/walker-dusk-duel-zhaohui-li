@@ -917,6 +917,7 @@ above.
 | Check | Result |
 |---|---|
 | **Debug view, toggled in play (HUMAN CHECK)** | Zhaohui, 2026-12-12, running game at `98bb9f8` (Fn+F2 on this laptop): "我看了，没问题" (I looked; no problems). Claude Code did not watch. |
+| **Debug view and play, on the 30 / 90 px rule (HUMAN CHECK)** | Zhaohui, 2026-12-12, the game window Claude Code opened at `c8cb74a` (Revision 8), asked to look at the 30 / 90 / 150 px lines (Fn+F2) and at P2 retreating only inside 30 px and holding its movement between 30 and 90 px: "两样都没问题" (both fine). Zhaohui's words do not say how many rounds; Claude Code did not watch. |
 | **In play (HUMAN CHECK)** | Zhaohui, 2026-12-12, the game window Claude Code opened at `98bb9f8` (FSM code unchanged since): "我玩了，没问题" (I played; no problems). Zhaohui's words do not say which scenarios or how many rounds; Claude Code did not watch. |
 | **Fresh-clone walkthrough of the tutorial (HUMAN CHECK)** | **TO DO (human):** `teach/TUTORIAL.md` is not written yet. |
 | **Tryout (HUMAN CHECK)** | **TO DO (human):** not yet held. Until it is, every claim about the tutorial's effectiveness is a prediction. |
@@ -1017,6 +1018,6 @@ each. The Revision 7 spike (1585 µs) did not recur; its cause is still not esta
 - The chance checks catch large shifts only (margin at least ± 0.12).
 - State chatter still fails Zhaohui's limit in one scenario after Revision 8 (P1 still: 3.1 flips per 600 ticks against 3; 8.6 at Revision 7, 18.1 before): brief N32.
 - The cost is a headless measurement on one machine; at Revision 7, on a slowed machine, one run in six had a single `read()` over the budget (1585 µs). It did not recur at Revision 8 (slowest 25 µs); the cause is not established.
-- **Both human checks (debug view, play) were done before Revision 7.** The 30 / 90 px lines and the buffer behaviour have not been seen in play yet: TO DO (human).
+- The human checks of the debug view and play are Zhaohui's two short verdicts ("我玩了，没问题" before Revision 7; "两样都没问题" on the 30 / 90 px rule), not a structured play test.
 - Whether the FSM reads as a fair, natural opponent is not a headless question: Zhaohui's play
   check found no problem; the tryout is still to come.

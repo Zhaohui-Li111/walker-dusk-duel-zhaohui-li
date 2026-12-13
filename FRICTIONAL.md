@@ -1457,6 +1457,8 @@ exact commits are those in this repository's Git history.
   30 / 90 change. The permission check stopped it; the mutant was not run. The cost runs also
   overwrote the Revision 7 logs, including the failing run; they were restored from `d537a7a` as
   `logs/godot_cost_ai_60fps_r7_run{1,2,3}.log`.
+- Zhaohui checked the 30 / 90 px rule in the game window Claude Code opened: the debug view and
+  play, "两样都没问题" (both fine).
 
 ## 2026-12-12 — What Claude Code declined (recorded by Claude Code)
 
