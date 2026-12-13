@@ -64,11 +64,11 @@ flowchart LR
 - **Rules in Zhaohui's priority** (opponent attacking → low health → distance → cooldown), each
   chance rolled once, only where a rule calls for it, on the FSM's own seeded generator: same
   seed and same input → same fight (R10, pin 3, ex3 check 5). Distance has two lines since brief
-  Revision 7: retreat inside 50 px, approach outside 70 px, keep the last movement in between.
+  Revisions 7-8: retreat inside 30 px, approach outside 90 px, keep the last movement in between.
 - **Illegal state:** back to `IDLE` at once, counted, `push_error()`, empty `Intent` (R11, ex1
   check 6).
 - **Debug view** (`godot/game/ai_debug.gd`, F2 / Fn+F2): state, rule, next decision, cooldown,
-  `LOW HP`, the 50 / 70 / 150 px lines. It only reads: a mutant that let it write the cooldown changed
+  `LOW HP`, the 30 / 90 / 150 px lines. It only reads: a mutant that let it write the cooldown changed
   the fight and was caught (D6).
 - **Teaching projects.** `teach/solution` and `teach/starter` are standalone greybox Godot
   projects (rectangles, the engine's default font; no art or sound), with the game's `Fighter`
@@ -84,33 +84,36 @@ A6 cost-script method, three fresh processes (TEST-REPORT, "Price"):
 | | Per agent per frame | Of the budget |
 |---|---|---|
 | Frame-time difference, 2 agents vs none (median), before Revision 7 | 5.5–12.5 µs | 1.1–2.5 % |
-| The same, after Revision 7 (noisier machine; TEST-REPORT) | 2.5–30 µs | 0.5–6 % |
+| The same, after Revision 7 (slowed machine; TEST-REPORT) | 2.5–30 µs | 0.5–6 % |
 | `read()` alone, mean / slowest, before Revision 7 | about 3 µs / 32 µs | 0.6 % / 6.4 % |
 | The same, after Revision 7 | 8–16 µs / 54–193 µs, **once 1585 µs** | 1.6–3.2 % / 11–39 %, **once 317 %** |
+| Frame-time difference per agent, Revision 8 (lines 30 / 90) | 5.5–6.5 µs | 1.1–1.3 % |
+| `read()` alone, mean / slowest, Revision 8 | 3.0–3.3 µs / 14–25 µs | 0.6–0.7 % / 2.8–5 % |
 
 Cost is not a limit for this technique at this scale: a decision is a handful of comparisons six
 times a second. One exception is recorded, not explained away: after Revision 7, one cost run in six
 had a single `read()` of 1585 µs, over the 500 µs budget, and that run failed its budget check
-(`logs/godot_cost_ai_60fps_run1.log`). The old FSM, run under the same conditions, never went
-above 38 µs. The cause is not established.
+(`logs/godot_cost_ai_60fps_r7_run1.log`). The old FSM, run under the same conditions, never went
+above 38 µs. It did not recur at Revision 8, with the machine back to its earlier speed; the cause is
+not established.
 
 ### Limits
 
-- **State chatter (predicted failure 2) happened, and still does.** With one 60 px line, every
-  `APPROACH` ↔ `RETREAT` flip was that line (near and no kick → retreat; middle → approach):
-  9.6–18.1 flips per 600 ticks against Zhaohui's limit of 3 (brief N28). Zhaohui changed the
-  rule to two lines (brief Revision 7: retreat < 50 px, approach > 70 px, keep the last movement
-  between). Flips fell to 4.0–8.6 and the longest run of consecutive flips from 5 to 1, but each
-  retreat-and-return cycle is still two flips, so the chatter check still fails. Whether to widen
-  the gap, hold a state longer or change the limit is Zhaohui's decision; nothing was tuned.
+- **State chatter (predicted failure 2) happened, and still does in one scenario.** With one
+  60 px line, every `APPROACH` ↔ `RETREAT` flip was that line (near and no kick → retreat;
+  middle → approach): 9.6–18.1 flips per 600 ticks against Zhaohui's limit of 3 (brief N28).
+  Zhaohui changed the rule to two lines with the last movement kept between them: 50 / 70 px
+  (Revision 7) gave 4.0–8.6, then 30 / 90 px (Revision 8, chosen from four measured
+  candidates) gives 3.1 / 2.0 / 2.3. P1 standing still still sees 3 flips in 589 ticks, 3.1 per
+  600, so the chatter check fails in that scenario (brief N32). Nothing was tuned.
 - **Kicks that cannot land.** A `KICK` chosen at middle distance against a blocking opponent
   misses from 73 to 150 px (Aotake's kick reaches 72.18 px; brief N16). Allowed by the rules,
   kept as written.
 - **Probability checks are coarse.** A margin of at least ± 0.12 avoids false failures, so
   0.55 → 0.25 is caught but small drifts are not.
-- **Behaviour against the old CPU** (one 900-tick scripted segment): the FSM blocks three times
-  as often (6 vs 2), walks more, and is a little less lethal. That is a design difference under
-  option B; it was not tuned.
+- **Behaviour against the old CPU** (one 900-tick scripted segment, `test_pins_a9.gd`): the old
+  CPU kicks 9 times, blocks 2, walks 5 and wins unhurt; the FSM at Revision 8 kicks 11, blocks 2
+  (6 before Revision 8), walks 14 and wins at 84 HP. A design difference under option B; not tuned.
 - **Headless is not play.** Whether the CPU reads as a fair, natural opponent was judged by
   Zhaohui in play ("我玩了，没问题"), once, before Revision 7; not by a learner. The debug-view and
   play checks have to be repeated on the two-line rule.
@@ -133,10 +136,10 @@ Predicted implementation failures (Zhaohui), against what happened:
 | Predicted failure | What happened |
 |---|---|
 | 1 Behaviour regression | the FSM is measurably different from the old CPU (more blocks, more walking); recorded, not a pass condition under option B |
-| 2 State chatter | **happened**: 9.6–18.1 flips per 600 ticks against a limit of 3; cause is the rules, not the code. After the two-line rule (Revision 7) 4.0–8.6, **still over the limit** |
+| 2 State chatter | **happened**: 9.6–18.1 flips per 600 ticks against a limit of 3; cause is the rules, not the code. Two lines: 4.0–8.6 at 50 / 70 px (Revision 7), 2.0–3.1 at 30 / 90 px (Revision 8), **still over the limit in one scenario** |
 | 3 Lost determinism | did not happen: same seed and input gave identical decisions in every repeat (R10, pin 3, D6, ex3) |
 | 4 Test regression | did not happen: all earlier suites kept their counts |
-| 5 Cost | per frame, did not happen (at most 6 % of the budget); but after Revision 7 one run in six had a single `read()` of 1585 µs, over the budget, cause not established |
+| 5 Cost | per frame, did not happen (about 1.2 % of the budget at Revision 8); at Revision 7, on a slowed machine, one run in six had a single `read()` of 1585 µs, over the budget; not seen at Revision 8, cause not established |
 
 **To be added after the tryout:** who, when, which exercise, where they got stuck, what the
 check told them, their words, and what changed as a result. Until then, the claims in this

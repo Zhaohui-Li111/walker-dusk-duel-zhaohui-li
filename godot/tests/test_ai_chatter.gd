@@ -10,8 +10,8 @@ extends SceneTree
 ##            and forwards the call unchanged (as in test_ai_fsm.gd).
 ##
 ## A flip is two consecutive decisions, one APPROACH and the other RETREAT. Under the rules a flip
-## has a cause: the distance moved into another band (near < 50, buffer 50-70, middle > 70;
-## Revision 7) between the two decisions, or P1's state changed
+## has a cause: the distance moved into another band (near < 30, buffer 30-90, middle > 90;
+## Revisions 7-8) between the two decisions, or P1's state changed
 ## (attacking, blocking), or P2's health or kick cooldown changed which rule applies. The check
 ## counts every flip and sorts it by cause, and asserts:
 ##   C1  enough decisions to measure (at least MIN_DECISIONS in the window)
@@ -24,8 +24,8 @@ extends SceneTree
 const HOLD_TICKS := 3
 const WALL_LIMIT_MS := 100000
 const WINDOW := 600
-const RETREAT_LINE := 50.0
-const APPROACH_LINE := 70.0
+const RETREAT_LINE := 30.0
+const APPROACH_LINE := 90.0
 const MIN_DECISIONS := 40
 const MAX_FLIPS := 3              # per 600 fight ticks; Zhaohui's limit (brief Revision 6, N27)
 
@@ -205,6 +205,6 @@ func finish() -> void:
 	quit(1 if failures else 0)
 
 
-## 0 near (< 50), 1 buffer (50-70), 2 middle and beyond (> 70).
+## 0 near (< 30), 1 buffer (30-90), 2 middle and beyond (> 90).
 func band(d: float) -> int:
 	return 0 if d < RETREAT_LINE else (1 if d <= APPROACH_LINE else 2)

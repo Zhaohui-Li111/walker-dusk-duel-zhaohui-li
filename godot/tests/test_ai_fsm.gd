@@ -19,10 +19,10 @@ extends SceneTree
 ##   R1  round start: IDLE for the first 10 reads, no movement; the first decision is read 10
 ##   R2  decisions only every 10 reads; after BLOCK, 20
 ##   R3  far (> 150 px): APPROACH, and P2 walks toward P1
-##   R4  middle (> 70 to 150): opponent blocking and kick ready: KICK with the kick chance, else
+##   R4  middle (> 90 to 150): opponent blocking and kick ready: KICK with the kick chance, else
 ##       APPROACH; any other opponent state (incl. retreating): APPROACH
-##   R5  near (< 50): kick ready and opponent not attacking: KICK with the kick chance, else RETREAT;
-##       otherwise RETREAT. Buffer (50-70, Revision 7): kick ready and opponent not attacking: KICK
+##   R5  near (< 30): kick ready and opponent not attacking: KICK with the kick chance, else RETREAT;
+##       otherwise RETREAT. Buffer (30-90, Revisions 7-8): kick ready and opponent not attacking: KICK
 ##       with the kick chance; otherwise, and on a failed roll, the last APPROACH / RETREAT of the
 ##       round (APPROACH if none). Buffer kick rolls are counted with the near ones.
 ##   R6  opponent attacking within 150 px: BLOCK with the block chance, else the next rule
@@ -37,8 +37,8 @@ extends SceneTree
 const HOLD_TICKS := 3
 const WALL_LIMIT_MS := 110000
 const ROUND_TICKS := 2400
-const RETREAT_LINE := 50.0
-const APPROACH_LINE := 70.0
+const RETREAT_LINE := 30.0
+const APPROACH_LINE := 90.0
 const FAR := 150.0
 const LOW_HP := 25
 const COOLDOWN := 40
@@ -47,7 +47,8 @@ const CHANCES := {"block": 0.55, "block low": 0.75, "kick near": 0.5, "kick near
 const MIN_SAMPLES := 30
 const SEEDS_B := [101, 102, 103, 104]
 const SEEDS_C := [201, 202, 203, 204, 205, 206]
-const SEEDS_D := [401, 402, 403]    # 403 added with Revision 7: the buffer left the middle kick 5 samples short
+const SEEDS_D := [401, 402, 403, 404]    # 403 added with Revision 7: the buffer left the middle kick 5 samples short;
+                                         # 404 (low health) with Revision 8: the low middle kick was 9 short
 
 var checks := 0
 var failures := 0
@@ -118,7 +119,7 @@ func _run() -> void:
 	var wall := []
 	for i in SEEDS_D.size():
 		wall.append(await block_wall_round("D seed %d: P1 holds block all round%s" % [
-			SEEDS_D[i], ", P2 at 20 HP" if i == 1 else ""], SEEDS_D[i], i == 1))
+			SEEDS_D[i], ", P2 at 20 HP" if i % 2 == 1 else ""], SEEDS_D[i], i % 2 == 1))
 	var again := await mixed_round("B seed %d again: same seed, same input" % SEEDS_B[0], SEEDS_B[0], false)
 	await scenario_illegal_state()
 

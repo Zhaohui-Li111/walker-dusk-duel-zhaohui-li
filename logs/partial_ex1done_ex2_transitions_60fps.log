@@ -45,7 +45,11 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
     600 reads, 59 decisions
 
-== the rules, at 665 decisions ==
+== low health, P1 press, seed 51 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    600 reads, 59 decisions
+
+== the rules, at 724 decisions ==
 FAIL [1] P1 attacking within 150 px: BLOCK, or on a failed roll the next rule (187 decisions, 187 not allowed)
       HINT: rule 1 comes first: test `opponent.is_attacking()` and the distance before anything else, and roll the block chance only there.
         first: read 20, 50 px, P1 kick (attacking), P2 100 HP, cooldown 0, last move APPROACH: chose IDLE; allowed ["BLOCK", "APPROACH"]
@@ -54,23 +58,23 @@ FAIL [2] low health, kick cooling down, near: RETREAT (0 decisions, 0 not allowe
 FAIL [3 far] farther than 150 px: APPROACH (27 decisions, 27 not allowed)
       HINT: check the order of conditions in _decide(): at more than FAR px, nothing but rule 1 can win over APPROACH.
         first: read 10, 200 px, P1 idle, P2 100 HP, cooldown 0, last move APPROACH: chose IDLE; allowed ["APPROACH"]
-FAIL [3 middle] more than 70 to 150 px: APPROACH, or KICK against a blocking P1 when the kick is ready (206 decisions, 206 not allowed)
+FAIL [3 middle] more than 90 to 150 px: APPROACH, or KICK against a blocking P1 when the kick is ready (139 decisions, 139 not allowed)
       HINT: in the middle band only a blocking opponent (state == "block") with the kick ready gives a kick roll; everything else approaches.
-        first: read 130, 74 px, P1 walk, P2 64 HP, cooldown 0, last move APPROACH: chose IDLE; allowed ["APPROACH"]
-FAIL [3 buffer] 50-70 px: KICK on the kick roll when ready and P1 is not attacking, else keep the last movement state (101 decisions, 101 not allowed)
+        first: read 520, 90 px, P1 walk, P2 42 HP, cooldown 0, last move APPROACH: chose IDLE; allowed ["APPROACH"]
+FAIL [3 buffer] 30-90 px: KICK on the kick roll when ready and P1 is not attacking, else keep the last movement state (242 decisions, 242 not allowed)
       HINT: between the two lines, do not choose by distance: keep moving the way you last moved (last_move()); only a kick roll can change that.
         first: read 10, 50 px, P1 crouch, P2 100 HP, cooldown 0, last move APPROACH: chose IDLE; allowed ["KICK", "APPROACH"]
-FAIL [3 near] nearer than 50 px: KICK on the kick roll when ready and P1 is not attacking, else RETREAT (144 decisions, 144 not allowed)
+FAIL [3 near] nearer than 30 px: KICK on the kick roll when ready and P1 is not attacking, else RETREAT (129 decisions, 129 not allowed)
       HINT: near, a kick needs both the kick ready and P1 not attacking; when there is no chance to attack, RETREAT.
-        first: read 50, 46 px, P1 walk, P2 86 HP, cooldown 0, last move APPROACH: chose IDLE; allowed ["KICK", "RETREAT"]
-    situations seen: ["1 attacked / 3 buffer, keep APPROACH 35", "1 attacked / 3 middle, P1 attacking 108", "1 attacked / 3 near, no chance 44", "3 buffer, chance to attack 101", "3 far 27", "3 middle, P1 blocking, ready 92", "3 middle, P1 crouch 9", "3 middle, P1 idle 30", "3 middle, P1 jump 15", "3 middle, P1 walk 60", "3 near, chance to attack 144"]
+        first: read 250, 25 px, P1 walk, P2 64 HP, cooldown 0, last move APPROACH: chose IDLE; allowed ["KICK", "RETREAT"]
+    situations seen: ["1 attacked / 3 buffer, keep APPROACH 113", "1 attacked / 3 middle, P1 attacking 59", "1 attacked / 3 near, no chance 15", "3 buffer, chance to attack 242", "3 far 27", "3 middle, P1 blocking, ready 81", "3 middle, P1 crouch 7", "3 middle, P1 idle 17", "3 middle, P1 walk 34", "3 near, chance to attack 129"]
 FAIL [1] BLOCK when P1 attacks, P2 at full health: 0 of 69 = 0.00, rule 0.55 +/- 0.18
       HINT: roll rng.randf() < BLOCK_CHANCE once, only when P1 is attacking within FAR. Rolling twice, or rolling for every decision, changes the rate.
 FAIL [1 low] BLOCK when P1 attacks, P2 below 25 HP: 0 of 118 = 0.00, rule 0.75 +/- 0.12
       HINT: below 25 % health the block chance is BLOCK_CHANCE_LOW: pick the chance from `low` before the rules.
-FAIL [3 kick] KICK when there is a kick roll, P2 at full health: 0 of 210 = 0.00, rule 0.50 +/- 0.12
+FAIL [3 kick] KICK when there is a kick roll, P2 at full health: 0 of 223 = 0.00, rule 0.50 +/- 0.12
       HINT: roll rng.randf() < KICK_CHANCE only when the rule allows a kick (middle vs a blocker, or buffer or near with a chance to attack).
-FAIL [3 kick low] KICK when there is a kick roll, P2 below 25 HP: 0 of 127 = 0.00, rule 0.30 +/- 0.12
+FAIL [3 kick low] KICK when there is a kick roll, P2 below 25 HP: 0 of 229 = 0.00, rule 0.30 +/- 0.12
       HINT: below 25 % health the kick chance is KICK_CHANCE_LOW.
 
 10 checks, 10 failed

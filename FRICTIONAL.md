@@ -1442,6 +1442,22 @@ exact commits are those in this repository's Git history.
 - Zhaohui confirmed the three readings in the build ("N29 三处都同意"). The debug-view and play
   checks predate the change.
 
+## 2026-12-12 — Lines at 30 and 90 px (recorded by Claude Code)
+
+- Zhaohui kept the limit ("最多3次") and left the rest to Claude Code ("剩下的你看吧"). Claude Code
+  measured four candidate changes in a temporary copy but did not pick one: numbers chosen against
+  the chatter check would be tuning to pass it. Zhaohui chose 30 / 90 px (Revision 8).
+- Chatter 3.1 / 2.0 / 2.3 per 600 ticks: one scenario still over 3 (N32), left failing.
+- What the change broke, and the fixes: `test_ai_fsm.gd`'s low middle kick fell to 21 samples
+  (a low-health seed added, minimum kept); exercise 2's rule 2 never came up on the partial
+  starter (a walk-in scenario added to the check); the pin check skipped pinned counts the run no
+  longer produced (now every key is checked, floats with a tolerance).
+- An agent mistake, caught before it did harm: to run a mutant, Claude Code meant to restore
+  `cpu_fsm.gd` with `git checkout` afterwards, which would have thrown away the uncommitted
+  30 / 90 change. The permission check stopped it; the mutant was not run. The cost runs also
+  overwrote the Revision 7 logs, including the failing run; they were restored from `d537a7a` as
+  `logs/godot_cost_ai_60fps_r7_run{1,2,3}.log`.
+
 ## 2026-12-12 — What Claude Code declined (recorded by Claude Code)
 
 - Asked to write the remaining items ("剩下两项你写吧"), Claude Code wrote REPORT.md, SOURCES,

@@ -17,16 +17,16 @@ extends RefCounted
 ## Transition rules, in priority order (CHANGE-BRIEF.md, Revisions 2-4 and 7; distances are origin
 ## to origin, in px):
 ##   1  opponent attacking, within FAR (150): BLOCK with the block chance, else fall through
-##   2  own health low (< 25 %), kick cooling down, near (< 50): RETREAT
+##   2  own health low (< 25 %), kick cooling down, near (< 30): RETREAT
 ##   3  far (> 150): APPROACH
-##      middle (> 70 to 150): opponent blocking and kick ready: KICK with the kick chance, else
+##      middle (> 90 to 150): opponent blocking and kick ready: KICK with the kick chance, else
 ##                            APPROACH; any other opponent state: APPROACH
-##      buffer (50-70): kick ready and opponent not attacking: KICK with the kick chance; otherwise,
+##      buffer (30-90): kick ready and opponent not attacking: KICK with the kick chance; otherwise,
 ##                      and on a failed roll, the last movement state (APPROACH or RETREAT)
-##      near (< 50): kick ready and opponent not attacking: KICK with the kick chance, else RETREAT;
+##      near (< 30): kick ready and opponent not attacking: KICK with the kick chance, else RETREAT;
 ##                   otherwise: RETREAT
-## Two lines, not one: P2 starts retreating inside 50 px and approaching outside 70 px, so it
-## does not flip at a single line (Revision 7).
+## Two lines, not one: P2 starts retreating inside 30 px and approaching outside 90 px, so it
+## does not flip at a single line (Revision 7; 30 / 90 px since Revision 8).
 ## Chances: block 0.55 (0.75 at low health), kick 0.5 (0.3 at low health). Kick cooldown 40 ticks.
 ##
 ## The FSM reads the fighters and writes only the Intent it returns. Everything it decides is kept
@@ -36,8 +36,8 @@ enum State { IDLE, APPROACH, RETREAT, BLOCK, KICK }
 
 const DECISION_TICKS := 10
 const BLOCK_TICKS := 20
-const RETREAT_LINE := 50.0       # nearer than this: near (retreat)
-const APPROACH_LINE := 70.0      # farther than this: middle (approach)
+const RETREAT_LINE := 30.0       # nearer than this: near (retreat)
+const APPROACH_LINE := 90.0      # farther than this: middle (approach)
 const FAR := 150.0
 const LOW_HEALTH := 0.25           # fraction of Fighter.MAX_HEALTH
 const BLOCK_CHANCE := 0.55

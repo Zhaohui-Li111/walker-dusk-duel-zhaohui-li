@@ -119,6 +119,12 @@ Exit code 0 = all passed, 1 = something failed.
   (`teach/tools/stubs/3.stub`). With ex1 and ex2 solved, ex2 passed 9 / 0; since the two-line
   rule (brief Revision 7) added the buffer check it passes 10 / 0
   (`logs/partial_ex12done_ex2_transitions_60fps.log`).
+- **The same failure again (brief Revision 8).** With the retreat line moved to 30 px, the same
+  line came back on the partial starter: with exercise 3 stubbed P2 stands still, and P1's random
+  rounds no longer brought it within 30 px. The check now adds a low-health round where P1 holds
+  walk toward P2 and stays in contact (`check_base.gd`, mode `press`); rule 2 then has 28 decisions
+  on the partial starter and ex2 passes 10 / 0. Lesson for the check: a rule that needs a narrow
+  situation needs a scenario that produces it on purpose, not by chance.
 
 ### 1.7 A design claim the measurement did not support
 

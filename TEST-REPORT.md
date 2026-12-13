@@ -837,7 +837,7 @@ zeroes the FSM's cooldown while drawing): D6 failed, 55 vs 54, first difference 
 
 Empty-scene baseline, 60 warm-up and 300 timed frames, `--fixed-fps 60`, debug view off, at the
 most agents the design allows (2: P1 handed to a second FSM in this script only). Medians in µs
-per frame; logs `logs/godot_cost_ai_60fps_run{1,2,3}.log`, 21 / 0 each.
+per frame; logs `logs/godot_cost_ai_60fps_run{1,2,3}.log` as committed in `55c8dc2` (later runs reuse the names), 21 / 0 each.
 
 | Case | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|
@@ -961,7 +961,7 @@ under the same conditions for comparison (a worktree at `801441d`). Medians, µs
 
 | Set | Per agent (F2 − N) / 2 | `read()` mean | `read()` slowest | Checks |
 |---|---|---|---|---|
-| Revision 7, `logs/godot_cost_ai_60fps_run{1,2,3}.log` | 7.5 / 26.5 / 30.0 | 15.8 / 11.7 / 8.0 | **1585** / 75 / 54 | **run 1: 1 failed** (`[budget] the slowest single read() of 562: 1585 µs <= 500 µs`); runs 2–3: 21 / 0 |
+| Revision 7, `logs/godot_cost_ai_60fps_r7_run{1,2,3}.log` (first copies in `d537a7a`) | 7.5 / 26.5 / 30.0 | 15.8 / 11.7 / 8.0 | **1585** / 75 / 54 | **run 1: 1 failed** (`[budget] the slowest single read() of 562: 1585 µs <= 500 µs`); runs 2–3: 21 / 0 |
 | Revision 7, `logs/godot_cost_ai_60fps_r7_set2_run{1,2,3}.log` | 22.5 / 2.5 / 29.0 | 11.2 / 13.0 / 13.0 | 171 / 169 / 193 | 21 / 0 each |
 | Old FSM, same conditions, `logs/godot_cost_ai_60fps_r7_oldfsm_run{1,2,3}.log` | 4.0 / 13.5 / 13.0 | 2.8 / 9.0 / 10.4 | 16 / 38 / 36 | 21 / 0 each |
 
@@ -971,11 +971,52 @@ old FSM (16–38 µs). One run in six went over the budget for one frame. The ca
 established: `last_move()` scans the round's decision history backwards, which is short here
 (about 30 entries), and the machine was noisy. Recorded as a failure, not explained away.
 
+## Revision 8: lines at 30 and 90 px (re-run 2026-12-12)
+
+Zhaohui kept the limit of 3 and chose lines at 30 / 90 px from four candidates measured in a
+temporary copy (brief Revision 8, N31; the code was restored after each). All rules otherwise as in
+Revision 7. `cpu_fsm.gd` and the debug view are byte-identical between the game and the solution.
+
+| Check | Revision 7 (50 / 70) | Revision 8 (30 / 90) |
+|---|---|---|
+| Earlier suites (13, hurt flash at 30 / 60 / 144) | baseline counts | baseline counts, unchanged |
+| `test_ai_fsm.gd` | 32 / 0 | first run 1 failed: "kick middle low" had 21 samples, short of 30 (the middle band is now 90–150). Seed 404 added to the block-wall rounds, at low health (402 and 404 low); minimum unchanged: **32 / 0** |
+| `test_ai_debug.gd` | 10 / 0 | 10 / 0 |
+| `test_ai_chatter.gd` C3 (limit 3) | 8.6 / 4.0 / 8.6, FAIL | **3.1 / 2.0 / 2.3: 1 failed** (P1 still: 3 flips in 589 ticks); C2 PASS (3, 2, 2 flips, each with a cause) |
+| `test_pins_a9.gd` | 20 / 0 | 7 of 19 failed as expected, pin 3 held (`logs/godot_test_pins_a9_60fps_r8_before_repin.log`); re-pinned in its own commit: **19 / 0**, twice |
+| `ex1` / `ex2` / `ex3`, solution | 9 / 0, 10 / 0, 13 / 0 | 9 / 0, 10 / 0, 13 / 0 |
+| same, starter | 8 of 9, 1 of 1, 1 of 1 failed | unchanged; 0 `SCRIPT ERROR` |
+| partial starter, exercise 1 solved | 9 / 0, 10 of 10, 10 of 13 failed | unchanged |
+| partial starter, exercises 1–2 solved | 9 / 0, 10 / 0, 8 of 13 failed | first run **ex2 1 failed**: rule 2 had 0 decisions. Fixed in the check, see below: 9 / 0, 10 / 0, 8 of 13 failed |
+
+**Exercise 2 depended on exercise 3 again.** Rule 2 needs P2 near (< 30 px) at low health with the
+kick cooling down. With exercise 3 stubbed P2 does not move, and P1's random rounds no longer came
+that close, so a learner with a correct exercise 2 would have failed check [2] with "0 decisions".
+The check now adds one low-health round where P1 holds walk toward P2 and stays in contact
+(`check_base.gd`, mode `press`, seed 51). Rule 2: 28 decisions on the partial starter, 32 on the
+solution.
+
+**The pin check had a gap.** It compared only the counts the run produced, so a pinned count the
+run no longer produced was skipped: "P1 kick blocked" (3) and "P1 punch whiff" (1) disappeared
+without a failure. Pin 2 now checks every key, pinned or measured, and compares floats within
+0.005 (CLAUDE.md, headless facts). Its first run against the new values failed on
+`P2 x = 150.64 (got 150.64)`: `snappedf`'s result and the literal differed in the last bit.
+
+Rules after Revision 8 (`test_ai_fsm.gd`): block 43 / 67 = 0.64 (0.55 ± 0.18), block low 64 / 89 =
+0.72 (0.75 ± 0.14), near and buffer kick 130 / 233 = 0.56 (0.50 ± 0.12), low 101 / 366 = 0.28
+(0.30 ± 0.12), middle kick 18 / 31 = 0.58 (0.50 ± 0.27), low 10 / 34 = 0.29 (0.30 ± 0.24); R2
+1631 decisions on schedule; "buffer, keep moving" 579 decisions; rule 2 30.
+
+**Cost after Revision 8** (three fresh processes, `logs/godot_cost_ai_60fps_run{1,2,3}.log`; no game
+window open; the machine back to the speed of `55c8dc2`, empty scene 4–9 µs): per agent 6.0 / 6.5 /
+5.5 µs (about 1.2 % of the 500 µs budget); `read()` mean 3.0–3.3 µs, slowest 14 / 21 / 25 µs; 21 / 0
+each. The Revision 7 spike (1585 µs) did not recur; its cause is still not established.
+
 ## Honest limitations (A9)
 
 - The chance checks catch large shifts only (margin at least ± 0.12).
-- State chatter still fails Zhaohui's limit after Revision 7 (8.6 flips per 600 ticks against 3; was 18.1): brief N28.
-- The cost is a headless measurement on one noisy machine; after Revision 7 one run in six had a single `read()` over the budget (1585 µs), cause not established.
-- **Both human checks (debug view, play) were done before Revision 7.** The 50 / 70 px lines and the buffer behaviour have not been seen in play yet: TO DO (human).
+- State chatter still fails Zhaohui's limit in one scenario after Revision 8 (P1 still: 3.1 flips per 600 ticks against 3; 8.6 at Revision 7, 18.1 before): brief N32.
+- The cost is a headless measurement on one machine; at Revision 7, on a slowed machine, one run in six had a single `read()` over the budget (1585 µs). It did not recur at Revision 8 (slowest 25 µs); the cause is not established.
+- **Both human checks (debug view, play) were done before Revision 7.** The 30 / 90 px lines and the buffer behaviour have not been seen in play yet: TO DO (human).
 - Whether the FSM reads as a fair, natural opponent is not a headless question: Zhaohui's play
   check found no problem; the tryout is still to come.

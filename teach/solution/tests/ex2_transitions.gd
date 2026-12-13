@@ -11,14 +11,14 @@ extends "res://tests/check_base.gd"
 ##
 ##   1  P1 attacking, distance <= 150: BLOCK with the block chance (0.55, or 0.75 below 25 HP);
 ##      if the roll fails, the next rule decides
-##   2  P2 below 25 HP, kick cooling down, distance < 50: RETREAT
+##   2  P2 below 25 HP, kick cooling down, distance < 30: RETREAT
 ##   3  far (> 150): APPROACH
-##      middle (> 70 to 150): P1 blocking and kick ready: KICK with the kick chance, else APPROACH;
+##      middle (> 90 to 150): P1 blocking and kick ready: KICK with the kick chance, else APPROACH;
 ##                            P1 doing anything else: APPROACH
-##      buffer (50-70): kick ready and P1 not attacking: KICK with the kick chance; otherwise, and
+##      buffer (30-90): kick ready and P1 not attacking: KICK with the kick chance; otherwise, and
 ##                      on a failed roll, the last movement state: the round's most recent APPROACH
 ##                      or RETREAT (APPROACH if there is none yet)
-##      near (< 50): kick ready and P1 not attacking: KICK with the kick chance, else RETREAT;
+##      near (< 30): kick ready and P1 not attacking: KICK with the kick chance, else RETREAT;
 ##                   otherwise RETREAT
 ##   "kick ready": the cooldown is 0 when _decide() runs (read() has already counted it down).
 ##
@@ -37,6 +37,10 @@ func _run() -> void:
 	for s in [31, 32, 33, 34]:
 		runs.append(await scenario("res://scenes/low_health.tscn", "low health", "random", s, 900))
 	runs.append(await scenario("res://scenes/low_health.tscn", "low health", "block", 41, 600))
+	# P1 walks in and stays in contact: the near distance at low health, so rule 2 comes up even
+	# while exercise 3 is not done (lines 30 / 90, brief Revision 8: the random rounds no longer
+	# reach it then).
+	runs.append(await scenario("res://scenes/low_health.tscn", "low health", "press", 51, 600))
 
 	var all_d := []
 	for obs in runs:
@@ -84,11 +88,11 @@ func _run() -> void:
 					"rule 2 (own survival) comes before the distance rules. Low health is health < MAX_HEALTH * LOW_HEALTH; kick ready is cooldown == 0."],
 			"3 far": ["3 far", "farther than 150 px: APPROACH",
 					"check the order of conditions in _decide(): at more than FAR px, nothing but rule 1 can win over APPROACH."],
-			"3 middle": ["3 middle", "more than 70 to 150 px: APPROACH, or KICK against a blocking P1 when the kick is ready",
+			"3 middle": ["3 middle", "more than 90 to 150 px: APPROACH, or KICK against a blocking P1 when the kick is ready",
 					"in the middle band only a blocking opponent (state == \"block\") with the kick ready gives a kick roll; everything else approaches."],
-			"3 buffer": ["3 buffer", "50-70 px: KICK on the kick roll when ready and P1 is not attacking, else keep the last movement state",
+			"3 buffer": ["3 buffer", "30-90 px: KICK on the kick roll when ready and P1 is not attacking, else keep the last movement state",
 					"between the two lines, do not choose by distance: keep moving the way you last moved (last_move()); only a kick roll can change that."],
-			"3 near": ["3 near", "nearer than 50 px: KICK on the kick roll when ready and P1 is not attacking, else RETREAT",
+			"3 near": ["3 near", "nearer than 30 px: KICK on the kick roll when ready and P1 is not attacking, else RETREAT",
 					"near, a kick needs both the kick ready and P1 not attacking; when there is no chance to attack, RETREAT."]}
 	for k in labels:
 		var w: Array = wrong.get(k, [0, ""])

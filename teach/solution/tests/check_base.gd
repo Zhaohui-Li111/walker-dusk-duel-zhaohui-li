@@ -144,7 +144,8 @@ func drive_randomly(n: int, seed_value: int) -> void:
 
 
 ## Runs one scenario for n ticks and returns the Spy's records (see stop()).
-## mode: "still" (P1 does nothing), "random" (P1's seeded random actions), "block" (P1 holds block).
+## mode: "still" (P1 does nothing), "random" (P1's seeded random actions), "block" (P1 holds block),
+## "press" (P1 holds walk toward P2: it walks in and stays in contact).
 func scenario(scene_path: String, title: String, mode: String, seed_value: int, n: int) -> Array:
 	if not await start(scene_path, "%s, P1 %s, seed %d" % [title, mode, seed_value]):
 		return []
@@ -152,6 +153,8 @@ func scenario(scene_path: String, title: String, mode: String, seed_value: int, 
 		await drive_randomly(n, seed_value)
 	elif mode == "block":
 		await hold(KEY_L, n)
+	elif mode == "press":
+		await hold(KEY_D if arena.p2.position.x > arena.p1.position.x else KEY_A, n)
 	else:
 		await wait_ticks(n)
 	var obs := await stop()

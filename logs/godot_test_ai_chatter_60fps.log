@@ -13,25 +13,25 @@ A9 state chatter: Godot 4.7.2-stable (official); headless, nothing is drawn
     HARNESS: P2's controller wrapped in a Spy around CpuFsm.new(7273)
     INPUT: D 30 ticks, A 30 ticks, repeated
 
-== P1 still: 489 reads, 48 decisions { "APPROACH": 28, "KICK": 8, "RETREAT": 12 }; end: phase ko, P1 0 HP, P2 100 HP ==
-    APPROACH<->RETREAT flips: 7 (distance changed band: 7; P1 / cooldown / health changed: 0; no cause: 0)
-    flips per 600 ticks: 8.6; longest run of consecutive flips: 1 decisions
-PASS [C1] P1 still: 48 decisions in the window (at least 40)
-PASS [C2] P1 still: every APPROACH<->RETREAT flip has a cause (7 flips, 0 without)
-FAIL [C3] P1 still: at most 3 APPROACH<->RETREAT flips per 600 ticks (got 7 in 489 reads = 8.6 per 600)
+== P1 still: 589 reads, 58 decisions { "APPROACH": 32, "KICK": 10, "RETREAT": 16 }; end: phase ko, P1 0 HP, P2 100 HP ==
+    APPROACH<->RETREAT flips: 3 (distance changed band: 3; P1 / cooldown / health changed: 0; no cause: 0)
+    flips per 600 ticks: 3.1; longest run of consecutive flips: 1 decisions
+PASS [C1] P1 still: 58 decisions in the window (at least 40)
+PASS [C2] P1 still: every APPROACH<->RETREAT flip has a cause (3 flips, 0 without)
+FAIL [C3] P1 still: at most 3 APPROACH<->RETREAT flips per 600 ticks (got 3 in 589 reads = 3.1 per 600)
 
-== P1 holds block: 600 reads, 59 decisions { "APPROACH": 32, "KICK": 11, "RETREAT": 16 }; end: phase fight, P1 100 HP, P2 100 HP ==
-    APPROACH<->RETREAT flips: 4 (distance changed band: 4; P1 / cooldown / health changed: 0; no cause: 0)
-    flips per 600 ticks: 4.0; longest run of consecutive flips: 1 decisions
+== P1 holds block: 600 reads, 59 decisions { "APPROACH": 35, "KICK": 11, "RETREAT": 13 }; end: phase fight, P1 100 HP, P2 100 HP ==
+    APPROACH<->RETREAT flips: 2 (distance changed band: 2; P1 / cooldown / health changed: 0; no cause: 0)
+    flips per 600 ticks: 2.0; longest run of consecutive flips: 1 decisions
 PASS [C1] P1 holds block: 59 decisions in the window (at least 40)
-PASS [C2] P1 holds block: every APPROACH<->RETREAT flip has a cause (4 flips, 0 without)
-FAIL [C3] P1 holds block: at most 3 APPROACH<->RETREAT flips per 600 ticks (got 4 in 600 reads = 4.0 per 600)
+PASS [C2] P1 holds block: every APPROACH<->RETREAT flip has a cause (2 flips, 0 without)
+PASS [C3] P1 holds block: at most 3 APPROACH<->RETREAT flips per 600 ticks (got 2 in 600 reads = 2.0 per 600)
 
-== P1 walks in and out: 489 reads, 48 decisions { "APPROACH": 18, "KICK": 8, "RETREAT": 22 }; end: phase ko, P1 0 HP, P2 100 HP ==
-    APPROACH<->RETREAT flips: 7 (distance changed band: 7; P1 / cooldown / health changed: 0; no cause: 0)
-    flips per 600 ticks: 8.6; longest run of consecutive flips: 1 decisions
-PASS [C1] P1 walks in and out: 48 decisions in the window (at least 40)
-PASS [C2] P1 walks in and out: every APPROACH<->RETREAT flip has a cause (7 flips, 0 without)
-FAIL [C3] P1 walks in and out: at most 3 APPROACH<->RETREAT flips per 600 ticks (got 7 in 489 reads = 8.6 per 600)
+== P1 walks in and out: 519 reads, 51 decisions { "APPROACH": 25, "KICK": 10, "RETREAT": 16 }; end: phase ko, P1 0 HP, P2 100 HP ==
+    APPROACH<->RETREAT flips: 2 (distance changed band: 2; P1 / cooldown / health changed: 0; no cause: 0)
+    flips per 600 ticks: 2.3; longest run of consecutive flips: 1 decisions
+PASS [C1] P1 walks in and out: 51 decisions in the window (at least 40)
+PASS [C2] P1 walks in and out: every APPROACH<->RETREAT flip has a cause (2 flips, 0 without)
+PASS [C3] P1 walks in and out: at most 3 APPROACH<->RETREAT flips per 600 ticks (got 2 in 519 reads = 2.3 per 600)
 
-9 checks, 3 failed
+9 checks, 1 failed

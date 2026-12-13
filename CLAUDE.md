@@ -106,9 +106,10 @@
   tutorial, it is recorded in `SOURCES.md`.
 - The brief marks each section's author in its heading ("— Zhaohui" / "— Claude Code",
   `CHANGE-BRIEF.md:14-19`). It is only appended to, with dated revisions.
-- Each A9 rule's numbers (50 / 70 / 150 px since brief Revision 7, was 60 / 150; 0.55 / 0.75
-  block, 0.5 / 0.3 kick, 40-tick cooldown, 10-tick decision, 20-tick block) are Zhaohui's initial
-  design values: never tuned to make a test pass (`CHANGE-BRIEF.md:533-534`).
+- Each A9 rule's numbers (30 / 90 / 150 px since brief Revision 8, was 60 / 150, then
+  50 / 70 / 150; 0.55 / 0.75 block, 0.5 / 0.3 kick, 40-tick cooldown, 10-tick decision, 20-tick
+  block) are Zhaohui's initial design values: never tuned to make a test pass
+  (`CHANGE-BRIEF.md:533-534`).
 
 ## One authority
 

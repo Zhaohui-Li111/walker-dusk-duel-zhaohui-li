@@ -6,9 +6,9 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 PASS [1] the FSM starts in IDLE (got IDLE)
 PASS [2] read() counts its calls: the game called it 40 times, `reads` = 40
 PASS [3] the first decision is on read 10 (got 10)
-PASS [4] on all 192 reads the state is one of ["IDLE", "APPROACH", "RETREAT", "BLOCK", "KICK"] (0 were not)
+PASS [4] on all 196 reads the state is one of ["IDLE", "APPROACH", "RETREAT", "BLOCK", "KICK"] (0 were not)
 PASS [5] 19 decisions, every 10 reads, and the state changes only on them (0 wrong)
-    SETUP: CpuFsm.state = 99 after read 192 (a value outside State)
+    SETUP: CpuFsm.state = 99 after read 196 (a value outside State)
 ERROR: CpuFsm: illegal state 99; back to IDLE
    at: push_error (core/variant/variant_utility.cpp:1023)
    GDScript backtrace (most recent call first):

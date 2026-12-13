@@ -780,3 +780,27 @@ if the kick is ready, still roll the kick chance).
   confirmed as built: rule 2 uses the retreat line (< 50 px); the last movement state is the most
   recent `APPROACH` or `RETREAT` decision in the round, `APPROACH` if none; rule 1 is handled first
   in the buffer. No code or oracle change.
+
+## Revision 8 · 2026-12-12 · Lines at 30 and 90 px — Zhaohui
+
+Zhaohui kept the chatter limit ("最多3次", at most 3 flips per 600 fight ticks), left the choice to
+Claude Code ("剩下的你看吧"), and, shown four candidate changes measured in a temporary copy, chose
+one (as given: "Use 30 ／ 90"):
+
+- **Retreat line 30 px, approach line 90 px** (were 50 and 70). Everything else in Revision 7
+  stands: near < 30, buffer 30–90 keeps the last movement state (kick still rolled when ready),
+  middle > 90 to 150, far > 150; rule 2 uses the retreat line (N29).
+
+### Review notes on Revision 8 — Claude Code
+
+- **N31 — Why Zhaohui chose, not Claude Code.** The four candidates were measured against the
+  chatter check itself, so picking the numbers would have been tuning to pass a test (implementation
+  note, Revision 2). Measured flips per 600 ticks (P1 still / blocking / pacing): 40 / 80 px
+  5.7 / 3.0 / 2.4; **30 / 90 px 3.1 / 2.0 / 2.3**; 50 / 70 with `RETREAT` held 30 ticks
+  7.0 / 6.0 / 7.1; both movement states held 30 ticks 8.0 / 4.0 / 9.0. None met the limit in all
+  three scenarios.
+- **N32 — As built, C3 still fails in one scenario [OPEN].** P1 standing still: 3 flips in 589
+  ticks (the round ends by KO), 3.1 per 600, over 3. The other two pass. Not tuned.
+- **N33 — What the lines cost.** P2 now lets the opponent come within 30 px before it retreats,
+  and between 72 px (Aotake's kick reach) and 90 px it keeps its last movement instead of
+  approaching. The debug view draws the 30 and 90 px lines; how it plays is Zhaohui's to see.

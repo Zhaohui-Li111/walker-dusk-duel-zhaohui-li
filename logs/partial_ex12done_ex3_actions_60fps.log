@@ -59,33 +59,33 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 == actions ==
 PASS [1 IDLE] IDLE: the action is right on 140 of 140 reads
-FAIL [1 APPROACH] APPROACH: the action is right on 0 of 3483 reads
+FAIL [1 APPROACH] APPROACH: the action is right on 0 of 3337 reads
       HINT: APPROACH: in _act(), set it.move to the sign of (opponent x - own x), so P2 walks toward P1.
         first wrong: far, read 10 (decision): move 0.0, block false, attack ""
-FAIL [1 RETREAT] RETREAT: the action is right on 0 of 880 reads
+FAIL [1 RETREAT] RETREAT: the action is right on 0 of 971 reads
       HINT: RETREAT: it.move is the opposite sign: away from P1.
-        first wrong: close_a, read 20 (decision): move 0.0, block false, attack ""
-FAIL [1 BLOCK] BLOCK: the action is right on 0 of 1381 reads
+        first wrong: close_a, read 30 (decision): move 0.0, block false, attack ""
+FAIL [1 BLOCK] BLOCK: the action is right on 0 of 1386 reads
       HINT: BLOCK: set it.block = true and nothing else, on every read of the state.
         first wrong: close_a, read 50 (decision): move 0.0, block false, attack ""
-FAIL [1 KICK] KICK: the action is right on 531 of 590 reads
+FAIL [1 KICK] KICK: the action is right on 576 of 640 reads
       HINT: KICK: press it.attack = "kick" once, on the read that enters KICK; _enter() sets _kick_pending and _act() clears it after the press. Holding it every read is not one kick.
         first wrong: close_still, read 10 (decision): move 0.0, block false, attack ""
-FAIL [2] a KICK decision made while P2 was free (idle or walking) starts a kick that tick: 0 of 59 (all KICK decisions: 0 of 59)
+FAIL [2] a KICK decision made while P2 was free (idle or walking) starts a kick that tick: 0 of 63 (all KICK decisions: 0 of 64)
       HINT: the Intent's attack must be "kick" on the decision read itself, not one read later.
-FAIL [3] BLOCK is held 20 reads before the next decision (132 BLOCKs, 132 wrong)
+FAIL [3] BLOCK is held 20 reads before the next decision (135 BLOCKs, 135 wrong)
       HINT: in _enter(), set ticks_to_decision to BLOCK_TICKS when entering BLOCK, DECISION_TICKS otherwise.
         close_a: BLOCK at read 50, next decision 10 reads later
         close_a: BLOCK at read 90, next decision 10 reads later
         close_a: BLOCK at read 130, next decision 10 reads later
-PASS [4] kicks are at least 40 reads apart (46 pairs, 0 too close)
+PASS [4] kicks are at least 40 reads apart (51 pairs, 0 too close)
 PASS [5] close_a and close_b (same scene, same seeds): 389 reads, identical 
 PASS [5] low_a and low_b (same scene, same seeds): 497 reads, identical 
 FAIL [6 far] far opening: P2 closes the distance, 200 -> 200 px in 240 reads
       HINT: if P2 stays put, APPROACH is not moving it: check _act().
 FAIL [6 close] close exchange: P2 lands a kick on a still P1 within 300 reads
       HINT: if P2 decides KICK but P1 is never hit, the kick is not pressed: check _act().
-PASS [6 low] low health: when P1 attacks, P2 blocks more often below 25 HP, 72 of 100 = 0.72, than at full health, 69 of 105 = 0.66
+PASS [6 low] low health: when P1 attacks, P2 blocks more often below 25 HP, 72 of 100 = 0.72, than at full health, 68 of 105 = 0.65
     NOTE (not checked): RETREAT share of decisions against a blocking P1: 0.00 below 25 HP, 0.00 at full health
 
 13 checks, 8 failed

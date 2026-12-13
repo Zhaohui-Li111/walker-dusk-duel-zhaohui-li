@@ -3,7 +3,7 @@ extends Node2D
 ## start. For every fighter driven by a CpuFsm it shows, above that fighter:
 ##   - the current state and the rule that chose it ("APPROACH  3 far")
 ##   - ticks to the next decision, kick cooldown, and "LOW HP" below 25 %
-##   - the distance lines on the ground on both sides: RETREAT_LINE (50 px), APPROACH_LINE (70 px)
+##   - the distance lines on the ground on both sides: RETREAT_LINE (30 px), APPROACH_LINE (90 px)
 ##     and FAR (150 px),
 ##     and a line to the opponent coloured by the band it is in
 ## Presentation only: it reads the fighters and their FSM and writes nothing on them. The text is

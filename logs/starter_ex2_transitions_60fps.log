@@ -45,6 +45,10 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
     HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
     600 reads, 0 decisions
 
+== low health, P1 press, seed 51 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    600 reads, 0 decisions
+
 == the rules, at 0 decisions ==
 FAIL [0] the FSM made decisions in the scenarios (it made none)
       HINT: finish exercise 1 first: read() must call _decide() every 10 reads (ex1_state_structure.gd).
