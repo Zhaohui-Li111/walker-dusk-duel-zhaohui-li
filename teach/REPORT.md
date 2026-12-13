@@ -142,6 +142,6 @@ Predicted implementation failures (Zhaohui), against what happened:
 | 4 Test regression | did not happen: all earlier suites kept their counts |
 | 5 Cost | per frame, did not happen (about 1.2 % of the budget at Revision 8); at Revision 7, on a slowed machine, one run in six had a single `read()` of 1585 µs, over the budget; not seen at Revision 8, cause not established |
 
-**To be added after the tryout:** who, when, which exercise, where they got stuck, what the
+**To be added after the tryout** (from `teach/TRYOUT-RECORD.md`, Zhaohui's record): who, when, which exercise, where they got stuck, what the
 check told them, their words, and what changed as a result. Until then, the claims in this
 section's first table remain predictions.

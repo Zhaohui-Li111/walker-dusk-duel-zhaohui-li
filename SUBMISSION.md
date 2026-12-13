@@ -1,61 +1,54 @@
-# SUBMISSION — Assignment 7
+# SUBMISSION — Assignment 9
 
-> Prepared by Claude Code from the repository records. Earlier notes are kept unchanged in
-> [SUBMISSION-A6.md](SUBMISSION-A6.md), [SUBMISSION-A5.md](SUBMISSION-A5.md),
-> [SUBMISSION-A3.md](SUBMISSION-A3.md) and [SUBMISSION-A2.md](SUBMISSION-A2.md).
+> **Draft** prepared by Claude Code from the repository records, 2026-12-12. Fields marked
+> **TO DO** wait for work that is not done yet (tutorial, tryout, film, tag). Earlier notes are
+> kept unchanged in [SUBMISSION-A7.md](SUBMISSION-A7.md), [SUBMISSION-A6.md](SUBMISSION-A6.md),
+> [SUBMISSION-A5.md](SUBMISSION-A5.md), [SUBMISSION-A3.md](SUBMISSION-A3.md) and
+> [SUBMISSION-A2.md](SUBMISSION-A2.md).
 
-- **Assignment:** Assignment 7 - Doing Animation with Claude and Godot
+- **Assignment:** Assignment 9 - Teach One Game-AI Technique: Explain, Show, Try
 - **Student:** Zhaohui Li
 - **Project name:** walker-dusk-duel
 - **GitHub repository URL:** https://github.com/Zhaohui-Li111/walker-dusk-duel-zhaohui-li
-- **Git tag and submitted commit SHA:** tag `a7`. The commit SHA is the one the tag points at; it is
-  entered in the Canvas note, because a file cannot contain its own commit hash. The source ZIP is
-  `git archive` of that commit.
-- **Game-source revision shown in the film:** `8049c54`, the last commit that changed `godot/`.
-  Later commits add only the film source, documentation and this note; `godot/` is unchanged.
+- **Git tag and submitted commit SHA:** tag `a9`. **TO DO:** the SHA the tag points at goes in the
+  Canvas note (a file cannot contain its own commit hash). The source ZIP is `git archive` of that
+  commit.
+- **Game-source revision shown in the film:** **TO DO** (the commit the film is captured from;
+  later commits must not change `godot/` or `teach/`).
 - **Godot version, renderer, and operating system:** Godot 4.7.2 stable, GL Compatibility,
-  Windows 11 Home
-- **Sprite clip: route, node, scene, frame rate:** Sprite2D + AnimationPlayer frame track;
-  `LanternFlame/Sprite2D` (`frame`) driven by `LanternFlame/AnimationPlayer` playing
-  `godot/animations/lantern_flicker.tres`; scene `godot/animations/lantern_flame.tscn`, two
-  instances in `godot/game/main.tscn`; 10 fps (step 0.1 s).
-- **Rig clip: route, rig source, node, scene, frame rate:** cutout rig keyed as resource text;
-  rig `KickRig` → `Pivot` → `Trail`, `Core` (`Polygon2D`) in `godot/fighter/fighter.tscn`, clip
-  `godot/animations/kick_arc.tres` (and `kick_rest.tres`) on `KickRig/AnimationPlayer`; 60 fps
-  (step 1/60).
-- **Which clip loops and which commits:** the lantern flame loops (`LOOP_LINEAR`, 8 frames); the
-  kick arc commits (`LOOP_NONE`; startup frames 0–7, active 8–12, recovery 13–27).
-- **The one authority over each animated node:** lantern `Sprite2D.frame`: that lantern's
-  `AnimationPlayer`. Arc `Pivot` and its segments: the fighter's `KickRig/AnimationPlayer`,
-  positioned each physics tick by `kick_rig.gd`'s `seek(Fighter.frame / 60, true)` from the state
-  machine's `state` and `frame`. `KickRig`'s own transform: `kick_rig.gd`. The fighter's `Sprite2D`
-  stays with `fighter.gd`; no clip keys it.
-- **Sprite sheet source and licence (or model, version, and terms):** written by code in this
-  repository (`godot/art/sheets/make_lantern_flame_sheet.gd`), MIT; `godot/art/sheets/ATTRIBUTION.md`.
-  No generative model.
-- **Final film URL and filename:** https://drive.google.com/file/d/1TYkiBOUcC-Wmi4-TbCMUwKvcN_ZCdb5c/view?usp=sharing · `claude-liam-walker-dusk-duel-zhaohui-li-a7-gamedev.mp4`
-  ("Dusk Duel, Animated", 7:39.7, 3840 × 2160, 30 fps, 43.3 MB)
-- **Final film SHA-256:** `8496e357676eef3aaea118863e090a8dff57b06e2771efa412c45019974e674b`
-- **Summary of my work:** I chose to generate the sheet by code, chose both clips, their routes and
-  objects, the lantern frame order and 10 fps, the kick's 8 / 5 / 15 phase table from the code,
-  the interrupt rule, the rig's clock and the lanterns' behaviour, and wrote the brief's answers,
-  predictions and short answers. I approved the wiring plan, ran both Movie Maker captures, gave
-  the first look and both strip verdicts, approved revision r1 and kept it after play, did the
-  four human checks in the running game, and wrote my own account in FRICTIONAL.md. Claude Code
-  wrote the sheet generator, CLAUDE.md, the pins, the clips and scenes, the rig controller, the
-  read-backs, the state and edge tests, the mutations, the preview, the strip readings and the
-  documents' drafts; SOURCES.md has the full split.
-- **Results (at `48a3b60` and after r1, every suite through `scripts/run-test.sh` at 60 unless
-  noted):** `test_pins_a7` 19 / 0 before and after the change; `test_lantern_readback` 47 / 0;
-  `test_kick_readback` 52 / 0; `test_anim_states` 58 / 0; `test_kick_edges` 38 / 0; earlier suites
-  `test_runner` 94 / 0, `check_props3d` 49 / 0, `test_hurt_flash` 69 / 0 at 30, 60 and 144,
-  `test_materials` 96 / 0, `test_hit_spark_config` 69 / 0, `test_hit_spark_state` 57 / 0,
-  `test_embers_config` 85 / 0, `test_embers_state` 38 / 0. Mutations 1–3 exit 1; mutation 4 (empty
-  cache) exit 0, as expected with no imported clip. No log has SHADER ERROR, SCRIPT ERROR or Failed
-  loading resource. **To be re-run from a fresh clone of the `a7` tag before submission.**
-- **Known limitations:** headless runs prove structure, not the look; interrupt edges use labelled
-  test setup; the left lantern is hidden behind Akaken at the start position; the empty-cache
-  mutation cannot fail without an imported clip; the one tuning revision came from Claude Code's
-  strip reading, approved and judged by me; prompt-1 ran in the desktop session after two
-  `claude -p` sign-in failures.
-- **Changed games since Assignment 2:** no.
+  Windows 11 Home (Chinese), Intel Core i5-13420H, Intel UHD Graphics.
+- **Technique, and where it works in the game:** a finite state machine for the CPU opponent
+  Aotake (P2): `godot/fighter/cpu_fsm.gd` (`CpuFsm`), given to P2 by `godot/game/main.gd`. Five
+  states (`IDLE`, `APPROACH`, `RETREAT`, `BLOCK`, `KICK`), one decision every 10 physics ticks,
+  Zhaohui's rules in priority order, a seeded generator; it returns an `Intent` and writes nothing
+  else. Debug view `godot/game/ai_debug.gd`, toggled by the `debug_ai` action (F2). The old
+  if/elif `CpuController` and its tests are unchanged (option B). First implementation stage of
+  the A8 pitch's AI opponent.
+- **Learner (target audience):** a Godot learner with beginner game-development experience who
+  knows GDScript, nodes and scenes, but has not designed an FSM (CHANGE-BRIEF.md, "The learner").
+- **Exercises and their checks (starter: all FAIL; solution: all PASS):**
+  - Exercise 1, state structure: `teach/*/tests/ex1_state_structure.gd`. Solution 9 / 0; starter
+    8 of 9 failed, on assertions.
+  - Exercise 2, transitions: `ex2_transitions.gd`. Solution 10 / 0; starter 1 of 1 failed.
+  - Exercise 3, actions and determinism: `ex3_actions.gd`. Solution 13 / 0; starter 1 of 1 failed.
+  - No `SCRIPT ERROR` on either project. Logs `logs/{solution,starter}_<check>_60fps.log`.
+- **Measured cost per agent, at how many agents, on what machine:** 5.5–6.5 µs per agent per
+  frame (median frame-time difference), at 2 agents (P1 handed to a second FSM in the cost script
+  only), budget 500 µs; `read()` mean 3.0–3.3 µs, slowest 25 µs. A6 method, three fresh processes,
+  `--fixed-fps 60`, debug view off, on the machine above (`logs/godot_cost_ai_60fps_run{1,2,3}.log`).
+- **Tryout (who, date, which exercise; or "none, effectiveness labelled predicted"):** **TO DO.**
+- **Final film URL and filename:** **TO DO.**
+- **Final film SHA-256:** **TO DO.**
+- **Summary of my work:** **TO DO (Zhaohui's words).** For reference, Zhaohui's parts in the
+  record: the technique choice, learner, learning objectives, observable rules and every rule
+  number, scenarios, exercise plan, predictions and short answers (CHANGE-BRIEF.md, Revisions
+  2–8), the human checks in play, and `teach/TUTORIAL.md`.
+- **Known limitations:**
+  - State chatter: with P1 standing still, P2 flips between `APPROACH` and `RETREAT` 3.1 times per
+    600 ticks against Zhaohui's limit of 3; `test_ai_chatter.gd` fails on it, accepted as it
+    stands (brief N32).
+  - A kick chosen at 73–150 px against a blocking opponent cannot land (kick reach 72.18 px).
+  - The chance checks catch large shifts only (margin at least ± 0.12).
+  - The cost is a headless measurement on one machine; at Revision 7 one run in six had a single
+    `read()` of 1585 µs on a slowed machine, not seen since, cause not established.
+  - A passing exercise check shows the code meets the check, not that a learner understood.

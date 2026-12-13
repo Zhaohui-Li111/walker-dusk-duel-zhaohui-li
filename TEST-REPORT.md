@@ -1013,6 +1013,27 @@ window open; the machine back to the speed of `55c8dc2`, empty scene 4–9 µs):
 5.5 µs (about 1.2 % of the 500 µs budget); `read()` mean 3.0–3.3 µs, slowest 14 / 21 / 25 µs; 21 / 0
 each. The Revision 7 spike (1585 µs) did not recur; its cause is still not established.
 
+## Fresh clone, machine part (Claude Code, 2026-12-12)
+
+The handout's "Verify and submit" run, done early on `fd57ed8` so it does not wait for the tag;
+it is **not** the fresh-clone walkthrough of the tutorial (a human check, still TO DO, because
+`teach/TUTORIAL.md` is not written). `git clone --depth 1` of the local repository into
+`D:\tmp\a9-fresh-clone` (no `.godot` cache in any of the three projects), one `--import` each, then
+every check through `./scripts/run-test.sh` from the clone's root:
+
+| Check | Result in the clone |
+|---|---|
+| The 13 earlier suites, hurt flash at 30 / 60 / 144 | baseline counts, all exit 0 |
+| `test_pins_a9.gd`, `test_ai_fsm.gd`, `test_ai_debug.gd` | 19 / 0, 32 / 0, 10 / 0 |
+| `test_ai_chatter.gd` | 9 checks, 1 failed (C3, P1 still; accepted, brief N32) |
+| `cost_ai.gd` (one process) | 21 / 0; per agent 17 µs (one run, other work running; budget 500 µs) |
+| `ex1` / `ex2` / `ex3` on `teach/solution` | 9 / 0, 10 / 0, 13 / 0 |
+| the same on `teach/starter` | 8 of 9, 1 of 1, 1 of 1 failed; 0 `SCRIPT ERROR` |
+
+Observed in the clone: the import rewrites the committed `.import` files with CRLF line endings
+only (`git diff --ignore-cr-at-eol` is empty), and creates `.uid` files for seven scripts that are
+not committed (Godot 4.4+ writes them on import). Neither changes a result.
+
 ## Honest limitations (A9)
 
 - The chance checks catch large shifts only (margin at least ± 0.12).
