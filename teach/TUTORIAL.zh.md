@@ -74,6 +74,18 @@ export GODOT=~/Downloads/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64
 `scripts/run-test.sh` 设置了 `GODOT` 就用它，否则用 `godot`。
 <!-- /E5 -->
 
+<!-- E8（Claude Code 的修改，Zhaohui 2026-12-12 采纳，来自新克隆走查） -->
+Windows 11 的右键菜单第一层没有 Git Bash：先选“显示更多选项”（或按 Shift+F10），再选“Open Git Bash here”。也可以从开始菜单打开 Git Bash，再 `cd` 到文件夹，例如 `cd /d/tmp/walker-dusk-duel-zhaohui-li`。
+<!-- /E8 -->
+
+<!-- E9（Claude Code 的修改，Zhaohui 2026-12-12 采纳，来自新克隆走查） -->
+GDScript 用 Tab 缩进，同一个文件不能混用 Tab 和空格。请用 Godot 自带的脚本编辑器写练习，或者把编辑器设成用 Tab 缩进（VS Code：点状态栏的“Spaces: 4”，再选“Indent Using Tabs”；菜单 View → Appearance → Render Whitespace 可以看出哪里是空格、哪里是 Tab）。如果检查只打印 `Could not resolve class "CpuFsm", because of a parser error`，说明你的 `cpu_fsm.gd` 无法解析，检查加载不了它。下面这条命令会显示真正出错的行：
+
+```bash
+"${GODOT:-godot}" --headless --path teach/starter --check-only --script res://ai/cpu_fsm.gd 2>&1
+```
+<!-- /E9 -->
+
 学习目标：目标 1、目标 2
 
 在这个练习中，我们首先要解决的问题是：如何让 AI 明确知道自己当前处于什么状态，以及如何读取和更新这些状态。
@@ -158,6 +170,10 @@ GODOT_PROJECT=teach/starter ./scripts/run-test.sh ex2_transitions.gd 60
 
 - `_enter()`：处理进入状态时的行为。
 - `_act()`：执行当前状态对应的动作。
+
+<!-- E10（Claude Code 的修改，Zhaohui 2026-12-12 采纳，来自新克隆走查） -->
+`Intent` 的字段在 `teach/starter/fighter/intent.gd` 中：`move`、`jump`、`crouch`、`block`、`attack`。`move` 是屏幕方向（-1 向左，+1 向右），不是前进或后退，所以朝向对手的方向要用两人的位置（`f.opponent.position.x` 和 `f.position.x`）算出来。`attack` 表示“这一 tick 按下”：踢腿只在 AI 进入 KICK 的那个 tick 按一次，而不是在 KICK 状态的每个 tick 都按。每个状态做什么，见 `cpu_fsm.gd` 开头的表（第 10–15 行）。
+<!-- /E10 -->
 
 每个状态都有自己的 Intent（行为意图）。将状态判断和动作执行分开，可以让代码更容易理解，也便于测试。
 

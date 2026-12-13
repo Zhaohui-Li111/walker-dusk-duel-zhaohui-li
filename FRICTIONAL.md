@@ -1462,7 +1462,7 @@ exact commits are those in this repository's Git history.
 - Zhaohui accepted N32 as it stands ("N32就这样吧"): the chatter check stays failing in one
   scenario, a known limitation.
 
-## 2026-12-12 — The fresh-clone walkthrough, exercise 1 (recorded by Claude Code)
+## 2026-12-12 — The fresh-clone walkthrough (recorded by Claude Code)
 
 - Zhaohui cloned `195f8eb` into `D:\tmp\a9-walkthrough` and followed the tutorial. Claude Code
   answered in chat and read the clone's files; it did not write Zhaohui's exercise code.
@@ -1474,7 +1474,15 @@ exact commits are those in this repository's Git history.
   (Claude Code's mistake, committed in Step 3). Reworded with Zhaohui's approval; both misreadings
   re-run against the new message (TEST-REPORT, cycle 5).
 - Whether to change the tutorial for the first two breaks is Zhaohui's decision (DEBUGGING.md
-  5.1, 5.2). The walkthrough continues.
+  5.1, 5.2).
+- Exercise 2: one more parse error from mixed indentation, fixed the same way; then 10 / 0 on the
+  first run. Exercise 3: Zhaohui asked what goes in `_act()`; Claude Code pointed to the table in
+  `cpu_fsm.gd`, `signf` for the direction and `_kick_pending` for the one press, and Zhaohui
+  wrote it; 13 / 0 on the first run. About 43 minutes from clone to the last pass (file times only).
+- Zhaohui adopted three tutorial edits from the walkthrough ("E8、E9、E10 都采纳"): Git Bash on
+  Windows 11, tab indentation and the `--check-only` command, and the `Intent`'s fields.
+- Zhaohui's own account of the walkthrough was not given; this entry is only what the chat and
+  the files show.
 
 ## 2026-12-12 — What Claude Code declined (recorded by Claude Code)
 

@@ -258,9 +258,23 @@ the person got stuck, what the check printed, and their own words.
 
 ## Part 5 — following the tutorial from a fresh clone
 
-**In progress.** Zhaohui, 2026-12-12, a clone of `195f8eb` in `D:\tmp\a9-walkthrough`, following
-`teach/TUTORIAL.md` and doing exercise 1. Recorded by Claude Code from the output Zhaohui pasted
-in chat and from the clone's files; Zhaohui's own notes are still to come.
+**Done.** Zhaohui, 2026-12-12, a clone of `195f8eb` in `D:\tmp\a9-walkthrough`, following
+`teach/TUTORIAL.md` through exercises 1, 2 and 3. Recorded by Claude Code from the output Zhaohui
+pasted in chat and from the clone's files. Zhaohui's own account (time spent, what it felt like)
+was not given ("剩下你都自己做了吧", "do the rest yourself"); nothing here stands in for it.
+
+**Result.** The starter's three checks passed on Zhaohui's code: exercise 1 9 / 0, exercise 2
+10 / 0, exercise 3 13 / 0 (`logs/walkthrough_zhaohui_ex{1_state_structure,2_transitions,3_actions}_60fps.log`,
+copied from the clone's `logs/starter_*_60fps.log`).
+
+**Timing, from file times in the clone only** (local time, 2026-12-12): clone 20:02:53 (`.git/HEAD`),
+first import 20:08:21, exercise 1 passed 20:32:33, exercise 2 passed 20:37:19, last edit of
+`cpu_fsm.gd` 20:44:57, exercise 3 passed 20:45:10: about 43 minutes from clone to the last pass.
+This includes the time spent on 5.1–5.3 and on the HINT rewrite in this repository, and was not
+timed by a person.
+
+**Tutorial changes made in response** (Claude Code's suggestions, adopted by Zhaohui, "E8、E9、E10 都采纳";
+`SOURCES.md`): E8 for 5.1, E9 for 5.2, E10 for 5.4; 5.3 was fixed in the check itself (commit `83776e3`).
 
 ### 5.1 Opening Git Bash on Windows 11
 
@@ -268,7 +282,7 @@ in chat and from the clone's files; Zhaohui's own notes are still to come.
   "Open in Terminal".
 - **Revealed by.** Zhaohui: "右键只有open in terminal" ("right-click only has Open in Terminal").
 - **Fix (for the learner).** "Show more options" (Shift+F10) → "Open Git Bash here", or Git Bash from
-  the Start menu and `cd` to the folder. Tutorial change: Zhaohui's decision, pending.
+  the Start menu and `cd` to the folder. Tutorial change: E8, "Before the first check".
 
 ### 5.2 Spaces in a tab-indented file; the error names the test, not the file
 
@@ -286,7 +300,8 @@ in chat and from the clone's files; Zhaohui's own notes are still to come.
 - **Fix.** Indent with tabs only (`sed -i 's/^    \t/\t\t/' teach/starter/ai/cpu_fsm.gd` repaired
   the mixed lines; VS Code "Indent Using Tabs", or Godot's own script editor). This is a check
   failing for the wrong reason that no check can avoid: the learner's file does not parse, so the
-  check cannot load. Tutorial change: Zhaohui's decision, pending.
+  check cannot load. It happened once more in exercise 2. Tutorial change: E9, "Before the first
+  check" (tabs only; the `--check-only` command that shows the real line).
 
 ### 5.3 The check 3 HINT, misread twice
 
@@ -301,3 +316,22 @@ in chat and from the clone's files; Zhaohui's own notes are still to come.
   FAIL line says "counted from 0" (Zhaohui: "改吧，按你写的改这条 HINT"). Both misreadings still fail
   check 3 under the new message (`logs/walkthrough_hint_misread_{A,B}_ex1_60fps.log`); the solution
   still passes 9 / 0 and the starter fails 8 of 9 on assertions.
+
+### 5.4 Exercise 3: what goes in the `Intent`
+
+- **Symptom.** Zhaohui pasted the `_act()` stub and asked how to fill it ("这里怎么改呢").
+- **Revealed by.** The tutorial's exercise 3 section named `_enter()` and `_act()` but not the
+  `Intent`'s fields (`teach/starter/fighter/intent.gd`), nor that `move` is a screen direction
+  (-1 left, +1 right) rather than toward / away, nor that `attack` means "pressed this tick". The
+  table at the top of `cpu_fsm.gd` says what each state does, but not how to write it.
+- **Fix.** Claude Code pointed to the table, `signf(f.opponent.position.x - f.position.x)` for the
+  direction, and `_kick_pending` for the single press; Zhaohui wrote `_act()`. Tutorial change: E10,
+  exercise 3 section.
+
+### 5.5 What did not break
+
+- Once the indentation was fixed, exercise 2 passed on its first run, and exercise 3 on its
+  first run. So the FAIL messages and HINTs of exercises 2 and 3 were not read by a person in this
+  walkthrough: whether they help is untested until the tryout.
+- No check failed for a wrong reason other than 5.2 (a parse error in the learner's file, which no
+  check can avoid).

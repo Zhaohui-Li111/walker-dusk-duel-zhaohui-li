@@ -87,6 +87,24 @@ Then import the starter project once, before the first check:
 `scripts/run-test.sh` uses `GODOT` if it is set, and `godot` otherwise.
 <!-- /E5 -->
 
+<!-- E8 (Claude Code's edit, adopted by Zhaohui 2026-12-12, from the fresh-clone walkthrough) -->
+On Windows 11, Git Bash is not in the folder's first right-click menu: choose "Show more
+options" (or press Shift+F10), then "Open Git Bash here". Or open Git Bash from the Start menu
+and `cd` to the folder, for example `cd /d/tmp/walker-dusk-duel-zhaohui-li`.
+<!-- /E8 -->
+
+<!-- E9 (Claude Code's edit, adopted by Zhaohui 2026-12-12, from the fresh-clone walkthrough) -->
+GDScript indents with tabs, and a file must not mix tabs and spaces. Write the exercises in
+Godot's own script editor, or set your editor to indent with tabs (VS Code: click "Spaces: 4" in
+the status bar, then "Indent Using Tabs"; View → Appearance → Render Whitespace shows which is
+which). If a check prints only `Could not resolve class "CpuFsm", because of a parser error`,
+your `cpu_fsm.gd` does not parse, and the check cannot load it. This shows the real line:
+
+```bash
+"${GODOT:-godot}" --headless --path teach/starter --check-only --script res://ai/cpu_fsm.gd 2>&1
+```
+<!-- /E9 -->
+
 Learning objectives: objective 1, objective 2
 
 In this exercise, the first problem to solve is: how to let the AI know clearly which state it is
@@ -196,6 +214,15 @@ This exercise implements this part of the logic with two functions:
 
 - `_enter()`: handles what happens on entering a state.
 - `_act()`: performs the action of the current state.
+
+<!-- E10 (Claude Code's edit, adopted by Zhaohui 2026-12-12, from the fresh-clone walkthrough) -->
+The fields of an `Intent` are in `teach/starter/fighter/intent.gd`: `move`, `jump`, `crouch`,
+`block`, `attack`. `move` is a screen direction (-1 left, +1 right), not forward or back, so work
+out the direction to the opponent from the two positions (`f.opponent.position.x` and
+`f.position.x`). `attack` means "pressed this tick": a kick is pressed once, on the tick the AI
+enters KICK, not on every tick it stays there. What each state does is in the table at the top
+of `cpu_fsm.gd` (lines 10–15).
+<!-- /E10 -->
 
 Each state has its own Intent (behaviour intention). Keeping state decisions and action execution
 apart makes the code easier to understand, and easier to test.

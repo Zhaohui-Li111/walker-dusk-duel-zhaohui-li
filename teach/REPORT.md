@@ -121,16 +121,22 @@ not established.
 
 ## 3. Predicted learner challenges, beside the evidence
 
-The tryout has not happened. The right-hand column is what the starter and the checks were built
+The tryout has not happened. Apart from the fresh-clone walkthrough (Zhaohui, the tutorial's
+author, not a learner; noted in the column), the right-hand column is what the starter and the checks were built
 to show, measured on the generated starter and partial starters; it is **not** evidence about
 learners.
 
 | Predicted challenge (Zhaohui) | How the material addresses it | Evidence so far |
 |---|---|---|
-| 1 Confusing states with transition conditions; not knowing when the state should change | states are an enum given in the starter; *when* is one place, `read()`'s 10-read clock (exercise 1) | ex1 checks 3 and 5 name the clock: `FAIL [3] the first decision is on read 10, counted from 0 (got no decision in 200 reads)` (starter). In Zhaohui's fresh-clone walkthrough the old HINT for check 3 was misread twice (decrement first, then decide): reworded, see TEST-REPORT |
-| 2 Not knowing how to set priority when several conditions hold | exercise 2 alone; each failure prints the situation and the states the rules allow | `first: read 20, 50 px, P1 kick (attacking), P2 100 HP, cooldown 0, last move APPROACH: chose IDLE; allowed ["BLOCK", "APPROACH"]` (partial starter) |
+| 1 Confusing states with transition conditions; not knowing when the state should change | states are an enum given in the starter; *when* is one place, `read()`'s 10-read clock (exercise 1) | ex1 checks 3 and 5 name the clock: `FAIL [3] the first decision is on read 10, counted from 0 (got no decision in 200 reads)` (starter). In Zhaohui's fresh-clone walkthrough the old HINT for check 3 was misread twice (decrement first, then decide): reworded, see TEST-REPORT. Zhaohui then passed ex1 9 / 0 |
+| 2 Not knowing how to set priority when several conditions hold | exercise 2 alone; each failure prints the situation and the states the rules allow | `first: read 20, 50 px, P1 kick (attacking), P2 100 HP, cooldown 0, last move APPROACH: chose IDLE; allowed ["BLOCK", "APPROACH"]` (partial starter). In the walkthrough Zhaohui passed ex2 on the first run once the file parsed: the priority messages were not read |
 | 3 Mixing decisions with the fighter's actions | deciding (`_decide`) and acting (`_act`) are separate exercises; the FSM writes only an `Intent` | ex2 passes with `_act()` still a stub (partial starter, 10 / 0); the debug-view mutant shows what a second writer does |
-| 4 Not seeing why a fixed seed is needed | ex3 check 5 runs the same scene and seed twice and compares every read | passes on the solution; its hint names the global generator and the clock. No learner has yet met it failing |
+| 4 Not seeing why a fixed seed is needed | ex3 check 5 runs the same scene and seed twice and compares every read | passes on the solution; its hint names the global generator and the clock. No learner has yet met it failing; in the walkthrough ex3 passed 13 / 0 on the first run |
+
+**Not predicted, seen in the walkthrough** (`teach/DEBUGGING.md` Part 5): the environment, not
+the technique, caused most of the breaks (not timed separately). Git Bash was hard to find on Windows 11 (→ tutorial E8), and
+spaces in a tab-indented file broke the parse four times, with an error that named the test and
+not the learner's file (→ E9). In exercise 3 the `Intent`'s fields were not in the tutorial (→ E10).
 
 Predicted implementation failures (Zhaohui), against what happened:
 

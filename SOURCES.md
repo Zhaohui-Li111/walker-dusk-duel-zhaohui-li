@@ -201,7 +201,9 @@ Zhaohui on Claude Code's proposal.
     rule, "两样都没问题").
   - Wrote `teach/TUTORIAL.md` in Chinese (`teach/TUTORIAL.zh.md`, as written; English translation
     by Claude Code) and adopted all seven of Claude Code's review edits, E1–E7 below.
-  - Still to do: the fresh-clone walkthrough, the tryout, the film.
+  - Did the fresh-clone walkthrough of the tutorial (clone of `195f8eb`, all three exercises
+    passed) and adopted E8–E10 from it.
+  - Still to do: the tryout, the film.
 - **Claude Code (Opus 5.5):**
   - The brief's project facts, structure, translations and review notes N1–N33; the four
     candidate measurements for Revision 8; CLAUDE.md.
@@ -231,6 +233,18 @@ Zhaohui's answer, as given: "这 7 处我都采纳" ("I adopt all 7"). Each is m
 - **E5** Before the first check: Git Bash, `GODOT`, and the one-time import of the starter.
 - **E6** The five learning objectives, copied word for word from the brief (Zhaohui's text).
 - **E7** The challenge may change code outside the exercise regions.
+
+Then, after the fresh-clone walkthrough, Zhaohui's answer, as given: "E8、E9、E10 都采纳"
+("I adopt E8, E9 and E10"). Marked the same way.
+
+- **E8** Before the first check: on Windows 11, "Show more options" → "Open Git Bash here", or Git
+  Bash from the Start menu and `cd` (walkthrough, DEBUGGING.md 5.1).
+- **E9** Before the first check: tab indentation only, how to set the editor, and the
+  `--check-only` command that shows the real parse error when a check prints only `Could not
+  resolve class "CpuFsm"` (DEBUGGING.md 5.2).
+- **E10** Exercise 3: the `Intent`'s fields (`fighter/intent.gd`); `move` is a screen direction,
+  so the direction to the opponent comes from the two positions; `attack` is pressed once, on the
+  tick KICK is entered (DEBUGGING.md 5.4).
 
 ## References consulted (not copied)
 

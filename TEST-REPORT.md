@@ -929,7 +929,7 @@ above. **Not caught before a commit:** the check 3 HINT gave the order of `read(
 | **Debug view, toggled in play (HUMAN CHECK)** | Zhaohui, 2026-12-12, running game at `98bb9f8` (Fn+F2 on this laptop): "我看了，没问题" (I looked; no problems). Claude Code did not watch. |
 | **Debug view and play, on the 30 / 90 px rule (HUMAN CHECK)** | Zhaohui, 2026-12-12, the game window Claude Code opened at `c8cb74a` (Revision 8), asked to look at the 30 / 90 / 150 px lines (Fn+F2) and at P2 retreating only inside 30 px and holding its movement between 30 and 90 px: "两样都没问题" (both fine). Zhaohui's words do not say how many rounds; Claude Code did not watch. |
 | **In play (HUMAN CHECK)** | Zhaohui, 2026-12-12, the game window Claude Code opened at `98bb9f8` (FSM code unchanged since): "我玩了，没问题" (I played; no problems). Zhaohui's words do not say which scenarios or how many rounds; Claude Code did not watch. |
-| **Fresh-clone walkthrough of the tutorial (HUMAN CHECK)** | **In progress** (Zhaohui, 2026-12-12, clone of `195f8eb`, exercise 1). Breaks so far: opening Git Bash on Windows 11; spaces in the tab-indented file, reported as a parse error of the test, not of the learner's file; the check 3 HINT misread twice and reworded (cycle 5). Details: `teach/DEBUGGING.md` Part 5. |
+| **Fresh-clone walkthrough of the tutorial (HUMAN CHECK)** | **Done** (Zhaohui, 2026-12-12, clone of `195f8eb` in `D:\tmp\a9-walkthrough`). Zhaohui's own code passed all three starter checks: exercise 1 9 / 0, exercise 2 10 / 0, exercise 3 13 / 0 (`logs/walkthrough_zhaohui_ex{1_state_structure,2_transitions,3_actions}_60fps.log`); about 43 minutes from clone to the last pass, from file times only. Breaks: opening Git Bash on Windows 11 (→ tutorial E8); spaces in the tab-indented file, reported as a parse error of the test, not of the learner's file, four times (→ E9); the check 3 HINT misread twice and reworded (cycle 5, `83776e3`); the `Intent`'s fields not in the tutorial (→ E10). Exercises 2 and 3 passed on their first run, so their FAIL messages were not read by a person. Zhaohui's own account not given. Details: `teach/DEBUGGING.md` Part 5. |
 | **Tryout (HUMAN CHECK)** | **TO DO (human):** not yet held. Until it is, every claim about the tutorial's effectiveness is a prediction. |
 
 ## Revision 7: two lines, retreat < 50 px, approach > 70 px (re-run 2026-12-12)
@@ -1026,8 +1026,8 @@ each. The Revision 7 spike (1585 µs) did not recur; its cause is still not esta
 ## Fresh clone, machine part (Claude Code, 2026-12-12)
 
 The handout's "Verify and submit" run, done early on `fd57ed8` so it does not wait for the tag;
-it is **not** the fresh-clone walkthrough of the tutorial (a human check, still TO DO, because
-`teach/TUTORIAL.md` is not written). `git clone --depth 1` of the local repository into
+it is **not** the fresh-clone walkthrough of the tutorial (a human check, then still TO DO because
+`teach/TUTORIAL.md` was not yet written; done later the same day, see "Human checks"). `git clone --depth 1` of the local repository into
 `D:\tmp\a9-fresh-clone` (no `.godot` cache in any of the three projects), one `--import` each, then
 every check through `./scripts/run-test.sh` from the clone's root:
 
