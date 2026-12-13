@@ -40,10 +40,12 @@
   classmate, 2026-12-12, exercises 1, 2 and 3 (`teach/TRYOUT-RECORD.md`).
 - **Final film URL and filename:** **TO DO.**
 - **Final film SHA-256:** **TO DO.**
-- **Summary of my work:** **TO DO (Zhaohui's words).** For reference, Zhaohui's parts in the
-  record: the technique choice, learner, learning objectives, observable rules and every rule
-  number, scenarios, exercise plan, predictions and short answers (CHANGE-BRIEF.md, Revisions
-  2–8), the human checks in play, and `teach/TUTORIAL.md`.
+- **Summary of my work:** "我做了作业中要求我做的部分" (Zhaohui, 2026-12-12, as given) [I did the
+  parts the assignment requires me to do]. Which parts those are, from the record (added by
+  Claude Code): the technique choice, learner, learning objectives, observable rules and every
+  rule number, scenarios, exercise plan, predictions and short answers (CHANGE-BRIEF.md,
+  Revisions 2–8), the human checks in play, `teach/TUTORIAL.md`, the fresh-clone walkthrough and
+  the tryout.
 - **Known limitations:**
   - State chatter: with P1 standing still, P2 flips between `APPROACH` and `RETREAT` 3.1 times per
     600 ticks against Zhaohui's limit of 3; `test_ai_chatter.gd` fails on it, accepted as it

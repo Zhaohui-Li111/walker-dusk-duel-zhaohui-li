@@ -1507,4 +1507,16 @@ exact commits are those in this repository's Git history.
 
 ## Zhaohui's own account (A9)
 
-**TO DO (Zhaohui, in Zhaohui's words).**
+Zhaohui's answers in chat, 2026-12-12, to five questions Claude Code asked (hardest part;
+expectation against reality; how they checked; what they learned; who did what). The original
+first, as given; Claude Code's translation in brackets. Nothing added.
+
+1. **Hardest part.** "最难的是那几个练习" [The hardest part was those exercises.]
+2. **Expected against what happened.** "原本以为会比较容易，实际工作量挺大" [I thought it would be fairly
+   easy; in fact it was quite a lot of work.]
+3. **How I checked.** "对，看调试试图，自己一步一步检查" [Yes: looking at the debug view, and checking
+   step by step myself.] ("试图" as typed; read as 视图, view.)
+4. **What I learned.** "学到了如何一步一步设计" [I learned how to design step by step.]
+5. **My work and the AI's.** "我做了作业中要求我做的部分" [I did the parts the assignment requires me
+   to do.] The record of which parts those are: SOURCES.md ("Assignment 9: the FSM CPU, the teaching projects, tools and who did what") and the "— Zhaohui"
+   sections of CHANGE-BRIEF.md.
