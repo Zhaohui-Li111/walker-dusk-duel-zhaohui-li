@@ -804,3 +804,6 @@ one (as given: "Use 30 ／ 90"):
 - **N33 — What the lines cost.** P2 now lets the opponent come within 30 px before it retreats,
   and between 72 px (Aotake's kick reach) and 90 px it keeps its last movement instead of
   approaching. The debug view draws the 30 and 90 px lines; how it plays is Zhaohui's to see.
+- **N32 — answered (Zhaohui, in chat, 2026-12-12, as given: "我觉得可以了", then "N32就这样吧"):**
+  accepted as it stands. The rule stays at 30 / 90 px; the chatter check keeps its limit of 3 and
+  keeps failing in the P1-still scenario (3.1 per 600 ticks), recorded as a known limitation.

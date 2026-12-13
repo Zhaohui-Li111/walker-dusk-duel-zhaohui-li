@@ -428,7 +428,7 @@ it to play the three scenarios (keys 1 / 2 / 3, R restart, F2 the AI view).
 - **A9 known limitations:**
   - State chatter: with two lines (Revision 8: retreat inside 30 px, approach outside 90 px), P2 flips between `APPROACH` and `RETREAT` 2.0–3.1 times
     per 600 ticks, against Zhaohui's limit of 3; `test_ai_chatter.gd` fails in one of three scenarios (P1 still, 3.1). The code
-    follows the rules; nothing was tuned (brief N32).
+    follows the rules; nothing was tuned. Zhaohui accepted this as a known limitation (brief N32).
   - A kick chosen at 73–150 px against a blocking opponent cannot land (kick reach 72.18 px).
   - The chance checks catch large shifts only (margin at least ± 0.12).
   - The cost (5.5–6.5 µs per agent at Revision 8, budget 500 µs) is headless, on one machine; at

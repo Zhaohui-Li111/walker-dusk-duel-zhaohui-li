@@ -105,7 +105,8 @@ not established.
   Zhaohui changed the rule to two lines with the last movement kept between them: 50 / 70 px
   (Revision 7) gave 4.0–8.6, then 30 / 90 px (Revision 8, chosen from four measured
   candidates) gives 3.1 / 2.0 / 2.3. P1 standing still still sees 3 flips in 589 ticks, 3.1 per
-  600, so the chatter check fails in that scenario (brief N32). Nothing was tuned.
+  600, so the chatter check fails in that scenario (brief N32). Nothing was tuned;
+  Zhaohui accepted it as a known limitation ("N32就这样吧").
 - **Kicks that cannot land.** A `KICK` chosen at middle distance against a blocking opponent
   misses from 73 to 150 px (Aotake's kick reaches 72.18 px; brief N16). Allowed by the rules,
   kept as written.

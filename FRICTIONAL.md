@@ -1459,6 +1459,8 @@ exact commits are those in this repository's Git history.
   `logs/godot_cost_ai_60fps_r7_run{1,2,3}.log`.
 - Zhaohui checked the 30 / 90 px rule in the game window Claude Code opened: the debug view and
   play, "两样都没问题" (both fine).
+- Zhaohui accepted N32 as it stands ("N32就这样吧"): the chatter check stays failing in one
+  scenario, a known limitation.
 
 ## 2026-12-12 — What Claude Code declined (recorded by Claude Code)
 
