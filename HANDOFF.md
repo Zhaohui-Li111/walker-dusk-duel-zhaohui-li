@@ -17,7 +17,9 @@ by rewriting the "Last run" section. Brief: `CHANGE-BRIEF.md` ("Build order").
   few samples (24 and 18, need 25); rounds with an aggressive P1 were added for samples only (the
   file says so); no value changed. Mutant: normal kick 0.55 -> 0.35 fails L5 (0.34 vs 0.55 +/- 0.12),
   `logs/godot_mutation_a10_normal_kick_60fps.log`; the FSM file was restored from a copy.
-- **`test_pins_a9.gd` fails as expected:** 21 checks, 11 failed, all pin 2 (the game's CPU is now
+- **Re-pinned (second commit of run 3):** `test_pins_a9.gd` pin 2 now holds the normal level's
+  values, the A9 profile's kept in its comments; 21 / 0 twice (`logs/a10r3_pins_a9_repinned_run{1,2}.log`).
+- **Before the re-pin, `test_pins_a9.gd` failed as expected:** 21 checks, 11 failed, all pin 2 (the game's CPU is now
   normal); pin 1 (class) and pin 3 (determinism) hold. Log kept:
   `logs/godot_test_pins_a9_before_repin_a10_60fps.log`. Re-pin is the next commit, on its own (brief A12).
 - **`cost_ai.gd`:** one run of four had one `read()` of 806 µs (budget 500 µs; that run's frame-time
@@ -45,7 +47,7 @@ From the repository root, with `GODOT` set to the console build if `godot` is no
 | `scripts/run-test.sh test_anim_states.gd 60` | 60 | 58 / 0 |
 | `scripts/run-test.sh test_kick_edges.gd 60` | 60 | 38 / 0 |
 | `scripts/run-test.sh test_hurt_flash.gd 30` (also 60, 144) | 30 / 60 / 144 | 69 / 0 each |
-| `scripts/run-test.sh test_pins_a9.gd 60` | 60 | 19 / 0 until run 3; run 3: 21 checks, 11 failed (pin 2, expected; re-pin next) |
+| `scripts/run-test.sh test_pins_a9.gd 60` | 60 | 21 / 0 after the run 3 re-pin (19 / 0 until run 3) |
 | `scripts/run-test.sh test_ai_fsm.gd 60` | 60 | 32 / 0 |
 | `scripts/run-test.sh test_ai_debug.gd 60` | 60 | 10 / 0 |
 | `scripts/run-test.sh test_ai_chatter.gd 60` | 60 | 9 checks, 1 failed, exit 1: **known limitation** (C3, P1 still, 3 flips in 589 reads = 3.1 per 600; A9 brief N32, accepted) |

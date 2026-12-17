@@ -42,21 +42,31 @@ const PIN_CONTROLLER := "CpuFsm"
 ##   fight; P2 kicks 10, blocks 6, walks 18; P1 2 HP, P2 78 HP; P2 x 188.52; P1 kick whiff 1,
 ##   P1 kick blocked 3, P1 kick hit 1, P1 punch hit 1, P1 punch blocked 1; P2 kick hit 7,
 ##   P2 kick blocked 2, P2 kick whiff 1.
-const PIN_SEQ_MD5 := "df7ecd098ce887e943e36371dd394c5d"
+## Re-pinned 2026-12-17 for A10 run 3 (CHANGE-BRIEF.md, A12): main.gd now gives P2
+## CpuFsm.new(seed, "normal"), Zhaohui's normal level (block 0.45, kick 0.55, cooldown 12,
+## decision 10). Measured by the run at 53b6399 (21 checks, 11 failed, all pin 2; pins 1 and 3
+## held; logs/godot_test_pins_a9_before_repin_a10_60fps.log).
+## The Revision 8 FSM's values (A9 profile, re-pinned 2026-12-12) were: MD5
+##   df7ecd098ce887e943e36371dd394c5d; phase ko; P2 kicks 11, blocks 2, walks 14; P1 0 HP,
+##   P2 84 HP; P2 x 150.64; P1 kick whiff 2, P1 kick interrupted 1, P1 punch hit 2;
+##   P2 kick hit 8, P2 kick blocked 1, P2 kick whiff 2.
+const PIN_SEQ_MD5 := "8a1816a6d8effc8c170696e81c7493e8"
 const PIN_COUNTS := {
 	"phase at end": "ko",
-	"P2 kicks entered": 11,
-	"P2 blocks entered": 2,
-	"P2 walks entered": 14,
+	"P2 kicks entered": 15,
+	"P2 blocks entered": 3,
+	"P2 walks entered": 17,
 	"P1 health": 0,
-	"P2 health": 84,
-	"P2 x": 150.64,
+	"P2 health": 92,
+	"P2 x": 179.83,
 	"P1 kick whiff": 2,
+	"P1 kick blocked": 1,
 	"P1 kick interrupted": 1,
-	"P1 punch hit": 2,
+	"P1 punch hit": 1,
+	"P1 punch whiff": 1,
 	"P2 kick hit": 8,
-	"P2 kick blocked": 1,
-	"P2 kick whiff": 2,
+	"P2 kick blocked": 2,
+	"P2 kick whiff": 5,
 }
 
 var checks := 0
