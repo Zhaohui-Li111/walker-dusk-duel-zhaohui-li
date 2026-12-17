@@ -3,25 +3,28 @@
 Each A10 run starts by reading this file and rerunning every test listed under "Tests", and ends
 by rewriting the "Last run" section. Brief: `CHANGE-BRIEF.md` ("Build order").
 
-## Last run — run 2, the FSM in the finished game (Claude Code, 2026-12-17)
+## Last run — run 3, difficulty levels (Claude Code, 2026-12-17)
 
-- **Revision:** `fa53395` plus this run's uncommitted changes. Godot 4.7.2.stable.official.ed1daf0bf,
+- **Revision:** `c92a6d7` plus this run's uncommitted changes. Godot 4.7.2.stable.official.ed1daf0bf,
   Compatibility, headless, Windows 11, Git Bash.
-- **Files changed:** `godot/fighter/cpu_fsm.gd` (read-only `current_state`, outside the exercise
-  markers; `state` and every rule unchanged); new `godot/tests/test_fsm_current_state.gd`; new
-  `godot/tests/audit_pause_fsm.gd`; `CHANGE-BRIEF.md` (fact corrections F1, F2, appended);
-  `HANDOFF.md`. Not changed: `main.gd`, `fighter.gd`, every existing test, `teach/`.
-- **Result:** both new files pass twice each at 30, 60, 144 fps and realtime (`logs/a10r2_*_pass{1,2}.log`).
-  The audit found **no gap**: in all 8 cases (pause at IDLE, APPROACH, RETREAT, mid-BLOCK, KICK,
-  right after a decision, one read before one, during hitstop) the FSM made no read while paused
-  and all 799 reads of the round equal the unpaused reference's. Why: `main.step()` returns at once
-  while paused (`main.gd:56`), so no controller is read. Prediction 9 therefore did not find a
-  defect; the audit is the evidence that pause and the FSM are safe together today.
-- **The audit can fail:** a temporary mutant in `main.gd` that let P2's controller read while
-  paused failed 16 checks (P2 and P3 in every case after round start);
-  `logs/godot_mutation_a10_pause_reads_60fps.log`. `main.gd` was restored with `git checkout`
-  (`git status` clean for it).
-- Every earlier test: same counts as run 1. Summary: `logs/a10_run2_summary.txt`.
+- **Files changed:** `godot/fighter/cpu_fsm.gd` (`LEVELS` table with Zhaohui's values, low-health
+  values written out as base +0.2 / -0.2; `CpuFsm.new(seed, level)`; no level = the A9 profile, which
+  the A9 tests and `teach/` keep; the IDLE hold and decisions use the level's period; BLOCK stays 20;
+  lines unchanged); `godot/game/main.gd` (`var difficulty := "normal"`, passed at `:40` and `:98`);
+  new `godot/tests/test_ai_difficulty.gd`; `HANDOFF.md`; `CHANGE-BRIEF.md` (run 3 note).
+- **Result:** `test_ai_difficulty.gd` 25 / 0, twice each at 30, 60, 144 fps and realtime
+  (`logs/a10r3_difficulty_*_pass{1,2}.log`). At its first run, two low-health block checks had too
+  few samples (24 and 18, need 25); rounds with an aggressive P1 were added for samples only (the
+  file says so); no value changed. Mutant: normal kick 0.55 -> 0.35 fails L5 (0.34 vs 0.55 +/- 0.12),
+  `logs/godot_mutation_a10_normal_kick_60fps.log`; the FSM file was restored from a copy.
+- **`test_pins_a9.gd` fails as expected:** 21 checks, 11 failed, all pin 2 (the game's CPU is now
+  normal); pin 1 (class) and pin 3 (determinism) hold. Log kept:
+  `logs/godot_test_pins_a9_before_repin_a10_60fps.log`. Re-pin is the next commit, on its own (brief A12).
+- **`cost_ai.gd`:** one run of four had one `read()` of 806 µs (budget 500 µs; that run's frame-time
+  check passed, per agent -0.5 µs); three fresh reruns passed with slowest reads 155, 124, 27 µs
+  (`logs/a10r3_cost_ai_rerun{1,2,3}.log`). The same kind of single spike A9 saw once (1585 µs);
+  cause still not established. `cost_ai` measures the A9 profile (`CpuFsm.new(seed)`).
+- Every other test: same counts as run 2. Summary: `logs/a10_run3_summary.txt`.
 
 ## Tests (rerun all at the start of every run)
 
@@ -42,12 +45,13 @@ From the repository root, with `GODOT` set to the console build if `godot` is no
 | `scripts/run-test.sh test_anim_states.gd 60` | 60 | 58 / 0 |
 | `scripts/run-test.sh test_kick_edges.gd 60` | 60 | 38 / 0 |
 | `scripts/run-test.sh test_hurt_flash.gd 30` (also 60, 144) | 30 / 60 / 144 | 69 / 0 each |
-| `scripts/run-test.sh test_pins_a9.gd 60` | 60 | 19 / 0 |
+| `scripts/run-test.sh test_pins_a9.gd 60` | 60 | 19 / 0 until run 3; run 3: 21 checks, 11 failed (pin 2, expected; re-pin next) |
 | `scripts/run-test.sh test_ai_fsm.gd 60` | 60 | 32 / 0 |
 | `scripts/run-test.sh test_ai_debug.gd 60` | 60 | 10 / 0 |
 | `scripts/run-test.sh test_ai_chatter.gd 60` | 60 | 9 checks, 1 failed, exit 1: **known limitation** (C3, P1 still, 3 flips in 589 reads = 3.1 per 600; A9 brief N32, accepted) |
 | `scripts/run-test.sh test_fsm_current_state.gd 60` (also 30, 144, `realtime 180`) | all four | 5 / 0 in each, twice (run 2) |
 | `scripts/run-test.sh audit_pause_fsm.gd 60 400` (also 30, 144, `realtime 400`) | all four | 40 / 0 in each, twice (run 2); about 2 min per run |
+| `scripts/run-test.sh test_ai_difficulty.gd 60 600` (also 30, 144, `realtime 900`) | all four | 25 / 0 in each, twice (run 3); realtime about 7 min |
 | `scripts/run-test.sh cost_ai.gd 60 300` | 60 | 21 / 0; per agent median +16.5 µs; `read()` mean 12.85 µs, max 42 µs (budget 500 µs) |
 | `GODOT_PROJECT=teach/solution scripts/run-test.sh ex1_state_structure.gd 60` (and `ex2_transitions`, `ex3_actions`) | 60 | 9 / 0, 10 / 0, 13 / 0 |
 | `GODOT_PROJECT=teach/starter scripts/run-test.sh ex1_state_structure.gd 60` (and `ex2`, `ex3`) | 60 | exit 1 on assertions: 8 of 9, 1 of 1, 1 of 1 failed; no `SCRIPT ERROR` |
@@ -64,11 +68,11 @@ no effect on results. `ERROR: CpuFsm: illegal state 99; back to IDLE` in `test_a
 ## What the next run may rely on
 
 - The renderer is already Compatibility: no switch for Web (brief "Export target").
-- `CpuFsm.current_state` exists and is read-only; new tests read it, not `state`.
-- Run 3 (difficulty) changes the game's CPU: `test_pins_a9.gd` is re-pinned in its own commit
-  (brief A12); the audit's reference is recomputed each run, so it needs no re-pin.
+- `CpuFsm.current_state` is read-only; new tests read it, not `state`.
+- `main.difficulty` ("easy" / "normal" / "hard", default "normal") is read when a round starts;
+  run 4 saves it, run 5's menu sets it. `CpuFsm.LEVELS` holds the table.
 - Run 5 (pause menu) changes what Esc does: rerun `audit_pause_fsm.gd`, which pauses with Esc.
-- `teach/tools/make_starter.sh`'s same-file guard now fails by design (brief F2, **[OPEN]**).
+- `teach/tools/make_starter.sh`'s same-file guard fails by design (brief F2, **[OPEN]**).
 
 ## Unverified
 

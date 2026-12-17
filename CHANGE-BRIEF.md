@@ -280,6 +280,19 @@ A11:Web 隐藏 Quit 按钮，Windows 保留 Quit。两个平台都保留 Quit to
   guard now fails if `make_starter.sh` is run again. **[OPEN]** for Zhaohui: leave the guard and
   record it as a known limitation, or let an agent change the guard to compare against tag `a9`.
 
+## Run 3 notes · 2026-12-17 — Claude Code
+
+- **R3-1 — The A9 profile.** `CpuFsm.new(seed)` with no level keeps the A9 values (block 0.55 /
+  0.75, kick 0.5 / 0.3, cooldown 40, decision 10); it is not a choosable level. The A9 tests and
+  `teach/` test it; the game always passes `main.difficulty`. Zhaohui's low-health rule
+  (+0.2 / -0.2, Revision 3) gives exactly A9's low values from A9's base values.
+- **R3-2 — Two values confirmed with the run 3 plan** (Zhaohui, in chat, 2026-12-17, as given:
+  "Approve", to a plan that asked to confirm both): the round-start IDLE lasts one decision period
+  of the level (14 / 10 / 7); BLOCK is held 20 ticks at every level.
+- **R3-3 — Observed, not changed.** With cooldowns of 18 / 12 / 8 ticks, shorter than the 28-tick
+  kick, the shortest gap between KICK decisions in the test was 28 / 20 / 14 reads: P2 can decide
+  KICK again while its own kick is still running, and that press does nothing.
+
 ---
 
 ## Appendix — Zhaohui's answers, original, as given (2026-12-17)

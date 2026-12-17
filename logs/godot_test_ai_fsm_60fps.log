@@ -106,11 +106,11 @@ PASS [R3] and P2 walks toward P1 (x falls by more than 5 px in the next 10 ticks
 ERROR: CpuFsm: illegal state 99; back to IDLE
    at: push_error (core/variant/variant_utility.cpp:1023)
    GDScript backtrace (most recent call first):
-       [0] read (res://fighter/cpu_fsm.gd:80)
+       [0] read (res://fighter/cpu_fsm.gd:108)
        [1] read (res://tests/test_ai_fsm.gd:75)
        [2] step (res://fighter/fighter.gd:89)
-       [3] step (res://game/main.gd:65)
-       [4] _physics_process (res://game/main.gd:52)
+       [3] step (res://game/main.gd:68)
+       [4] _physics_process (res://game/main.gd:55)
 PASS [R11] the next read returns to IDLE with reason 'illegal state' (got IDLE, illegal state)
 PASS [R11] the error is counted once (got 1)
 PASS [R11] that read gives no action: no move, block or attack

@@ -7,7 +7,7 @@ A10 current_state: Godot 4.7.2-stable (official); headless, nothing is drawn
 ERROR: CpuFsm.current_state is read-only; the assignment was ignored
    at: push_error (core/variant/variant_utility.cpp:1023)
    GDScript backtrace (most recent call first):
-       [0] @current_state_setter (res://fighter/cpu_fsm.gd:59)
+       [0] @current_state_setter (res://fighter/cpu_fsm.gd:79)
        [1] _run (res://tests/test_fsm_current_state.gd:71)
        [2] wait_until (res://tests/test_fsm_current_state.gd:121)
     SETUP: current_state = KICK after read 205 (state was APPROACH)

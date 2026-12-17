@@ -25,6 +25,9 @@ var phase := "title"
 var phase_frame := 0
 var round_number := 0
 var paused := false
+## A10: the CPU's level, "easy" / "normal" / "hard" (CHANGE-BRIEF.md, Revisions 2-3); the menu
+## (run 5) sets it and the settings file (run 4) keeps it.
+var difficulty := "normal"
 var hitstop := 0
 var winner: Fighter = null
 var _message_before_pause := ["", ""]
@@ -34,7 +37,7 @@ func _ready() -> void:
 	p1.opponent = p2
 	p2.opponent = p1
 	p1.controller = PlayerController.new()
-	p2.controller = CpuFsm.new()
+	p2.controller = CpuFsm.new(7270, difficulty)
 	hud.p1 = p1
 	hud.p2 = p2
 	hud.audio = audio
@@ -91,7 +94,7 @@ func start_round() -> void:
 	round_number += 1
 	p1.reset(220.0, 1)
 	p2.reset(420.0, -1)
-	p2.controller = CpuFsm.new(7270 + round_number)
+	p2.controller = CpuFsm.new(7270 + round_number, difficulty)
 	effects.clear()
 	winner = null
 	hitstop = 0

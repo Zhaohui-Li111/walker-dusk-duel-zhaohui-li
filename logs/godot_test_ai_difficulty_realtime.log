@@ -1,0 +1,74 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+A10 difficulty: Godot 4.7.2-stable (official), 60 physics ticks/s; headless, nothing is drawn
+PASS [L1] main.difficulty = easy gives P2 a CpuFsm of level easy
+    easy seed 7271: 925 reads, 65 decisions, ended by K.O.; P1 0 HP, P2 56 HP
+    easy seed 7272: 979 reads, 68 decisions, ended by K.O.; P1 0 HP, P2 48 HP
+    easy seed 7273 (P2 at 20 HP): 705 reads, 49 decisions, ended by K.O.; P1 44 HP, P2 0 HP
+    easy seed 7274 (P2 at 20 HP): 173 reads, 12 decisions, ended by K.O.; P1 100 HP, P2 0 HP
+    easy seed 7275 (P2 at 20 HP): 473 reads, 29 decisions, ended by K.O.; P1 86 HP, P2 0 HP
+    easy seed 7276, P1 aggressive: 509 reads, 35 decisions, ended by K.O.; P1 72 HP, P2 0 HP
+    easy seed 7277, P1 aggressive: 995 reads, 65 decisions, ended by K.O.; P1 44 HP, P2 0 HP
+    easy seed 7278 (P2 at 20 HP), P1 aggressive: 331 reads, 22 decisions, ended by K.O.; P1 86 HP, P2 0 HP
+    easy seed 7279 (P2 at 20 HP), P1 aggressive: 683 reads, 44 decisions, ended by K.O.; P1 58 HP, P2 0 HP
+    easy seed 7280 (P2 at 20 HP), P1 aggressive: 276 reads, 17 decisions, ended by K.O.; P1 86 HP, P2 0 HP
+
+== easy: checks over 10 rounds ==
+PASS [L2] easy: IDLE for the first 14 reads, then 406 decisions every 14 reads (20 after BLOCK)
+PASS [L3] easy: 41 KICK gaps, shortest 28, none under 18
+PASS [L4] easy, block, normal health: 18 of 80 = 0.23, expected 0.25 +/- 0.15
+PASS [L5] easy, kick, normal health: 35 of 106 = 0.33, expected 0.35 +/- 0.14
+PASS [L4] easy, block, low health: 29 of 53 = 0.55, expected 0.45 +/- 0.21
+PASS [L5] easy, kick, low health: 15 of 83 = 0.18, expected 0.15 +/- 0.12
+PASS [L1] main.difficulty = normal gives P2 a CpuFsm of level normal
+    normal seed 7271: 889 reads, 80 decisions, ended by K.O.; P1 0 HP, P2 70 HP
+    normal seed 7272: 939 reads, 87 decisions, ended by K.O.; P1 0 HP, P2 40 HP
+    normal seed 7273 (P2 at 20 HP): 917 reads, 83 decisions, ended by K.O.; P1 16 HP, P2 0 HP
+    normal seed 7274 (P2 at 20 HP): 529 reads, 48 decisions, ended by K.O.; P1 44 HP, P2 0 HP
+    normal seed 7275 (P2 at 20 HP): 769 reads, 64 decisions, ended by K.O.; P1 0 HP, P2 6 HP
+    normal seed 7276, P1 aggressive: 779 reads, 67 decisions, ended by K.O.; P1 0 HP, P2 62 HP
+    normal seed 7277, P1 aggressive: 762 reads, 69 decisions, ended by K.O.; P1 0 HP, P2 54 HP
+    normal seed 7278 (P2 at 20 HP), P1 aggressive: 179 reads, 14 decisions, ended by K.O.; P1 100 HP, P2 0 HP
+    normal seed 7279 (P2 at 20 HP), P1 aggressive: 579 reads, 49 decisions, ended by K.O.; P1 0 HP, P2 12 HP
+    normal seed 7280 (P2 at 20 HP), P1 aggressive: 399 reads, 29 decisions, ended by K.O.; P1 72 HP, P2 0 HP
+
+== normal: checks over 10 rounds ==
+PASS [L2] normal: IDLE for the first 10 reads, then 590 decisions every 10 reads (20 after BLOCK)
+PASS [L3] normal: 117 KICK gaps, shortest 20, none under 12
+PASS [L4] normal, block, normal health: 31 of 84 = 0.37, expected 0.45 +/- 0.16
+PASS [L5] normal, kick, normal health: 73 of 132 = 0.55, expected 0.55 +/- 0.13
+PASS [L4] normal, block, low health: 45 of 67 = 0.67, expected 0.65 +/- 0.17
+PASS [L5] normal, kick, low health: 53 of 134 = 0.40, expected 0.35 +/- 0.12
+PASS [L1] main.difficulty = hard gives P2 a CpuFsm of level hard
+    hard seed 7271: 784 reads, 95 decisions, ended by K.O.; P1 0 HP, P2 86 HP
+    hard seed 7272: 801 reads, 103 decisions, ended by K.O.; P1 0 HP, P2 78 HP
+    hard seed 7273 (P2 at 20 HP): 490 reads, 66 decisions, ended by K.O.; P1 0 HP, P2 12 HP
+    hard seed 7274 (P2 at 20 HP): 385 reads, 47 decisions, ended by K.O.; P1 44 HP, P2 0 HP
+    hard seed 7275 (P2 at 20 HP): 650 reads, 74 decisions, ended by K.O.; P1 0 HP, P2 20 HP
+    hard seed 7276, P1 aggressive: 1068 reads, 96 decisions, ended by K.O.; P1 0 HP, P2 84 HP
+    hard seed 7277, P1 aggressive: 776 reads, 79 decisions, ended by K.O.; P1 0 HP, P2 70 HP
+    hard seed 7278 (P2 at 20 HP), P1 aggressive: 1201 reads, 97 decisions, ended by K.O.; P1 0 HP, P2 4 HP
+    hard seed 7279 (P2 at 20 HP), P1 aggressive: 518 reads, 57 decisions, ended by K.O.; P1 0 HP, P2 20 HP
+    hard seed 7280 (P2 at 20 HP), P1 aggressive: 341 reads, 35 decisions, ended by K.O.; P1 58 HP, P2 0 HP
+
+== hard: checks over 10 rounds ==
+PASS [L2] hard: IDLE for the first 7 reads, then 749 decisions every 7 reads (20 after BLOCK)
+PASS [L3] hard: 191 KICK gaps, shortest 14, none under 8
+PASS [L4] hard, block, normal health: 63 of 100 = 0.63, expected 0.65 +/- 0.14
+PASS [L5] hard, kick, normal health: 110 of 144 = 0.76, expected 0.75 +/- 0.12
+PASS [L4] hard, block, low health: 73 of 81 = 0.90, expected 0.85 +/- 0.12
+PASS [L5] hard, kick, low health: 91 of 160 = 0.57, expected 0.55 +/- 0.12
+
+== L6: easy < normal < hard ==
+PASS [L6] block share rises with the level: 0.23 < 0.37 < 0.63
+PASS [L6] kick share rises with the level: 0.33 < 0.55 < 0.76
+
+== L7: determinism ==
+PASS [L1] main.difficulty = normal gives P2 a CpuFsm of level normal
+    normal seed 7271: 889 reads, 80 decisions, ended by K.O.; P1 0 HP, P2 70 HP
+PASS [L7] normal, seed 7271, same input: identical decisions (80 vs 80)
+25 checks, 0 failed
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
