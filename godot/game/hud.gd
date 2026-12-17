@@ -9,6 +9,7 @@ var p2: Fighter
 var message := ""
 var sub_message := ""
 var hint := ""
+var notice := ""                # A10: a settings warning (main.gd), cleared on Enter
 var audio: Node                 # AudioDirector, for the mute indicator
 
 
@@ -36,6 +37,8 @@ func _draw() -> void:
 			off.append("effects off (N)")
 		if off:
 			draw_string(font, Vector2(0, 40), "  ·  ".join(PackedStringArray(off)), HORIZONTAL_ALIGNMENT_CENTER, 640, 10, Color(TEXT, 0.85))
+	if notice != "":
+		draw_string(font, Vector2(0, 200), notice, HORIZONTAL_ALIGNMENT_CENTER, 640, 10, Color("f5a142"))
 	if hint != "":
 		draw_string(font, Vector2(6, 354), hint, HORIZONTAL_ALIGNMENT_LEFT, 628, 9, Color(TEXT, 0.7))
 

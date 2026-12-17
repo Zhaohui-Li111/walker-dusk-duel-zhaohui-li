@@ -1,0 +1,7 @@
+total 17
+drwxr-xr-x 1 rockefeller 197121   0 Dec 17 18:55 .
+drwxr-xr-x 1 rockefeller 197121   0 Dec 12 17:28 ..
+drwxr-xr-x 1 rockefeller 197121   0 Dec 17 18:56 logs
+drwxr-xr-x 1 rockefeller 197121   0 Oct  5 18:34 objectdb_snapshots
+-rw-r--r-- 1 rockefeller 197121 349 Nov 22 18:49 probe_clip.tres
+drwxr-xr-x 1 rockefeller 197121   0 Oct  5 18:35 shader_cache

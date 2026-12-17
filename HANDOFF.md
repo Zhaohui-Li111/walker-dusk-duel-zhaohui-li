@@ -3,34 +3,45 @@
 Each A10 run starts by reading this file and rerunning every test listed under "Tests", and ends
 by rewriting the "Last run" section. Brief: `CHANGE-BRIEF.md` ("Build order").
 
-## Last run — run 3, difficulty levels (Claude Code, 2026-12-17)
+## Last run — run 4, persistence (Claude Code, 2026-12-17)
 
-- **Revision:** `c92a6d7` plus this run's uncommitted changes. Godot 4.7.2.stable.official.ed1daf0bf,
+- **Revision:** `4bcd225` plus this run's uncommitted changes. Godot 4.7.2.stable.official.ed1daf0bf,
   Compatibility, headless, Windows 11, Git Bash.
-- **Files changed:** `godot/fighter/cpu_fsm.gd` (`LEVELS` table with Zhaohui's values, low-health
-  values written out as base +0.2 / -0.2; `CpuFsm.new(seed, level)`; no level = the A9 profile, which
-  the A9 tests and `teach/` keep; the IDLE hold and decisions use the level's period; BLOCK stays 20;
-  lines unchanged); `godot/game/main.gd` (`var difficulty := "normal"`, passed at `:40` and `:98`);
-  new `godot/tests/test_ai_difficulty.gd`; `HANDOFF.md`; `CHANGE-BRIEF.md` (run 3 note).
-- **Result:** `test_ai_difficulty.gd` 25 / 0, twice each at 30, 60, 144 fps and realtime
-  (`logs/a10r3_difficulty_*_pass{1,2}.log`). At its first run, two low-health block checks had too
-  few samples (24 and 18, need 25); rounds with an aggressive P1 were added for samples only (the
-  file says so); no value changed. Mutant: normal kick 0.55 -> 0.35 fails L5 (0.34 vs 0.55 +/- 0.12),
-  `logs/godot_mutation_a10_normal_kick_60fps.log`; the FSM file was restored from a copy.
-- **Re-pinned (second commit of run 3):** `test_pins_a9.gd` pin 2 now holds the normal level's
-  values, the A9 profile's kept in its comments; 21 / 0 twice (`logs/a10r3_pins_a9_repinned_run{1,2}.log`).
-- **Before the re-pin, `test_pins_a9.gd` failed as expected:** 21 checks, 11 failed, all pin 2 (the game's CPU is now
-  normal); pin 1 (class) and pin 3 (determinism) hold. Log kept:
-  `logs/godot_test_pins_a9_before_repin_a10_60fps.log`. Re-pin is the next commit, on its own (brief A12).
-- **`cost_ai.gd`:** one run of four had one `read()` of 806 µs (budget 500 µs; that run's frame-time
-  check passed, per agent -0.5 µs); three fresh reruns passed with slowest reads 155, 124, 27 µs
-  (`logs/a10r3_cost_ai_rerun{1,2,3}.log`). The same kind of single spike A9 saw once (1585 µs);
-  cause still not established. `cost_ai` measures the A9 profile (`CpuFsm.new(seed)`).
-- Every other test: same counts as run 2. Summary: `logs/a10_run3_summary.txt`.
+- **Files changed:** new `godot/game/settings_store.gd` (`SettingsStore`: the brief's save rules);
+  `godot/game/main.gd` (`settings`, `use_settings(path)`, `_save_settings()` on M / N; the real
+  path `user://settings.json` only when main is the running main scene); `godot/game/hud.gd`
+  (`notice` line for settings warnings); new `godot/tests/test_settings_store.gd`; `.uid` files
+  the import generated for the new scripts and for run 2-3's tests; `HANDOFF.md`.
+- **`--import` now runs in agent sessions** (`logs/a10r4_import.log`, 0 errors). It was needed:
+  a new `class_name` is unknown to `--script` runs until the import refreshes
+  `.godot/global_script_class_cache.cfg` (first run: `SCRIPT ERROR: Identifier "SettingsStore" not
+  declared`). After any new `class_name`, run `--import` before the tests.
+- **Result:** `test_settings_store.gd` 40 / 0 at 30, 60, 144 and realtime, under the scratch
+  `APPDATA`, and 40 / 0 at 60 without it (`logs/a10r4_settings_no_override.log`).
+- **The real main scene reads the file:** a corrupt `settings.json` placed in the scratch user
+  folder, then `godot --headless --path godot --quit-after 120` with that `APPDATA`: it printed
+  `WARNING: SettingsStore: settings field music_muted is missing or not true/false; using defaults`
+  and left the file's bytes as they were (`logs/a10r4_main_scene_probe.log`); file removed after.
+- **Mutant:** saving over a newer file allowed -> T4 fails twice
+  (`logs/godot_mutation_a10_newer_overwrite_60fps.log`); `settings_store.gd` restored from a copy.
+- **The `APPDATA` backstop, verified on this machine:** `OS.get_user_data_dir()` is
+  `C:/Users/rockefeller/AppData/Roaming/Godot/app_userdata/walker-dusk-duel` normally and
+  `D:/courses/7270/scratch-home/Godot/app_userdata/walker-dusk-duel` with
+  `APPDATA=D:/courses/7270/scratch-home` (`logs/a10r4_probe_appdata.log`). The full suite below ran
+  under that `APPDATA`; every file in the real folder (path, size, time) is the same before and after
+  (`logs/a10r4_realdir_full_{before,after}.txt`). **Without** the override, the real folder's
+  `logs/` changes on a run (Godot's own log files; `settings.json` stays absent):
+  `logs/a10r4_realdir_{before,after}.txt`. So the code rule (no path, no file) protects the save;
+  the backstop also keeps Godot's logs out of the real folder.
+- **Prediction 10 checked:** tests save nowhere (no path is set in test mode); nothing is written
+  to `user://test_runs/`. Under the backstop, `user://` is the scratch folder above.
+- Every other test: same counts as run 3. Summary: `logs/a10_run4_summary.txt`.
 
 ## Tests (rerun all at the start of every run)
 
-From the repository root, with `GODOT` set to the console build if `godot` is not on PATH.
+From the repository root, with `GODOT` set to the console build if `godot` is not on PATH, and
+(from run 4) `APPDATA` pointed at a scratch folder so no run touches the real user folder:
+`mkdir -p ../scratch-home; export APPDATA="$(cd ../scratch-home && pwd -W)"`.
 
 | Command | Time mode | Run 1 result |
 |---|---|---|
@@ -54,6 +65,7 @@ From the repository root, with `GODOT` set to the console build if `godot` is no
 | `scripts/run-test.sh test_fsm_current_state.gd 60` (also 30, 144, `realtime 180`) | all four | 5 / 0 in each, twice (run 2) |
 | `scripts/run-test.sh audit_pause_fsm.gd 60 400` (also 30, 144, `realtime 400`) | all four | 40 / 0 in each, twice (run 2); about 2 min per run |
 | `scripts/run-test.sh test_ai_difficulty.gd 60 600` (also 30, 144, `realtime 900`) | all four | 25 / 0 in each, twice (run 3); realtime about 7 min |
+| `scripts/run-test.sh test_settings_store.gd 60` (also 30, 144, `realtime 180`) | all four | 40 / 0 in each (run 4) |
 | `scripts/run-test.sh cost_ai.gd 60 300` | 60 | 21 / 0; per agent median +16.5 µs; `read()` mean 12.85 µs, max 42 µs (budget 500 µs) |
 | `GODOT_PROJECT=teach/solution scripts/run-test.sh ex1_state_structure.gd 60` (and `ex2_transitions`, `ex3_actions`) | 60 | 9 / 0, 10 / 0, 13 / 0 |
 | `GODOT_PROJECT=teach/starter scripts/run-test.sh ex1_state_structure.gd 60` (and `ex2`, `ex3`) | 60 | exit 1 on assertions: 8 of 9, 1 of 1, 1 of 1 failed; no `SCRIPT ERROR` |
@@ -69,11 +81,12 @@ no effect on results. `ERROR: CpuFsm: illegal state 99; back to IDLE` in `test_a
 
 ## What the next run may rely on
 
-- The renderer is already Compatibility: no switch for Web (brief "Export target").
-- `CpuFsm.current_state` is read-only; new tests read it, not `state`.
-- `main.difficulty` ("easy" / "normal" / "hard", default "normal") is read when a round starts;
-  run 4 saves it, run 5's menu sets it. `CpuFsm.LEVELS` holds the table.
+- `main.use_settings(path)` is the injection point; `main.settings.status` / `warning`;
+  `main._save_settings()` saves music, effects and `difficulty`; `hud.notice` shows warnings.
+- Run 5's Difficulty button must call `_save_settings()` after changing `main.difficulty`.
+- `main.difficulty` is read when a round starts; `CpuFsm.LEVELS` holds the table.
 - Run 5 (pause menu) changes what Esc does: rerun `audit_pause_fsm.gd`, which pauses with Esc.
+- New `class_name` -> run `--import` before the tests.
 - `teach/tools/make_starter.sh`'s same-file guard fails by design (brief F2, **[OPEN]**).
 
 ## Unverified

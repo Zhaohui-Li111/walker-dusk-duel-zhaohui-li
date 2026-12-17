@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: SettingsStore: settings field music_muted is missing or not true/false; using defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn (res://game/settings_store.gd:99)
+       [1] _fail (res://game/settings_store.gd:93)
+       [2] load_settings (res://game/settings_store.gd:60)
+       [3] use_settings (res://game/main.gd:101)
+       [4] _settings_for_game (res://game/main.gd:95)
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -30,6 +30,10 @@ var paused := false
 var difficulty := "normal"
 var hitstop := 0
 var winner: Fighter = null
+## A10 run 4: the settings file. Its path is empty (reads and writes nothing) unless this main is
+## the running main scene (the real game) or a test calls use_settings() with a path of its own.
+var settings := SettingsStore.new()
+const SETTINGS_PATH := "user://settings.json"
 var _message_before_pause := ["", ""]
 
 
@@ -48,6 +52,7 @@ func _ready() -> void:
 	p1.reset(220.0, 1)
 	p2.reset(420.0, -1)
 	_show_title()
+	_settings_for_game.call_deferred()
 	audio.start_music()             # storyboard P1: the loop starts on the title screen
 
 
@@ -84,8 +89,33 @@ func step(delta: float) -> void:
 				hud.sub_message = "Enter: rematch     Esc: quit"
 
 
+## The real game only: tests add main under the root without making it the current scene.
+func _settings_for_game() -> void:
+	if get_tree().current_scene == self and settings.path == "":
+		use_settings(SETTINGS_PATH)
+
+
+## Points the settings at `path`, loads it and applies it (validated first, then applied).
+func use_settings(path: String) -> void:
+	settings.path = path
+	var v := settings.load_settings()
+	if audio.is_muted("Music") != v["music_muted"]:
+		audio.toggle_mute("Music")
+	if audio.is_muted("SFX") != v["effects_muted"]:
+		audio.toggle_mute("SFX")
+	difficulty = v["difficulty"]
+	hud.notice = settings.warning
+
+
+func _save_settings() -> void:
+	settings.save_settings({"music_muted": audio.is_muted("Music"), "effects_muted": audio.is_muted("SFX"),
+			"difficulty": difficulty})
+	hud.notice = settings.warning
+
+
 ## Enter on the title or result screen.
 func confirm() -> void:
+	hud.notice = ""
 	if phase == "title" or phase == "result":
 		start_round()
 
@@ -177,8 +207,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			set_paused(not paused)
 	elif event.is_action_pressed("mute_music"):
 		audio.toggle_mute("Music")
+		_save_settings()
 	elif event.is_action_pressed("mute_sfx"):
 		audio.toggle_mute("SFX")
+		_save_settings()
 	elif event.is_action_pressed("debug_boxes"):
 		for f in [p1, p2]:
 			f.show_boxes = not f.show_boxes

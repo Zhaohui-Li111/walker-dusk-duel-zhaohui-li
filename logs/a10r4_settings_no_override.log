@@ -1,0 +1,183 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+A10 settings: Godot 4.7.2-stable (official); scratch folder C:/Users/ROCKEF~1/AppData/Local/Temp/a10_settings_test_27660
+    real user://settings.json is C:/Users/rockefeller/AppData/Roaming/Godot/app_userdata/walker-dusk-duel/settings.json (absent)
+ERROR: Index p_bus = -1 is out of bounds (buses.size() = 1).
+   at: set_bus_mute (servers/audio/audio_server.cpp:1077)
+   GDScript backtrace (most recent call first):
+       [0] _reset_buses (res://tests/test_settings_store.gd:233)
+       [1] _run (res://tests/test_settings_store.gd:44)
+ERROR: Index p_bus = -1 is out of bounds (buses.size() = 1).
+   at: set_bus_mute (servers/audio/audio_server.cpp:1077)
+   GDScript backtrace (most recent call first):
+       [0] _reset_buses (res://tests/test_settings_store.gd:233)
+       [1] _run (res://tests/test_settings_store.gd:44)
+
+== T1 round trip ==
+PASS [T1] save returns true
+PASS [T1] load gives the saved values ({ "version": 1, "music_muted": true, "effects_muted": false, "difficulty": "hard" })
+PASS [T1] no .tmp file is left
+PASS [T1] the file carries version 1
+PASS [T1] a second save replaces the first (rename over an existing file): { "version": 1, "music_muted": false, "effects_muted": true, "difficulty": "easy" }
+
+== T2 missing file ==
+PASS [T2] defaults, status missing, no warning (got missing, '')
+PASS [T2] loading created no file
+
+== T3 corrupt files ==
+ERROR: Index p_bus = -1 is out of bounds (buses.size() = 1).
+   at: set_bus_mute (servers/audio/audio_server.cpp:1077)
+   GDScript backtrace (most recent call first):
+       [0] _reset_buses (res://tests/test_settings_store.gd:233)
+       [1] _main_with (res://tests/test_settings_store.gd:203)
+       [2] t3_corrupt (res://tests/test_settings_store.gd:99)
+       [3] _run (res://tests/test_settings_store.gd:48)
+ERROR: Index p_bus = -1 is out of bounds (buses.size() = 1).
+   at: set_bus_mute (servers/audio/audio_server.cpp:1077)
+   GDScript backtrace (most recent call first):
+       [0] _reset_buses (res://tests/test_settings_store.gd:233)
+       [1] _main_with (res://tests/test_settings_store.gd:203)
+       [2] t3_corrupt (res://tests/test_settings_store.gd:99)
+       [3] _run (res://tests/test_settings_store.gd:48)
+ERROR: Parse JSON failed. Error at line 0: Expected key
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] load_settings (res://game/settings_store.gd:44)
+       [1] use_settings (res://game/main.gd:101)
+       [2] _main_with (res://tests/test_settings_store.gd:207)
+WARNING: SettingsStore: settings file is not a JSON object; using defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn (res://game/settings_store.gd:99)
+       [1] _fail (res://game/settings_store.gd:93)
+       [2] load_settings (res://game/settings_store.gd:46)
+       [3] use_settings (res://game/main.gd:101)
+       [4] _main_with (res://tests/test_settings_store.gd:207)
+    HARNESS: main.use_settings(t3_not_JSON.json)
+PASS [T3] not JSON: status corrupt with a warning ('settings file is not a JSON object; using defaults')
+PASS [T3] not JSON: nothing live changed (buses unmuted, difficulty normal)
+PASS [T3] not JSON: the warning is shown on the HUD
+PASS [T3] not JSON: the file is not overwritten by loading
+WARNING: SettingsStore: settings field music_muted is missing or not true/false; using defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn (res://game/settings_store.gd:99)
+       [1] _fail (res://game/settings_store.gd:93)
+       [2] load_settings (res://game/settings_store.gd:60)
+       [3] use_settings (res://game/main.gd:101)
+       [4] _main_with (res://tests/test_settings_store.gd:207)
+    HARNESS: main.use_settings(t3_wrong_type.json)
+PASS [T3] wrong type: status corrupt with a warning ('settings field music_muted is missing or not true/false; using defaults')
+PASS [T3] wrong type: nothing live changed (buses unmuted, difficulty normal)
+PASS [T3] wrong type: the warning is shown on the HUD
+PASS [T3] wrong type: the file is not overwritten by loading
+WARNING: SettingsStore: settings difficulty brutal is not easy/normal/hard; using defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn (res://game/settings_store.gd:99)
+       [1] _fail (res://game/settings_store.gd:93)
+       [2] load_settings (res://game/settings_store.gd:62)
+       [3] use_settings (res://game/main.gd:101)
+       [4] _main_with (res://tests/test_settings_store.gd:207)
+    HARNESS: main.use_settings(t3_unknown_level.json)
+PASS [T3] unknown level: status corrupt with a warning ('settings difficulty brutal is not easy/normal/hard; using defaults')
+PASS [T3] unknown level: nothing live changed (buses unmuted, difficulty normal)
+PASS [T3] unknown level: the warning is shown on the HUD
+PASS [T3] unknown level: the file is not overwritten by loading
+PASS [T3] unknown level: after the player presses M, a valid file replaces it (ok)
+WARNING: SettingsStore: settings file has no numeric version; using defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn (res://game/settings_store.gd:99)
+       [1] _fail (res://game/settings_store.gd:93)
+       [2] load_settings (res://game/settings_store.gd:50)
+       [3] use_settings (res://game/main.gd:101)
+       [4] _main_with (res://tests/test_settings_store.gd:207)
+    HARNESS: main.use_settings(t3_no_version.json)
+PASS [T3] no version: status corrupt with a warning ('settings file has no numeric version; using defaults')
+PASS [T3] no version: nothing live changed (buses unmuted, difficulty normal)
+PASS [T3] no version: the warning is shown on the HUD
+PASS [T3] no version: the file is not overwritten by loading
+
+== T4 newer version ==
+WARNING: SettingsStore: settings file is version 2 (this game reads 1); using defaults, file kept
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn (res://game/settings_store.gd:99)
+       [1] _fail (res://game/settings_store.gd:93)
+       [2] load_settings (res://game/settings_store.gd:55)
+       [3] use_settings (res://game/main.gd:101)
+       [4] _main_with (res://tests/test_settings_store.gd:207)
+    HARNESS: main.use_settings(t4.json)
+PASS [T4] a version-2 file with broken fields is reported newer, not corrupt (got newer): version read first
+PASS [T4] defaults are used
+WARNING: SettingsStore: settings not saved: the file is a newer version and is kept as it is
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn (res://game/settings_store.gd:99)
+       [1] save_settings (res://game/settings_store.gd:74)
+       [2] _save_settings (res://game/main.gd:111)
+       [3] _unhandled_input (res://game/main.gd:210)
+       [4] _key (res://tests/test_settings_store.gd:224)
+       [5] t4_newer (res://tests/test_settings_store.gd:125)
+       [6] _main_with (res://tests/test_settings_store.gd:209)
+WARNING: SettingsStore: settings not saved: the file is a newer version and is kept as it is
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn (res://game/settings_store.gd:99)
+       [1] save_settings (res://game/settings_store.gd:74)
+       [2] _save_settings (res://game/main.gd:111)
+       [3] _unhandled_input (res://game/main.gd:213)
+       [4] _key (res://tests/test_settings_store.gd:224)
+       [5] t4_newer (res://tests/test_settings_store.gd:126)
+       [6] _main_with (res://tests/test_settings_store.gd:209)
+PASS [T4] after M and N the newer file's bytes are unchanged
+PASS [T4] the toggles still apply in this session
+PASS [T4] the player is told it was not saved ('settings not saved: the file is a newer version and is kept as it is')
+
+== T5 unwritable folder ==
+    HARNESS: main.use_settings(settings.json)
+PASS [T5] loading from an unreachable folder gives defaults (missing)
+WARNING: SettingsStore: settings not saved (File not found)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn (res://game/settings_store.gd:99)
+       [1] save_settings (res://game/settings_store.gd:80)
+       [2] _save_settings (res://game/main.gd:111)
+       [3] _unhandled_input (res://game/main.gd:210)
+       [4] _key (res://tests/test_settings_store.gd:224)
+       [5] t5_unwritable (res://tests/test_settings_store.gd:141)
+       [6] _main_with (res://tests/test_settings_store.gd:209)
+PASS [T5] the toggle still applies
+PASS [T5] the HUD says so ('settings not saved (File not found)')
+PASS [T5] the fight still runs (29 CPU reads)
+
+== T6 a failed write leaves the old file whole ==
+WARNING: SettingsStore: settings not saved (Can't open file)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn (res://game/settings_store.gd:99)
+       [1] save_settings (res://game/settings_store.gd:80)
+       [2] t6_write_failure (res://tests/test_settings_store.gd:160)
+       [3] _run (res://tests/test_settings_store.gd:51)
+       [4] t5_unwritable (res://tests/test_settings_store.gd:150)
+       [5] _free (res://tests/test_settings_store.gd:214)
+PASS [T6] the save reports failure ('settings not saved (Can't open file)')
+PASS [T6] the old file's bytes are unchanged
+
+== T7 through the real game ==
+    HARNESS: main.use_settings(t7.json)
+    SETUP: main.difficulty = easy (the menu's job from run 5)
+PASS [T7] pressing M wrote the file
+    HARNESS: main.use_settings(t7.json)
+PASS [T7] a fresh main on that path starts with music muted, effects on, level easy
+PASS [T7] and the round's CPU is easy (easy)
+
+== T8 test mode writes nothing ==
+PASS [T8] a main added by a test has no settings path
+PASS [T8] the real user://settings.json is unchanged (absent)
+40 checks, 0 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -68,7 +68,7 @@ PASS [L1] main.difficulty = normal gives P2 a CpuFsm of level normal
     normal seed 7271: 889 reads, 80 decisions, ended by K.O.; P1 0 HP, P2 70 HP
 PASS [L7] normal, seed 7271, same input: identical decisions (80 vs 80)
 25 checks, 0 failed
-WARNING: 34 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 40 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
-ERROR: 8 resources still in use at exit (run with --verbose for details).
+ERROR: 10 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
