@@ -11,12 +11,17 @@
   fighters on the physics tick (`godot/game/main.gd:51-52`, `:64-65`) and checks hits after
   (`:67-68`); `paused` and `hitstop` skip that step (`:56-62`). P1 Akaken is the player
   (`PlayerController`), P2 Aotake the CPU (`main.gd:36-37`).
-- **The CPU today (A9's subject):** `CpuController` (`godot/fighter/cpu_controller.gd`), a
-  `RefCounted` whose `read(f)` returns an `Intent` (`godot/fighter/intent.gd`) every physics tick and
-  re-decides every 10 ticks with one if/elif chain (`cpu_controller.gd:41-59`), seeded RNG (`:24`).
-  Attached at `main.gd:37` and per round at `main.gd:94` (seed `7270 + round_number`). A9 adds an
-  FSM controller beside it (brief "The technique", `CHANGE-BRIEF.md:61`; option B, `:521-523`): the
-  old class and its tests stay unchanged.
+- **The CPU (A9's FSM, A10's subject):** `CpuFsm` (`godot/fighter/cpu_fsm.gd`), a `RefCounted`
+  whose `read(f)` returns an `Intent` (`godot/fighter/intent.gd`) every physics tick and decides
+  every 10 ticks; P2's controller at `main.gd:37` and per round at `main.gd:94` (seed
+  `7270 + round_number`); F2 debug view `godot/game/ai_debug.gd`. The old `CpuController`
+  (`cpu_controller.gd`) stays beside it, unchanged, with the tests that name it (A9 option B,
+  `a9:CHANGE-BRIEF.md`, Revision 2 answer 8). A10 adds difficulty levels and a read-only
+  `current_state` (brief Revisions 2-3).
+- **A10 runs and handoff.** Every run starts by reading `HANDOFF.md` and rerunning every test it
+  lists through `scripts/run-test.sh`; if any fails other than a known limitation listed there,
+  stop and report. Every run ends by updating `HANDOFF.md`. Build order: brief "Build order".
+- **A9 references** cite the A9 brief at tag `a9` (`git show a9:CHANGE-BRIEF.md`).
 - **A7 references** below cite the A7 brief at tag `a7` (`git show a7:CHANGE-BRIEF.md`).
 - **Kick, from the code** (`a7:CHANGE-BRIEF.md:28-36`): frame 0–7 startup, 8–12 active
   (`check_hit()`, `fighter.gd:164-165`), 13–27 recovery, `idle` on frame 28 (`:106-108`).
@@ -39,7 +44,8 @@
   the A7 and earlier wrapper. Timeout 120 s default (`:19`, exit 124). Exit 1 on `SHADER ERROR`,
   `SCRIPT ERROR` or `Failed loading resource` in the log (`:21`).
 
-  **The game** (`godot/tests/`). A9 baseline, revision `b728396`, 2026-12-12, all exit 0:
+  **The game** (`godot/tests/`). The current list, with A10's real counts, is in `HANDOFF.md`.
+  A9 baseline, revision `b728396`, 2026-12-12, all exit 0:
 
   ```bash
   scripts/run-test.sh test_runner.gd 60            # 94 / 0 (logs/godot_test_runner_60fps.log:24)
@@ -58,9 +64,8 @@
   scripts/run-test.sh <new_test>.gd realtime 180   # real frame clock, still headless
   ```
 
-  **The teaching projects** (`teach/solution/tests/`, `teach/starter/tests/`; created in Step 3,
-  not yet present). The same check file exists in both. Check names are proposed at Step 3
-  (`CHANGE-BRIEF.md:663-671`). On the solution every check exits 0; on the starter every check
+  **The teaching projects** (`teach/solution/tests/`, `teach/starter/tests/`): `ex1_state_structure.gd`,
+  `ex2_transitions.gd`, `ex3_actions.gd` in both. On the solution every check exits 0; on the starter every check
   exits 1 on an assertion (a FAIL line), never on `SCRIPT ERROR`:
 
   ```bash
@@ -99,17 +104,18 @@
 - Clips live as resources in `godot/animations/` or in the scene that owns them (`.tscn`/`.tres`),
   and are never built in code at runtime. Scripts only play, stop and `seek()` clips.
 - **The tutorial's prose and the learning objectives are Zhaohui's.** Agents do not edit
-  `teach/TUTORIAL.md`'s explanations or the learning objectives (`CHANGE-BRIEF.md:103`), not even
+  `teach/TUTORIAL.md`'s explanations or the learning objectives (`a9:CHANGE-BRIEF.md`, "Learning objectives — Zhaohui"), not even
   to fix them: report a problem and stop. The same holds for the brief's other "— Zhaohui"
-  sections (technique, learner, rules, scenarios, exercise plan, predictions, short answers,
-  revisions) and for Zhaohui's verdicts. If Zhaohui adopts an edit Claude suggested for the
+  sections (A9: technique, learner, rules, scenarios, exercise plan, predictions, short answers,
+  revisions; A10: decisions, predictions and every Zhaohui revision) and for Zhaohui's verdicts. If Zhaohui adopts an edit Claude suggested for the
   tutorial, it is recorded in `SOURCES.md`.
 - The brief marks each section's author in its heading ("— Zhaohui" / "— Claude Code",
-  `CHANGE-BRIEF.md:14-19`). It is only appended to, with dated revisions.
+  `CHANGE-BRIEF.md`, header). It is only appended to, with dated revisions.
 - Each A9 rule's numbers (30 / 90 / 150 px since brief Revision 8, was 60 / 150, then
   50 / 70 / 150; 0.55 / 0.75 block, 0.5 / 0.3 kick, 40-tick cooldown, 10-tick decision, 20-tick
   block) are Zhaohui's initial design values: never tuned to make a test pass
-  (`CHANGE-BRIEF.md:533-534`).
+  (`a9:CHANGE-BRIEF.md`, Revision 2, implementation note). The same holds for A10's difficulty
+  table and low-health offsets (brief Revisions 2-3).
 
 ## One authority
 
@@ -150,13 +156,15 @@ has one; if a change needs one, stop and say so.
 - The sheet as committed (`godot/art/sheets/lantern_flame.png`) and its generator.
 - Existing tests and their counts (new checks go in new files); project settings and renderer.
 - A7 work: the lantern and kick-arc clips, `kick_rig.gd`, `lantern_flame.tscn`.
-- A9: the old `CpuController` and the tests that name it (option B). The FSM is a new controller;
-  `main.gd` changes only in which controller it gives P2 (and the debug toggle's wiring, once
-  approved).
+- A9: the old `CpuController` and the tests that name it (option B).
+- A10 may change, each only in its own run (brief "Build order"): `cpu_fsm.gd` (difficulty,
+  `current_state`), `main.gd` (menu, pause menu, settings, prop-room entry), the HUD's title and
+  pause text, new save code, `godot/export_presets.cfg`, and `test_pins_a9.gd` re-pinned in its own
+  commit (brief A12). Each such change is named in the run's plan before any edit.
 - `teach/starter/` never receives solution code to make a check pass; a check that passes on the
   starter is a broken check.
 
 ## Unconfirmed
 
-- `blender/prop_taiko.blend` has an uncommitted change from before A5; never commit it with A9.
+- `blender/prop_taiko.blend` has an uncommitted change from before A5; never commit it with A9 or A10.
 - There is no `AGENTS.md` at the repository root (checked 2026-12-12), so none is imported.
