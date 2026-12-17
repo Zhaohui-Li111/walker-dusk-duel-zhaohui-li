@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+A10 current_state: Godot 4.7.2-stable (official); headless, nothing is drawn
+    INPUT: Enter (title)
+    HARNESS: P1 = ScriptedController, fixture x8: [{ "frames": 40 }, { "frames": 50, "move": 1.0 }, { "frames": 1, "attack": "kick" }, { "frames": 30 }, { "frames": 40, "block": true }, { "frames": 30, "move": -1.0 }, { "frames": 1, "attack": "punch" }, { "frames": 25 }]
+    HARNESS: P2 = Spy around CpuFsm.new(515)
+ERROR: CpuFsm.current_state is read-only; the assignment was ignored
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] @current_state_setter (res://fighter/cpu_fsm.gd:59)
+       [1] _run (res://tests/test_fsm_current_state.gd:71)
+       [2] wait_until (res://tests/test_fsm_current_state.gd:121)
+    SETUP: current_state = KICK after read 205 (state was APPROACH)
+PASS [S2] assigning current_state leaves the state at APPROACH (got APPROACH)
+PASS [S2] decisions continue after the write (37 more)
+PASS [S1] current_state equals the state on all 600 reads (0 mismatches)
+PASS [S1] every value is one of the five states; seen: ["IDLE", "APPROACH", "KICK", "RETREAT", "BLOCK"]
+PASS [S3] current_state's setter assigns nothing
+5 checks, 0 failed
+WARNING: 28 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

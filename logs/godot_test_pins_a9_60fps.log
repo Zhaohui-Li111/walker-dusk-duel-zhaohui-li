@@ -61,3 +61,7 @@ PASS [pin 2] phase at end = ko (got ko)
 PASS [pin 3] a fresh main with the same input gives the identical P2 state sequence (42 changes vs 42)
 PASS [pin 3] and identical counts, healths and P2 position
 19 checks, 0 failed
+WARNING: 28 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

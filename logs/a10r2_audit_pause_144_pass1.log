@@ -1,0 +1,71 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+A10 pause x FSM audit: Godot 4.7.2-stable (official), 60 physics ticks/s, frame clock as run; headless, nothing is drawn
+    HARNESS: P1 = ScriptedController, this fixture repeated: [{ "frames": 40 }, { "frames": 50, "move": 1.0 }, { "frames": 1, "attack": "kick" }, { "frames": 30 }, { "frames": 40, "block": true }, { "frames": 30, "move": -1.0 }, { "frames": 1, "attack": "punch" }, { "frames": 25 }, { "frames": 35, "move": 1.0 }, { "frames": 1, "attack": "kick" }, { "frames": 30 }]
+    HARNESS: P2 = Spy around CpuFsm.new(8128); pause = Esc held 3 ticks, 120 ticks paused
+    reference: 799 reads, 76 decisions, ended in phase ko
+
+== case: pause at IDLE (round start) ==
+    paused after read 2 at IDLE (round start), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'IDLE (round start)'
+PASS [P2] main.paused stayed true for 120 physics ticks
+PASS [P2] no FSM read while paused (0), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+PASS [P3] all 799 reads equal the reference round's (799 reads)
+
+== case: pause at APPROACH ==
+    paused after read 10 at APPROACH (3 far), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'APPROACH'
+PASS [P2] main.paused stayed true for 120 physics ticks
+PASS [P2] no FSM read while paused (0), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+PASS [P3] all 799 reads equal the reference round's (799 reads)
+
+== case: pause at RETREAT ==
+    paused after read 240 at RETREAT (3 near, retreat), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'RETREAT'
+PASS [P2] main.paused stayed true for 120 physics ticks
+PASS [P2] no FSM read while paused (0), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+PASS [P3] all 799 reads equal the reference round's (799 reads)
+
+== case: pause at BLOCK, mid-hold ==
+    paused after read 388 at BLOCK (1 opponent attacking), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'BLOCK, mid-hold'
+PASS [P2] main.paused stayed true for 120 physics ticks
+PASS [P2] no FSM read while paused (0), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+PASS [P3] all 799 reads equal the reference round's (799 reads)
+
+== case: pause at KICK ==
+    paused after read 70 at KICK (3 buffer, chance to attack, kick), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'KICK'
+PASS [P2] main.paused stayed true for 120 physics ticks
+PASS [P2] no FSM read while paused (0), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+PASS [P3] all 799 reads equal the reference round's (799 reads)
+
+== case: pause at right after a decision ==
+    paused after read 101 at APPROACH (3 buffer, keep moving), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'right after a decision'
+PASS [P2] main.paused stayed true for 120 physics ticks
+PASS [P2] no FSM read while paused (0), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+PASS [P3] all 799 reads equal the reference round's (799 reads)
+
+== case: pause at one read before a decision ==
+    paused after read 159 at APPROACH (3 buffer, keep moving), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'one read before a decision'
+PASS [P2] main.paused stayed true for 120 physics ticks
+PASS [P2] no FSM read while paused (0), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+PASS [P3] all 799 reads equal the reference round's (799 reads)
+
+== case: pause at during hitstop ==
+    paused after read 78 at KICK (3 buffer, chance to attack, kick), hitstop 4; 120 physics ticks paused
+PASS [P1] the pause landed at 'during hitstop'
+PASS [P2] main.paused stayed true for 120 physics ticks
+PASS [P2] no FSM read while paused (0), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+PASS [P3] all 799 reads equal the reference round's (799 reads)
+40 checks, 0 failed

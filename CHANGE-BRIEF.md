@@ -268,6 +268,18 @@ A2: .godot/   导入缓存和编辑器缓存    succeed    PCK 资源包   fail 
 A10:  对，  normal   保留    三个难度分别调整   低于HP 25%  block + 0.2  kick - 0.2    是的
 A11:Web 隐藏 Quit 按钮，Windows 保留 Quit。两个平台都保留 Quit to Title。
 
+## Fact corrections · 2026-12-17 · during run 2 — Claude Code
+
+- **F1 — The effects bus is `SFX`, not `Effects`.** "Project facts" says mute works on the `Music`
+  and `Effects` buses; `main.gd:179` toggles `"SFX"`. The save field stays `effects_muted`
+  (it means the `SFX` bus). Nothing else changes.
+- **F2 — The teach copy is frozen at A9.** `teach/tools/make_starter.sh:19-20` refuses to build a
+  starter unless `teach/solution/ai/cpu_fsm.gd` equals `godot/fighter/cpu_fsm.gd`. From run 2 on,
+  the game's file gains `current_state` (A4) and, in run 3, the difficulty levels, so the two
+  files differ by design: the `teach/` projects keep the A9 FSM, and their checks still pass. The
+  guard now fails if `make_starter.sh` is run again. **[OPEN]** for Zhaohui: leave the guard and
+  record it as a known limitation, or let an agent change the guard to compare against tag `a9`.
+
 ---
 
 ## Appendix — Zhaohui's answers, original, as given (2026-12-17)

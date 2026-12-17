@@ -50,6 +50,13 @@ var rng := RandomNumberGenerator.new()
 # >>> EXERCISE 1a: the state the FSM starts in
 var state: int = State.IDLE
 # <<< EXERCISE 1a
+## A10 (brief A4): read-only view of `state`, which A10's tests read instead of internals.
+## Assigning it changes nothing and logs an error; `state` stays the one variable the FSM writes.
+var current_state: int:
+	get:
+		return state
+	set(_value):
+		push_error("CpuFsm.current_state is read-only; the assignment was ignored")
 var reason := "round start"        # the rule that chose the current state
 var ticks_to_decision := DECISION_TICKS
 var cooldown := 0                  # ticks until the next kick may be chosen
