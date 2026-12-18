@@ -72,8 +72,8 @@ no effect on results. `ERROR: CpuFsm: illegal state 99; back to IDLE` in `test_a
 
 ## What the next run may rely on
 
-- Every document the handout lists now has an A10 part, except FRICTIONAL.md: its entries for the
-  changed ledger items (1, 3, 5) and the five capacities are Zhaohui's to write.
+- Every document the handout lists now has an A10 part. FRICTIONAL.md has Zhaohui's accounts of
+  the changed ledger items and the five capacities (uncommitted after run 8b).
 - **Open for Zhaohui:**
   - F2: keep the `make_starter.sh` guard as a known limitation, or compare it against `a9`;
   - confirm the MIT licence (SOURCES.md, "Licences");

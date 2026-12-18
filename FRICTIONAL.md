@@ -1520,3 +1520,126 @@ first, as given; Claude Code's translation in brackets. Nothing added.
 5. **My work and the AI's.** "我做了作业中要求我做的部分" [I did the parts the assignment requires me
    to do.] The record of which parts those are: SOURCES.md ("Assignment 9: the FSM CPU, the teaching projects, tools and who did what") and the "— Zhaohui"
    sections of CHANGE-BRIEF.md.
+
+
+# Assignment 10 — final project, from brief to export
+
+## 2026-12-17 — Pitch ledger items 1, 3 and 5 changed (Zhaohui's words)
+
+The three items as given in the A8 pitch ("Current lists", `pitch/PROJECT-BRIEF.md`):
+
+1. A Web export that plays a full match and a rematch in Microsoft Edge on this machine
+   (Milestone 1).
+3. Repeatable CPU and GPU benchmarks, desktop against Web.
+5. A test report a stranger can re-run, naming the browser environment.
+
+Zhaohui's account in chat, 2026-12-17. The original first, as given; Claude Code's translation in
+brackets. Nothing added.
+
+> 原本觉得通过godot的导出功能可以在edge中完整运行，也容易比较性能。后来考虑到兼容性和测试环境的限制，决定不作为已完成的结果。第一项不再承诺，第三项不进行对比，第五项记录试用的浏览器。
+
+[I originally thought that with Godot's export feature the game could run fully in Edge, and that
+comparing performance would also be easy. Later, considering the limits of compatibility and of
+the test environment, I decided not to count it as a completed result. Item 1 is no longer
+promised, item 3 makes no comparison, and item 5 records the browser that was tried.]
+
+Claude Code's notes:
+
+- **The decision record.**
+  - Brief decision 2 claims "source-ready, not export-ready".
+  - Revision 2, A1: "不下载模板，把两项改成 Changed" [don't download the templates; change the
+    two items to Changed]. Item 3 was predicted changed from the start (decision 8).
+- **Evidence.**
+  - `--export-release` fails without templates (`logs/a10r7_export_release.log`).
+  - `--export-pack` succeeds (`logs/a10r7_pack_listing.txt`).
+- **Item 5: settled.** As written, the account says item 5 records "the browser that was
+  tried". No browser was tried in A10: no Web build exists, and TEST-REPORT ("Environment") names
+  "Browser: none". Asked which was right, Zhaohui answered "No browser was tried" (chat,
+  2026-12-17). Item 5 therefore records that no browser was used. The account above is kept as
+  given.
+
+## 2026-12-17 — The five Supervisory Capacities (Zhaohui's words)
+
+Zhaohui chose one moment for each capacity from candidates Claude Code listed from this file and
+the git history, and wrote the account in chat, 2026-12-17. The original comes first, as given,
+then Claude Code's translation in brackets. Nothing was added to the accounts. The notes under
+each are Claude Code's, and give only what the record shows.
+
+**PA — Plausibility Auditing.** A6, `1a1e60e` / `1fa6370`.
+
+> 当时我实际玩游戏时发现火花看起来像一个圆环，虽然之前看代码和效果时没有觉得有问题，但我认为最终视觉效果必须通过实际游玩来检查，所以决定调整效果。
+
+[When I actually played the game, I noticed the spark looked like a ring. Looking at the code and
+the effect before, I hadn't thought there was a problem, but I believe the final visual effect
+has to be checked by actually playing, so I decided to adjust the effect.]
+
+Record:
+- TUNING.md (Effect A r1, 2026-11-08) has Zhaohui choosing "It reads as a ring" when Claude Code
+  asked what to change. Zhaohui's A6 account says "玩的时候我就发现了" [I noticed it while
+  playing].
+- The change (`initial_velocity_min` 45 → 15) was made by Claude Code under Zhaohui's standing
+  approval (`1a1e60e`). It was kept after the r1 capture (`1fa6370`).
+
+**PF — Problem Formulation.** A10, CHANGE-BRIEF Revision 2, A3 (committed in `bd65450`).
+
+> 在让 Agent 编写代码之前，我先列出了存档损坏、新版本存档和目录不可写三个失败情形，因为我认为必须先明确需要处理的问题，再开始实现。
+
+[Before letting the agent write code, I first listed three failure cases: a corrupt save, a
+newer-version save and an unwritable folder, because I believe the problems to be handled must be
+made clear first, before implementation starts.]
+
+Record:
+- The three cases were Zhaohui's answer to Claude Code's review note A3, which asked for at least
+  three predicted failure cases, as the handout requires.
+- They were committed in the brief before run 1. They became `test_settings_store.gd` T3, T4,
+  T5 and T6 in run 4 (`7f32f57`), and each behaved as predicted (TEST-REPORT, A10).
+
+**TO — Tool Orchestration.** A10, `bd65450` to `1f56775`.
+
+> 我把开发任务拆分成 run 1–8，要求每轮先运行测试、结束时更新 HANDOFF.md，并且在计划获得批准后才继续，让每一步都有明确的上下文和检查结果。
+
+[I split the development work into runs 1–8, required each run to run the tests first and update
+HANDOFF.md at the end, and to continue only after its plan was approved, so that every step had
+clear context and check results.]
+
+Record:
+- The eight-run build order and the per-run rule were proposed by Claude Code in the brief
+  ("Proposals — Claude Code", "Build order"). The handout requires HANDOFF.md at the end of every
+  run.
+- Zhaohui approved the brief ("Yes, commit"), and approved each run's plan ("Approve") and each
+  commit before it was made: from run 1 (`fa53395`) to run 8b (`1f56775`).
+- Zhaohui chose between options at run 6 ("View + orbit camera"). Zhaohui asked for run 8 to be
+  split ("Start 8a").
+
+**IJ — Interpretive Judgment.** A10, TEST-REPORT, A10 "HUMAN CHECK" (recorded in `1f56775`).
+
+> 测试通过后，我亲自体验了 Hard 难度，发现它确实明显更难，因为我认为自动化测试无法完全判断游戏难度的实际手感，所以保留了人工体验判断。
+
+[After the tests passed, I played the Hard level myself and found it really is clearly harder.
+Because I believe automated tests cannot fully judge how a difficulty actually feels, I kept the
+human play judgment.]
+
+Record:
+- `test_ai_difficulty.gd` checks the levels' numbers: decision period, cooldown, block and kick
+  shares, block share rising with the level. It cannot check how a level feels.
+- Zhaohui's verdict in play: "这些都没有问题，hard版明显难" (2026-12-17, source `77aaa8a`).
+
+**EI — Executive Integration.** The whole semester, tags `a3`–`a9` and A10.
+
+> A2 的素材、A5 的 Shader、A6 的粒子、A7 的动画、A9 的 AI 和 A10 的菜单及存档最终整合到同一个游戏项目中，因为我希望这些功能成为一个完整的游戏，而不是互相独立的练习。
+
+[A2's assets, A5's shader, A6's particles, A7's animation, A9's AI and A10's menu and save were
+finally integrated into one game project, because I wanted these features to become one complete
+game, not separate exercises.]
+
+Record:
+- All of these layers run in one scene, `godot/game/main.tscn`:
+  - A2: the round, art and audio (`6317281`, `ef72741`);
+  - A5: the hurt flash (tag `a5`);
+  - A6: the sparks and embers (tag `a6`);
+  - A7: the lantern and kick arc (tag `a7`);
+  - A9: the FSM as P2's controller (tag `a9`);
+  - A10: the menus, saved settings and levels (runs 3–5).
+- The A3 props, a separate scene until A10, joined the game through the start menu in run 6
+  (`2d55115`), by Zhaohui's decision 6 ("整合再一起", integrate together).
+- The clean clone in run 8a ran every layer's tests in one checkout (TEST-REPORT, A10).

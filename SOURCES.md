@@ -295,8 +295,17 @@ and font, and `prop_room.tscn`, the granite shader and its materials are unchang
   - The A10 human checks: the full flow, the menus, the prop room, the three levels ("这些都没有
     问题，hard版明显难"), and settings kept across a relaunch ("对，和之前一样").
   - Pasted the Zelda prompt for the GDD step.
-  - Still to do: the FRICTIONAL entries for the changed ledger items, the five capacities, the
-    answer to F2, confirming the MIT licence, the two films, and the tag `a10`.
+  - Wrote the FRICTIONAL accounts of the changed ledger items (1, 3, 5) and of the five
+    Supervisory Capacities, in Chinese (translated by Claude Code, originals kept). One moment
+    each, in Zhaohui's choice:
+    - **PA:** the hit spark read as a ring in play (A6, `1a1e60e`, `1fa6370`).
+    - **PF:** the three save failure cases, listed before any code (A10, brief Revision 2, A3).
+    - **TO:** runs 1–8, each starting with the tests, ending with HANDOFF.md, and continuing only
+      after approval (`fa53395` to `1f56775`).
+    - **IJ:** hard is clearly harder, judged in play (A10 human check).
+    - **EI:** the semester's layers in one game (`main.tscn`; the props joined in `2d55115`).
+  - Still to do: the answer to F2, confirming the MIT licence and the ledger results, the two
+    films, and the tag `a10`.
 - **Claude Code (Opus 5.5):**
   - The brief's project facts, proposals, review notes A1–A14, fact corrections F1–F2, run notes;
     CLAUDE.md and HANDOFF.md.
