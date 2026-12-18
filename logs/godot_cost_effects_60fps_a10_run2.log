@@ -1,0 +1,109 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+cost_effects: Godot 4.7.2-stable (official), 60 physics ticks/s; headless dummy renderer, CPU time only
+Each case: 240 warm-up frames, then 1200 measured frames; two passes (E G A B, then B A G E)
+Source: Example 09's script is not available here; written from the step's description.
+
+== pass 1 ==
+-- E: empty scene
+    PASS [E] state held on all 1200 measured frames
+    PASS [E] exactly one physics tick per measured frame (1200 of 1200)
+    PASS [E] fixed rate: delta == 1/60 s on 1201 of 1201 frames
+    wall     n 1200  mean 4.7  sd 1.1  min 4.0  median 4.0  p95 6.0  max 18.0 µs
+    harness  n 1200  mean 0.4  sd 0.5  min 0.0  median 0.0  p95 1.0  max 5.0 µs
+    engine   n 1200  mean 4.3  sd 1.2  min 3.0  median 4.0  p95 6.0  max 18.0 µs
+-- G: game, both effects off
+    PASS [G] state held on all 1200 measured frames
+    PASS [G] exactly one physics tick per measured frame (1200 of 1200)
+    PASS [G] fixed rate: delta == 1/60 s on 1201 of 1201 frames
+    OBSERVE: is_processing_internal() at the end: HitSpark0-3 [false, false, false, false], Embers false
+    wall     n 1200  mean 56.3  sd 26.0  min 39.0  median 47.0  p95 91.0  max 290.0 µs
+    harness  n 1200  mean 1.9  sd 1.0  min 1.0  median 2.0  p95 3.0  max 15.0 µs
+    engine   n 1200  mean 54.4  sd 25.3  min 38.0  median 45.0  p95 87.0  max 284.0 µs
+-- A: Effect A, 4 bursts alive
+    SETUP (not a hit): 4 HitSpark slots positioned in the hit band and restart()ed, each every 30 frames, staggered
+    PASS [A] state held on all 1200 measured frames
+    PASS [A] exactly one physics tick per measured frame (1200 of 1200)
+    PASS [A] fixed rate: delta == 1/60 s on 1201 of 1201 frames
+    SETUP: 160 restart() calls in the measured frames (one per slot every 30 frames)
+    OBSERVE: is_processing_internal() at the end: HitSpark0-3 [true, true, true, true], Embers false
+    wall     n 1200  mean 55.1  sd 13.8  min 49.0  median 52.0  p95 64.0  max 290.0 µs
+    harness  n 1200  mean 2.0  sd 4.1  min 0.0  median 2.0  p95 3.0  max 140.0 µs
+    engine   n 1200  mean 53.1  sd 12.0  min 47.0  median 50.0  p95 61.0  max 269.0 µs
+-- B: Effect B, emitting, field full
+    SETUP (not a phase change): Embers.restart(), so it emits with preprocess; phase stays "title"
+    PASS [B] state held on all 1200 measured frames
+    PASS [B] exactly one physics tick per measured frame (1200 of 1200)
+    PASS [B] fixed rate: delta == 1/60 s on 1201 of 1201 frames
+    OBSERVE: is_processing_internal() at the end: HitSpark0-3 [false, false, false, false], Embers true
+    wall     n 1200  mean 49.3  sd 10.1  min 45.0  median 47.0  p95 61.0  max 253.0 µs
+    harness  n 1200  mean 1.5  sd 0.6  min 0.0  median 1.0  p95 2.0  max 8.0 µs
+    engine   n 1200  mean 47.8  sd 9.8  min 43.0  median 46.0  p95 59.0  max 249.0 µs
+
+== pass 2 ==
+-- B: Effect B, emitting, field full
+    SETUP (not a phase change): Embers.restart(), so it emits with preprocess; phase stays "title"
+    PASS [B] state held on all 1200 measured frames
+    PASS [B] exactly one physics tick per measured frame (1200 of 1200)
+    PASS [B] fixed rate: delta == 1/60 s on 1201 of 1201 frames
+    OBSERVE: is_processing_internal() at the end: HitSpark0-3 [false, false, false, false], Embers true
+    wall     n 1200  mean 49.1  sd 8.7  min 45.0  median 47.0  p95 56.0  max 174.0 µs
+    harness  n 1200  mean 1.6  sd 1.0  min 0.0  median 1.0  p95 2.0  max 18.0 µs
+    engine   n 1200  mean 47.6  sd 8.4  min 43.0  median 46.0  p95 55.0  max 169.0 µs
+-- A: Effect A, 4 bursts alive
+    SETUP (not a hit): 4 HitSpark slots positioned in the hit band and restart()ed, each every 30 frames, staggered
+    PASS [A] state held on all 1200 measured frames
+    PASS [A] exactly one physics tick per measured frame (1200 of 1200)
+    PASS [A] fixed rate: delta == 1/60 s on 1201 of 1201 frames
+    SETUP: 160 restart() calls in the measured frames (one per slot every 30 frames)
+    OBSERVE: is_processing_internal() at the end: HitSpark0-3 [true, true, true, true], Embers false
+    wall     n 1200  mean 54.5  sd 9.0  min 50.0  median 52.0  p95 62.0  max 204.0 µs
+    harness  n 1200  mean 1.9  sd 1.2  min 1.0  median 2.0  p95 3.0  max 31.0 µs
+    engine   n 1200  mean 52.6  sd 8.6  min 48.0  median 50.0  p95 60.0  max 199.0 µs
+-- G: game, both effects off
+    PASS [G] state held on all 1200 measured frames
+    PASS [G] exactly one physics tick per measured frame (1200 of 1200)
+    PASS [G] fixed rate: delta == 1/60 s on 1201 of 1201 frames
+    OBSERVE: is_processing_internal() at the end: HitSpark0-3 [false, false, false, false], Embers false
+    wall     n 1200  mean 45.3  sd 26.4  min 39.0  median 41.0  p95 53.0  max 555.0 µs
+    harness  n 1200  mean 1.5  sd 0.7  min 1.0  median 1.0  p95 2.0  max 11.0 µs
+    engine   n 1200  mean 43.7  sd 26.0  min 37.0  median 40.0  p95 51.0  max 544.0 µs
+-- E: empty scene
+    PASS [E] state held on all 1200 measured frames
+    PASS [E] exactly one physics tick per measured frame (1200 of 1200)
+    PASS [E] fixed rate: delta == 1/60 s on 1201 of 1201 frames
+    wall     n 1200  mean 7.7  sd 4.0  min 4.0  median 5.0  p95 12.0  max 45.0 µs
+    harness  n 1200  mean 0.7  sd 0.8  min 0.0  median 1.0  p95 2.0  max 10.0 µs
+    engine   n 1200  mean 7.0  sd 3.6  min 3.0  median 5.0  p95 12.0  max 42.0 µs
+
+== SUMMARY: both passes pooled, microseconds per frame ==
+case                               metric       mean       sd      min   median      p95      max
+E empty scene                      wall          6.2      3.3      4.0      5.0     12.0     45.0
+                                   harness       0.6      0.7      0.0      1.0      1.0     10.0
+                                   engine        5.6      3.0      3.0      4.0     11.0     42.0
+G game, both effects off           wall         50.8     26.7     39.0     43.0     82.0    555.0
+                                   harness       1.7      0.9      1.0      2.0      3.0     15.0
+                                   engine       49.1     26.2     37.0     41.0     80.0    544.0
+A Effect A, 4 bursts alive         wall         54.8     11.7     49.0     52.0     62.0    290.0
+                                   harness       2.0      3.0      0.0      2.0      3.0    140.0
+                                   engine       52.8     10.5     47.0     50.0     60.0    269.0
+B Effect B, emitting, field full   wall         49.2      9.4     45.0     47.0     58.0    253.0
+                                   harness       1.5      0.9      0.0      1.0      2.0     18.0
+                                   engine       47.7      9.1     43.0     46.0     56.0    249.0
+
+== DRIFT: pass 1 vs pass 2 (engine), difference and its 95% interval ==
+    E: pass 1 4.3, pass 2 7.0, difference +2.7 ± 0.2 µs  <- the passes differ by more than the noise
+    G: pass 1 54.4, pass 2 43.7, difference -10.7 ± 2.1 µs  <- the passes differ by more than the noise
+    A: pass 1 53.1, pass 2 52.6, difference -0.5 ± 0.8 µs
+    B: pass 1 47.8, pass 2 47.6, difference -0.2 ± 0.7 µs
+
+== DIFFERENCES (pooled): mean difference ± 95% interval (Welch, 1.96 x standard error); medians ==
+    G - E  engine  mean   +43.4 ±  1.1 µs, median   +37.0 µs  separated
+    A - G  engine  mean    +3.8 ±  1.1 µs, median    +9.0 µs  separated
+    B - G  engine  mean    -1.4 ±  1.1 µs, median    +5.0 µs  separated
+    A - B  engine  mean    +5.1 ±  0.6 µs, median    +4.0 µs  separated
+    harness share, E: 0.6 µs of 6.2 µs wall (9%)
+    harness share, G: 1.7 µs of 50.8 µs wall (3%)
+    harness share, A: 2.0 µs of 54.8 µs wall (4%)
+    harness share, B: 1.5 µs of 49.2 µs wall (3%)
+24 checks, 0 failed

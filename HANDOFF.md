@@ -3,37 +3,34 @@
 Each A10 run starts by reading this file and rerunning every test listed under "Tests", and ends
 by rewriting the "Last run" section. Brief: `CHANGE-BRIEF.md` ("Build order").
 
-## Last run — run 7, the Web export (Claude Code, 2026-12-17)
+## Last run — run 8a, clean clone and performance (Claude Code, 2026-12-17)
 
-- **Revision:** `2d55115` plus this run's uncommitted changes. Godot 4.7.2.stable.official.ed1daf0bf,
+- **Revision:** `1187550` plus this run's uncommitted changes. Godot 4.7.2.stable.official.ed1daf0bf,
   Compatibility, headless, Windows 11, Git Bash.
-- **Files changed:** new `godot/export_presets.cfg` (one preset `Web`: platform Web,
-  `all_resources` so the runtime-loaded `props3d/` ships, excluding `tests/*`, `previews/*`,
-  `hint_experiment/*` and the three generator scripts outside it; single-threaded
-  `variant/thread_support=false`, so no cross-origin isolation headers are needed; no credentials,
-  no encryption); `.gitignore` (`build/`); `HANDOFF.md`.
-- **`--export-pack "Web" ../build/pack/game.zip`: succeeded**, exit 0 (`logs/a10r7_export_pack.log`).
-  `game.zip`, 5,258,201 bytes, SHA-256 `5340c6ce525f360ac31a792331c86629ce16fbe5080e48701c5bbf477bb842be`
-  (local, not committed). 173 files, 5,767,093 bytes unpacked; full listing
-  `logs/a10r7_pack_listing.txt`. Must ship, present: `game/main.tscn`, menu, settings store, FSM,
-  `props3d/prop_room.tscn` and the three props' imported scenes, `data/poses.json`, shaders,
-  particles, 5 audio files, the placeholder art (a runtime fallback, `fighter.gd:64-69`),
-  `project.binary`. Must not ship, absent: anything from `tests/`, `previews/`,
-  `hint_experiment/`, any `make_*.gd`; no `.md`, `.py`, `.blend`, `.csv`. Ships but the game does not
-  use: `shaders/hint_experiment.gdshader`, `shaders/standard_generated.gdshader`,
-  `shaders/particles_generated.gdshader` (A5 files no game resource references; `shaders/` is
-  Zhaohui's, so the filter was not widened without asking). The pack is a ZIP because the path ends
-  in `.zip`; a `.pck` path gives a PCK (prediction 2 said a PCK).
-- **`--export-release "Web" ../build/web/index.html`: failed**, exit 1, as predicted (prediction 3):
-  `ERROR: Cannot export project with preset "Web" due to configuration errors:` naming the missing
-  `.../Godot/export_templates/4.7.2.stable/web_nothreads_debug.zip` and `web_nothreads_release.zip`,
-  then `ERROR: Project export for preset "Web" failed.` Run under the scratch `APPDATA`
-  (`logs/a10r7_export_release.log`) and with the real one
-  (`logs/a10r7_export_release_real_appdata.log`, `C:/Users/rockefeller/AppData/Roaming/Godot/export_templates/`
-  exists and is empty). `build/web/` stays empty. This is the evidence for **source-ready, not
-  export-ready**.
-- The exports changed nothing tracked (`git status`). Every test after them: same counts as run 6.
-  Summary: `logs/a10_run7_summary.txt`.
+- **Files changed:**
+  - new `PERFORMANCE.md`;
+  - new `godot/tests/cost_ai_levels.gd` and its `.uid`;
+  - the A10 section appended to `TEST-REPORT.md`;
+  - `HANDOFF.md`;
+  - logs: `logs/a10r8_clone/` and `logs/godot_cost_*_a10_*.log`.
+
+  No game code changed.
+- **Clean clone** of `1187550` into the empty `D:\tmp\a10-check`.
+  - `--import` of all three projects: exit 0, 0 `ERROR` lines.
+  - It creates the three ignored `.godot/` folders and rewrites the `.import` files with CRLF only.
+  - No uncommitted `.uid` files appear.
+  - Every test below gives exactly the counts in the table.
+  - The main scene run, `--quit-after 120`, exits 0.
+  - `--export-pack` from the clone gives the same 173-file list as run 7.
+  - Logs and summary: `logs/a10r8_clone/`.
+- **Cost, three fresh processes each** (PERFORMANCE.md).
+  - Effect A +9 to +10 µs and Effect B +5 to +6 µs (median), as at a6.
+  - `cost_ai` gives 5.5–7.5 µs per agent, as at a9.
+  - The new `cost_ai_levels` gives 4.5–6.5 µs per agent at easy, normal and hard.
+  - One `read()` of 254 µs in `cost_ai` run 2: under budget, cause unknown.
+- **`cost_ai_levels.gd`'s first harness check was wrong.** It expected 600 reads, but hitstop skips
+  the step. It was corrected to "both agents read once per stepped tick". The first three logs are
+  kept as `logs/godot_cost_ai_levels_60fps_a10_firstharness_run*.log`.
 
 ## Tests (rerun all at the start of every run)
 
@@ -66,7 +63,9 @@ From the repository root, with `GODOT` set to the console build if `godot` is no
 | `scripts/run-test.sh test_settings_store.gd 60` (also 30, 144, `realtime 180`) | all four | 40 / 0 in each (run 4) |
 | `scripts/run-test.sh test_menu.gd 60` (also 30, 144, `realtime 180`) | all four | 26 / 0 in each (run 5) |
 | `scripts/run-test.sh test_prop_room.gd 60` (also 30, 144, `realtime 180`) | all four | 18 / 0 in each (run 6) |
-| `scripts/run-test.sh cost_ai.gd 60 300` | 60 | 21 / 0; per agent median +16.5 µs; `read()` mean 12.85 µs, max 42 µs (budget 500 µs) |
+| `scripts/run-test.sh cost_ai.gd 60 300` | 60 | 21 / 0; run 8a, three processes: per agent median +5.5 to +7.5 µs, slowest `read()` 254 µs (budget 500 µs) |
+| `scripts/run-test.sh cost_ai_levels.gd 60 300` (new, run 8a) | 60 | 20 / 0, three processes; per agent +4.5 to +6.5 µs at every level |
+| `scripts/run-test.sh cost_effects.gd 60 300` | 60 | 24 / 0, three processes (run 8a); A +9 to +10 µs, B +5 to +6 µs median |
 | `GODOT_PROJECT=teach/solution scripts/run-test.sh ex1_state_structure.gd 60` (and `ex2_transitions`, `ex3_actions`) | 60 | 9 / 0, 10 / 0, 13 / 0 |
 | `GODOT_PROJECT=teach/starter scripts/run-test.sh ex1_state_structure.gd 60` (and `ex2`, `ex3`) | 60 | exit 1 on assertions: 8 of 9, 1 of 1, 1 of 1 failed; no `SCRIPT ERROR` |
 
@@ -81,19 +80,22 @@ no effect on results. `ERROR: CpuFsm: illegal state 99; back to IDLE` in `test_a
 
 ## What the next run may rely on
 
-- `godot/export_presets.cfg` is committed with this run; `build/` is ignored.
-- Run 8 (clean clone): clone into an empty folder, `--import` the three projects, `git status
-  --short`, every test above (game, teach/solution, teach/starter), the `--quit-after 120`
-  main-scene run, the pack export from the clone; then TEST-REPORT.md, PERFORMANCE.md
-  (`cost_effects.gd` and `cost_ai.gd`, three fresh processes, against the a6 and a9 numbers), GDD
-  status labels, README.
+- `godot/export_presets.cfg` is committed; `build/` is ignored.
+- The clean clone of `1187550` reproduces every count. The clone folder `D:\tmp\a10-check` may be
+  deleted.
+- **Run 8b:**
+  - GDD status labels (needs the course prompt `prompts/zelda-gdd.md`, not in the repo: ask
+    Zhaohui);
+  - the README A10 section (run steps, controls, test commands with time modes, claimed state and
+    evidence, pitch ledger, license, film links);
+  - SOURCES.md.
+- The final clean clone is of tag `a10` once it exists. Run 8a's clone was of `1187550`.
 - `teach/tools/make_starter.sh`'s same-file guard fails by design (brief F2, **[OPEN]**).
 
 ## Unverified
 
-- No `--import` was run in this session (agent sessions may only call the wrapper); the project's
-  `.godot/` cache was already present.
-- Nothing was seen on screen; the cost numbers are one process, not three.
+- Nothing was seen on screen. The cost numbers are headless CPU only; no GPU or browser figures
+  were taken in A10.
 - No Web build was played: no templates (Zhaohui's decision 2, brief A1).
 - The prop room's look in the game (lighting, granite, camera orbit) is not observed headless:
   HUMAN CHECK in play.

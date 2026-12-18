@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+cost_ai_levels: Godot 4.7.2-stable (official), 60 physics ticks/s; headless dummy renderer, CPU time only
+Each case: 60 warm-up frames, then 300 measured frames
+-- N  SETUP: start_fight_now(); P1 and P2 null; AiDebug visible false
+PASS [harness] N: 301 measured frames, each delta 1/60 s
+PASS [harness] N: every measured frame is in the fight (0 not)
+    end of case: P1 100 HP, P2 100 HP
+-- Leasy  SETUP: start_fight_now(); P1 and P2 CpuFsm(level easy), read() timed; AiDebug visible false
+PASS [harness] Leasy: both FSMs report level easy
+PASS [harness] Leasy: 301 measured frames, each delta 1/60 s
+PASS [harness] Leasy: every measured frame is in the fight (0 not)
+    end of case: P1 30 HP, P2 100 HP
+-- Lnormal  SETUP: start_fight_now(); P1 and P2 CpuFsm(level normal), read() timed; AiDebug visible false
+PASS [harness] Lnormal: both FSMs report level normal
+PASS [harness] Lnormal: 301 measured frames, each delta 1/60 s
+PASS [harness] Lnormal: every measured frame is in the fight (0 not)
+    end of case: P1 44 HP, P2 72 HP
+-- Lhard  SETUP: start_fight_now(); P1 and P2 CpuFsm(level hard), read() timed; AiDebug visible false
+PASS [harness] Lhard: both FSMs report level hard
+PASS [harness] Lhard: 301 measured frames, each delta 1/60 s
+PASS [harness] Lhard: every measured frame is in the fight (0 not)
+    end of case: P1 86 HP, P2 100 HP
+
+== results, µs ==
+    N   engine per frame median 44.0, mean 47.2
+    Leasy    engine median 55.0; L - N per agent median +5.5; read() 562 calls: mean 2.93, median 3.0, max 16
+FAIL [harness] Leasy: read() timed on every measured tick for both agents (562)
+PASS [budget] Leasy: per agent at 2 agents, frame-time difference 5.5 µs <= 500 µs
+PASS [budget] Leasy: the slowest single read() 16 µs <= 500 µs
+    Lnormal  engine median 57.0; L - N per agent median +6.5; read() 556 calls: mean 3.14, median 3.0, max 16
+FAIL [harness] Lnormal: read() timed on every measured tick for both agents (556)
+PASS [budget] Lnormal: per agent at 2 agents, frame-time difference 6.5 µs <= 500 µs
+PASS [budget] Lnormal: the slowest single read() 16 µs <= 500 µs
+    Lhard    engine median 55.0; L - N per agent median +5.5; read() 594 calls: mean 3.01, median 3.0, max 12
+FAIL [harness] Lhard: read() timed on every measured tick for both agents (594)
+PASS [budget] Lhard: per agent at 2 agents, frame-time difference 5.5 µs <= 500 µs
+PASS [budget] Lhard: the slowest single read() 12 µs <= 500 µs
+20 checks, 3 failed

@@ -1052,3 +1052,228 @@ not committed (Godot 4.4+ writes them on import). Neither changes a result.
 - The human checks of the debug view and play are Zhaohui's two short verdicts ("我玩了，没问题" before Revision 7; "两样都没问题" on the 30 / 90 px rule), not a structured play test.
 - Whether the FSM reads as a fair, natural opponent is not a headless question: Zhaohui's play
   check found no problem; the tryout (one classmate) fed back nothing about how the CPU plays.
+
+---
+
+# Assignment 10 — final project, from brief to export
+
+Written by Claude Code in A10 run 8a, 2026-12-17. Source: `1187550` (end of run 7), plus
+`godot/tests/cost_ai_levels.gd` (added in run 8a). Every check below runs headless. The lines
+marked **HUMAN CHECK** and **TO DO (Zhaohui)** are Zhaohui's to fill in. The agent has not seen the
+game on screen.
+
+## Environment
+
+- Windows 11 Home (10.0.26300), Git Bash, Godot `4.7.2.stable.official.ed1daf0bf` (console build,
+  `--version`), GL Compatibility, GDScript only.
+- Browser: **none**. No Web build exists, because the export templates are not installed
+  (decision 2, brief A1, ledger items 1 and 5 **changed**). Nothing was run in Microsoft Edge.
+- Every run went through `scripts/run-test.sh` with
+  `APPDATA=D:/courses/7270/scratch-home`. That folder is the backstop that keeps `user://` off the
+  player's real save folder. It was verified in run 4: the real folder was unchanged by a full
+  diff (`logs/a10r4_realdir_full_{before,after}.txt`).
+
+## Clean clone (run 8a)
+
+`git clone --no-hardlinks` of `1187550` into an empty folder (`D:\tmp\a10-check`), then
+`--import` of `godot`, `teach/solution` and `teach/starter`, then every check below from the
+clone's root. The logs are in `logs/a10r8_clone/`; the summary is
+`logs/a10r8_clone/a10_clone_summary.txt`.
+
+- **Import.** All three projects exit 0 with 0 `ERROR` lines.
+- **What it creates.** `godot/.godot/`, `teach/solution/.godot/` and `teach/starter/.godot/`, all
+  git-ignored.
+- **What it changes in tracked files.** It rewrites every committed `.import` file with CRLF line
+  endings only: `git diff --ignore-cr-at-eol` lists only the test logs the clone run rewrote.
+- **`.uid` files.** No new uncommitted `.uid` files; run 1 committed the seven that A9 left out.
+- **Prediction 11.1** (Zhaohui: "a fresh-clone import creates `.godot/`: import cache and editor
+  cache"): **right** about `.godot/`. It also rewrites the `.import` files (line endings only),
+  which the prediction did not name.
+- **Results.** Every count matches the main checkout's run 7 counts exactly (table below), with
+  the same known limitation.
+- **Main scene.** `--quit-after 120` (the real main scene, the title screen) exits 0 with 0
+  `SCRIPT ERROR`.
+- **Pack.** `--export-pack "Web"` from the clone exits 0, and its file list is identical to run 7's
+  (173 files).
+
+## Every check, with its time modes
+
+Counts are from the clean clone at 60 fps. The new A10 tests were also each run at 30 and 144 fps
+and in realtime (`realtime`: the real frame clock, still headless), with the same counts. Those
+runs are in the main checkout's logs (`logs/godot_<test>_{30,60,144}fps.log`,
+`logs/godot_<test>_realtime.log`).
+
+| Check | Modes | Result |
+|---|---|---|
+| The 13 earlier suites (`test_runner` … `test_kick_edges`) | 60 | baseline counts (CLAUDE.md), all exit 0 |
+| `test_hurt_flash.gd` | 30 / 60 / 144 | 69 / 0 each |
+| `test_pins_a9.gd` | 60 | 21 / 0 (re-pinned in run 3 for the normal level, brief A12, commit `4bcd225`) |
+| `test_ai_fsm.gd`, `test_ai_debug.gd` | 60 | 32 / 0, 10 / 0 |
+| `test_ai_chatter.gd` | 60 | 9 checks, 1 failed: **known limitation** (C3, P1 still, 3.1 flips per 600 ticks against 3; A9 N32, accepted) |
+| `test_fsm_current_state.gd` (new, run 2) | 30 / 60 / 144 / realtime | 5 / 0 each |
+| `audit_pause_fsm.gd` (new, run 2) | 30 / 60 / 144 / realtime | 40 / 0 each |
+| `test_ai_difficulty.gd` (new, run 3) | 30 / 60 / 144 / realtime | 25 / 0 each |
+| `test_settings_store.gd` (new, run 4) | 30 / 60 / 144 / realtime | 40 / 0 each |
+| `test_menu.gd` (new, run 5) | 30 / 60 / 144 / realtime | 26 / 0 each |
+| `test_prop_room.gd` (new, run 6) | 30 / 60 / 144 / realtime | 18 / 0 each |
+| `cost_effects.gd`, `cost_ai.gd`, `cost_ai_levels.gd` (new, run 8a) | 60, three processes each | 24 / 0, 21 / 0, 20 / 0 each (PERFORMANCE.md) |
+| `ex1` / `ex2` / `ex3` on `teach/solution` | 60 | 9 / 0, 10 / 0, 13 / 0 |
+| the same on `teach/starter` | 60 | exit 1 on assertions as designed: 8 of 9, 1 of 1, 1 of 1 failed; 0 `SCRIPT ERROR` |
+
+## The FSM in the finished game
+
+- **Read-only state (`test_fsm_current_state.gd`).** S1: `current_state` equals `state` on all
+  600 reads. S2/S3: assigning it changes nothing and logs one error. The A9 test that writes
+  `state = 99` is unchanged.
+- **Pause audit (`audit_pause_fsm.gd`, Zhaohui's prediction 9).** Eight pause cases, each
+  compared with an unpaused reference round on the same seed and the same scripted P1, pausing
+  for 120 physics ticks:
+  - at round-start IDLE;
+  - in APPROACH;
+  - in RETREAT;
+  - mid-hold in BLOCK;
+  - in KICK;
+  - right after a decision;
+  - one read before a decision;
+  - during hitstop.
+
+  In every case the state sequence in fight ticks equals the reference's (P3: 799 of 799 reads).
+  No read happens while paused, and the decision countdown resumes where it stopped.
+  **Finding: no gap.** `main.step()` returns before either controller is read while paused.
+  Prediction 9 ("may not be covered well enough") named a real hole in the A9 tests (none
+  paused), but the game had no bug there. Mutation: making the paused branch read the
+  controllers fails the audit with 16 FAIL lines
+  (`logs/godot_mutation_a10_pause_reads_60fps.log`, restored).
+- **Difficulty (`test_ai_difficulty.gd`, Zhaohui's table, brief Revisions 2-3).**
+  - L1: `main.difficulty` reaches P2's FSM.
+  - L2: round-start IDLE lasts one decision period, then decisions every 14 / 10 / 7 reads.
+  - L3: no KICK inside the cooldown.
+  - L4/L5: block and kick shares within a stated margin of the table, at normal and low health.
+  - L6: block share rises with the level.
+  - L7: same seed, same input, same decisions.
+
+  Mutation: normal kick 0.55 → 0.35 fails L5 (`logs/godot_mutation_a10_normal_kick_60fps.log`,
+  restored). No design value was tuned. More aggressive-P1 rounds were added to get enough
+  low-health samples, and the file says so.
+- **Observed, not changed (brief R3-3).** With cooldowns of 18 / 12 / 8 ticks, which are shorter
+  than the 28-tick kick, P2 can decide KICK while its own kick is still running. That press does
+  nothing.
+
+## Saved settings (`test_settings_store.gd`, brief "Save rules", A13)
+
+| Case | What is checked | Result |
+|---|---|---|
+| T1 round trip | save, then load gives the values; `version` 1; no `.tmp` left; a second save replaces the first | pass |
+| T2 missing file | defaults, no warning | pass |
+| T3 corrupt (not JSON, wrong type, unknown level, no version) | warning on the HUD; nothing live changed; file not overwritten by loading; after the player presses M a valid file replaces it | pass |
+| T4 newer version (2) | read as *newer*, not *corrupt* (`version` read first); defaults; after M and N the file's bytes are unchanged; the toggles still apply; the player is told | pass |
+| T5 unreachable folder (load) | defaults; the toggle applies; the HUD says "settings not saved"; the fight runs | pass |
+| T6 unwritable target (save) | the save reports failure; the old file's bytes are unchanged | pass |
+| T7 restart | a fresh `main` on the same path starts with the saved mutes and level, and the round's CPU uses that level | pass |
+| T8 test isolation | a `main` added by a test has no settings path; the real `user://settings.json` is unchanged | pass |
+
+Mutation: allowing a newer-version file to be overwritten fails T4 with 2 FAIL lines
+(`logs/godot_mutation_a10_newer_overwrite_60fps.log`, restored).
+
+**Zhaohui's three predicted failure cases (brief Revision 2, A3)**, each against its check:
+
+1. "Corrupt save file → the game recovers and continues": **as predicted** (T3).
+2. "Newer-version file → it refuses to overwrite": **as predicted** (T4).
+3. "Unwritable save folder → the player is told": **as predicted** (T5, T6; the notice is drawn
+   on the HUD).
+
+**Prediction 10** (Zhaohui: "existing tests' runs will be saved in `user://test_runs/`"):
+**wrong**. No test saves anywhere it did not choose. A `main` that a test adds is not the current
+scene, so it gets no settings path (T8). Only `test_settings_store.gd` writes, and only to scratch
+files under `%TEMP%` that it names. Godot itself still writes its own log files into
+`user://logs/`, which is why the `APPDATA` backstop is used.
+
+The real main scene reads `user://settings.json`. This was checked in run 4: a corrupt probe file
+under the scratch `APPDATA` printed the warning and was left unchanged
+(`logs/a10r4_main_scene_probe.log`).
+
+## Menus (`test_menu.gd`) and the prop room (`test_prop_room.gd`)
+
+- **Menus.** Keyboard only, through `Input.parse_input_event`.
+  - M1: Start has focus at launch.
+  - M2–M3, M5–M6: arrows move the focus.
+  - M4: Esc pauses and shows the pause menu.
+  - M7: on Web, Quit is absent from both menus and Quit to Title stays.
+  - M8: every button has an `accessibility_name`.
+
+  **Found and fixed in run 5:** Enter on a focused button pressed it **and** reached
+  `_unhandled_input` as "confirm", so the round started twice. The fix guards confirm while a
+  control has focus.
+- **Prop room.**
+  - R1: the start menu's Prop Room entry is reached by keyboard.
+  - R2: `prop_room.tscn` sits inside a `SubViewport` with its own 3D world.
+  - R3: the fight is not stepped while the room is open (the fighters stay put, the CPU makes 0
+    reads).
+  - R4: Right orbits the camera (0.524 rad = 30° in half a second at 60°/s).
+  - R5: Esc returns to the title, not paused.
+  - R6: a round started afterwards runs and the CPU reads.
+
+  R3 cannot fail through the room alone: phase `props` is not `fight`, so `main.step` skips
+  either way.
+- **No 3D physics interaction** (brief R6-1). A4 specified none; the room is view-only by
+  Zhaohui's choice ("View + orbit camera").
+
+## Export (run 7)
+
+- Preset `Web`: single-threaded, `tests/*`, `previews/*`, `hint_experiment/*` and the three
+  generator scripts excluded.
+- **`--export-pack`** without templates: exit 0, `build/pack/game.zip`, 5 258 201 bytes, SHA-256
+  `5340c6ce…bb842be`, 173 files (`logs/a10r7_pack_listing.txt`). Nothing from tests, previews,
+  `hint_experiment` or the generators is in it.
+  - It ships three shaders the game does not use (`hint_experiment.gdshader`,
+    `standard_generated.gdshader`, `particles_generated.gdshader`). They are not excluded because
+    `godot/shaders/` is Zhaohui's.
+  - Prediction 11.2 (Zhaohui: "succeeds, a PCK resource pack"): it **succeeds**, but the file is a
+    ZIP (`game.zip`, the handout's command), not a `.pck` (brief A14).
+- **`--export-release`** without templates: **fails**, exit 1, `Cannot export project with preset
+  "Web" due to configuration errors`, naming the missing `web_nothreads_debug.zip` and
+  `web_nothreads_release.zip` (`logs/a10r7_export_release.log`). Prediction 11.3: **right**.
+- **Claimed state: source-ready, not export-ready.** The project imports, every check passes in a
+  clean clone, and the pack builds. No playable Web build exists.
+
+## HUMAN CHECK — TO DO (Zhaohui)
+
+The headless runs cannot see the screen, hear the sound or press keys in a window. These are
+Zhaohui's, in Zhaohui's words, with the build or commit named:
+
+- [ ] **Full playtest**, keyboard only: start menu → Difficulty (each level) → Start → a full
+  match → rematch → pause (Esc) → Resume → Quit to Title → Prop Room (orbit, Esc) → Quit.
+  Verdict:
+- [ ] **Settings survive a restart:** press M, N and pick a level, quit, launch again. Are the
+  mutes and level kept? Verdict:
+- [ ] **The menus' look** (position, font 12, focus highlight) and the **prop room's look**
+  (lighting, granite, orbit). Verdict:
+- [ ] **Does the CPU feel different** at easy, normal and hard? Verdict:
+
+## What the agent got wrong (A10)
+
+- **Run 4:** a new `class_name` (`SettingsStore`) was used before `--import` refreshed the class
+  cache, giving `SCRIPT ERROR: Identifier "SettingsStore" not declared`. Fixed by importing first.
+- **Run 5:** the menu first failed 8 of 26 checks. The agent had assumed a focused button consumes
+  Enter; it does not (see above).
+- **Run 3:** the first difficulty test had too few low-health samples. More rounds were added; no
+  value was changed.
+- **Run 8a:** the first version of `cost_ai_levels.gd` expected 600 `read()` calls and forgot that
+  hitstop skips the step, which A9 had already recorded. All three runs failed that harness check
+  (`logs/godot_cost_ai_levels_60fps_a10_firstharness_run*.log`). The check was corrected; the
+  budget checks had passed.
+- **Earlier, in the brief:** "Project facts" named the `Effects` bus; it is `SFX` (brief F1).
+
+## Honest limitations (A10)
+
+- **No browser.** Nothing has run in a browser, so whether the game plays on Web is unknown.
+- **The pause audit's scope.** It covers pausing from the fight phase only (the game refuses pause
+  elsewhere), with one scripted P1 and one seed.
+- **The difficulty margins** catch large shifts only (± 0.14–0.15), as in A9.
+- **`test_ai_chatter` C3** still fails (A9 N32, accepted).
+- **Intermittent slow `read()`.** Once per few processes, a single call takes 250–1600 µs (run 2
+  of 8a: 254 µs; run 3: 806 µs; A9 R7: 1585 µs); the cause is unknown (PERFORMANCE.md).
+- **`teach/tools/make_starter.sh`** now fails its same-file guard by design, because the game's FSM
+  has moved past A9 (brief F2, **[OPEN]** for Zhaohui).
+- **The real save folder** is protected only by the `APPDATA` backstop and by the empty test path.
+  A test run without the backstop still lets Godot write its own logs there.
