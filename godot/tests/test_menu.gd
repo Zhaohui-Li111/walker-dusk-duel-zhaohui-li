@@ -86,11 +86,14 @@ func _run() -> void:
 	print("\n== M6 quit ==")
 	main.quit_hook = func(): quits += 1
 	print("    HARNESS: main.quit_hook records Quit presses")
+	# run 6: Prop Room sits between Difficulty and Quit, so Quit is three Downs from Start
 	await key(KEY_DOWN, "Down")
 	await key(KEY_DOWN, "Down")
-	check(focus() == main.menu.start_quit, "M6", "Down, Down reaches Quit (%s)" % _name(focus()))
+	await key(KEY_DOWN, "Down")
+	check(focus() == main.menu.start_quit, "M6", "Down x3 reaches Quit (%s)" % _name(focus()))
 	await key(KEY_ENTER, "Enter")
 	check(quits == 1, "M6", "Enter on the start menu's Quit asks to quit (%d)" % quits)
+	await key(KEY_UP, "Up")
 	await key(KEY_UP, "Up")
 	await key(KEY_UP, "Up")
 	await key(KEY_ENTER, "Enter")
@@ -103,7 +106,7 @@ func _run() -> void:
 	check(quits == 2, "M6", "Enter on the pause menu's Quit asks to quit (%d)" % quits)
 
 	print("\n== M8 accessible names ==")
-	var buttons := [main.menu.start_button, main.menu.difficulty_button, main.menu.start_quit,
+	var buttons := [main.menu.start_button, main.menu.difficulty_button, main.menu.prop_room_button, main.menu.start_quit,
 			main.menu.resume_button, main.menu.to_title_button, main.menu.pause_quit]
 	var names := buttons.map(func(b): return b.accessibility_name)
 	check(names.all(func(n): return String(n) != ""), "M8", "every button has an accessibility_name: %s" % [names])

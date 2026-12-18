@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://game/stage.gd" id="2_stage"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://animations/lantern_flame.tscn" id="12_lantern"]
 [ext_resource type="Script" path="res://game/ai_debug.gd" id="13_ai_debug"]
 [ext_resource type="Script" path="res://game/menu.gd" id="14_menu"]
+[ext_resource type="Script" path="res://game/prop_view.gd" id="15_prop_view"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -59,6 +60,22 @@ script = ExtResource("10_embers_controller")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
+[node name="PropView" type="SubViewportContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+script = ExtResource("15_prop_view")
+
+[node name="SubViewport" type="SubViewport" parent="HUD/PropView"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
 [node name="Overlay" type="Control" parent="HUD"]
 layout_mode = 3
 anchors_preset = 15
@@ -97,6 +114,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Difficulty: Normal"
 accessibility_name = "Difficulty, normal. Press to change."
+
+[node name="PropRoom" type="Button" parent="HUD/Menu/StartMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Prop Room"
+accessibility_name = "Open the 3D prop room"
 
 [node name="Quit" type="Button" parent="HUD/Menu/StartMenu"]
 layout_mode = 2

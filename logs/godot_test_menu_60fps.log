@@ -1,7 +1,7 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 A10 menu: Godot 4.7.2-stable (official); headless, nothing is drawn
-    HARNESS: main.use_settings(C:/Users/ROCKEF~1/AppData/Local/Temp/a10_menu_test_2804/settings.json)
+    HARNESS: main.use_settings(C:/Users/ROCKEF~1/AppData/Local/Temp/a10_menu_test_28400/settings.json)
 
 == M1 focus on start ==
 PASS [M1] Start has the focus when the scene starts (Start)
@@ -48,9 +48,11 @@ PASS [M5] Start has the focus (Start)
     HARNESS: main.quit_hook records Quit presses
     INPUT: Down
     INPUT: Down
-PASS [M6] Down, Down reaches Quit (Quit)
+    INPUT: Down
+PASS [M6] Down x3 reaches Quit (Quit)
     INPUT: Enter
 PASS [M6] Enter on the start menu's Quit asks to quit (1)
+    INPUT: Up
     INPUT: Up
     INPUT: Up
     INPUT: Enter
@@ -62,7 +64,7 @@ PASS [M6] in the pause menu, Down, Down reaches Quit (Quit)
 PASS [M6] Enter on the pause menu's Quit asks to quit (2)
 
 == M8 accessible names ==
-PASS [M8] every button has an accessibility_name: ["Start the fight", "Difficulty, hard. Press to change.", "Quit the game", "Resume the fight", "Quit to the title screen", "Quit the game"]
+PASS [M8] every button has an accessibility_name: ["Start the fight", "Difficulty, hard. Press to change.", "Open the 3D prop room", "Quit the game", "Resume the fight", "Quit to the title screen", "Quit the game"]
 
 == M7 Web ==
     HARNESS: main.is_web = true (before it enters the tree)

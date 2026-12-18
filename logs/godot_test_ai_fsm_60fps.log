@@ -109,8 +109,8 @@ ERROR: CpuFsm: illegal state 99; back to IDLE
        [0] read (res://fighter/cpu_fsm.gd:108)
        [1] read (res://tests/test_ai_fsm.gd:75)
        [2] step (res://fighter/fighter.gd:89)
-       [3] step (res://game/main.gd:83)
-       [4] _physics_process (res://game/main.gd:70)
+       [3] step (res://game/main.gd:85)
+       [4] _physics_process (res://game/main.gd:72)
 PASS [R11] the next read returns to IDLE with reason 'illegal state' (got IDLE, illegal state)
 PASS [R11] the error is counted once (got 1)
 PASS [R11] that read gives no action: no move, block or attack

@@ -1,0 +1,47 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+A10 prop room: Godot 4.7.2-stable (official); headless, nothing is drawn
+
+== R1 open from the menu ==
+    INPUT: Down
+    INPUT: Down
+PASS [R1] Down x2 reaches Prop Room (PropRoom)
+    INPUT: Enter
+PASS [R1] Enter opens it: phase props, menu hidden, room shown
+
+== R2 the A3 room ==
+PASS [R2] prop_room.tscn is inside the SubViewport
+PASS [R2] the SubViewport has its own 3D world
+PASS [R2] all present: ["PROP-LANTERN", "PROP-MAKIWARA", "PROP-TAIKO", "Floor", "StonePlinth"]
+PASS [R2] the room's camera is the SubViewport's current camera
+PASS [R2] it starts at the room's own view ((0.0, 1.3, 4.5))
+
+== R3 the fight does not step ==
+PASS [R3] both fighters stay where they were
+PASS [R3] the CPU made no read (0)
+
+== R4 orbit ==
+    INPUT: Right held 30 ticks
+PASS [R4] Right turns the camera: 0.524 rad (60 deg/s x 0.5 s = 0.524)
+PASS [R4] distance 4.5 and height 1.3 are kept (4.500, 1.300)
+    INPUT: Left held 30 ticks
+PASS [R4] Left turns it back (-0.000 rad)
+PASS [R4] orbiting does not leave the room
+
+== R5 Esc back ==
+    INPUT: Esc
+PASS [R5] Esc returns to the title, not paused (title)
+PASS [R5] the room is freed and hidden
+PASS [R5] the SubViewport is empty (0 children)
+PASS [R5] start menu shown, Prop Room focused (PropRoom)
+
+== R6 a round after the room ==
+    INPUT: Up
+    INPUT: Up
+    INPUT: Enter
+PASS [R6] the round starts and the CPU reads (fight)
+18 checks, 0 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

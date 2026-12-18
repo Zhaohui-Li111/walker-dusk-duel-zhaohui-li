@@ -1,6 +1,6 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-A10 settings: Godot 4.7.2-stable (official); scratch folder C:/Users/ROCKEF~1/AppData/Local/Temp/a10_settings_test_14652
+A10 settings: Godot 4.7.2-stable (official); scratch folder C:/Users/ROCKEF~1/AppData/Local/Temp/a10_settings_test_25020
     real user://settings.json is D:/courses/7270/scratch-home/Godot/app_userdata/walker-dusk-duel/settings.json (absent)
 ERROR: Index p_bus = -1 is out of bounds (buses.size() = 1).
    at: set_bus_mute (servers/audio/audio_server.cpp:1077)
@@ -43,7 +43,7 @@ ERROR: Parse JSON failed. Error at line 0: Expected key
    at: parse_string (core/io/json.cpp:629)
    GDScript backtrace (most recent call first):
        [0] load_settings (res://game/settings_store.gd:44)
-       [1] use_settings (res://game/main.gd:111)
+       [1] use_settings (res://game/main.gd:113)
        [2] _main_with (res://tests/test_settings_store.gd:207)
 WARNING: SettingsStore: settings file is not a JSON object; using defaults
    at: push_warning (core/variant/variant_utility.cpp:1033)
@@ -51,7 +51,7 @@ WARNING: SettingsStore: settings file is not a JSON object; using defaults
        [0] _warn (res://game/settings_store.gd:99)
        [1] _fail (res://game/settings_store.gd:93)
        [2] load_settings (res://game/settings_store.gd:46)
-       [3] use_settings (res://game/main.gd:111)
+       [3] use_settings (res://game/main.gd:113)
        [4] _main_with (res://tests/test_settings_store.gd:207)
     HARNESS: main.use_settings(t3_not_JSON.json)
 PASS [T3] not JSON: status corrupt with a warning ('settings file is not a JSON object; using defaults')
@@ -64,7 +64,7 @@ WARNING: SettingsStore: settings field music_muted is missing or not true/false;
        [0] _warn (res://game/settings_store.gd:99)
        [1] _fail (res://game/settings_store.gd:93)
        [2] load_settings (res://game/settings_store.gd:60)
-       [3] use_settings (res://game/main.gd:111)
+       [3] use_settings (res://game/main.gd:113)
        [4] _main_with (res://tests/test_settings_store.gd:207)
     HARNESS: main.use_settings(t3_wrong_type.json)
 PASS [T3] wrong type: status corrupt with a warning ('settings field music_muted is missing or not true/false; using defaults')
@@ -77,7 +77,7 @@ WARNING: SettingsStore: settings difficulty brutal is not easy/normal/hard; usin
        [0] _warn (res://game/settings_store.gd:99)
        [1] _fail (res://game/settings_store.gd:93)
        [2] load_settings (res://game/settings_store.gd:62)
-       [3] use_settings (res://game/main.gd:111)
+       [3] use_settings (res://game/main.gd:113)
        [4] _main_with (res://tests/test_settings_store.gd:207)
     HARNESS: main.use_settings(t3_unknown_level.json)
 PASS [T3] unknown level: status corrupt with a warning ('settings difficulty brutal is not easy/normal/hard; using defaults')
@@ -91,7 +91,7 @@ WARNING: SettingsStore: settings file has no numeric version; using defaults
        [0] _warn (res://game/settings_store.gd:99)
        [1] _fail (res://game/settings_store.gd:93)
        [2] load_settings (res://game/settings_store.gd:50)
-       [3] use_settings (res://game/main.gd:111)
+       [3] use_settings (res://game/main.gd:113)
        [4] _main_with (res://tests/test_settings_store.gd:207)
     HARNESS: main.use_settings(t3_no_version.json)
 PASS [T3] no version: status corrupt with a warning ('settings file has no numeric version; using defaults')
@@ -106,7 +106,7 @@ WARNING: SettingsStore: settings file is version 2 (this game reads 1); using de
        [0] _warn (res://game/settings_store.gd:99)
        [1] _fail (res://game/settings_store.gd:93)
        [2] load_settings (res://game/settings_store.gd:55)
-       [3] use_settings (res://game/main.gd:111)
+       [3] use_settings (res://game/main.gd:113)
        [4] _main_with (res://tests/test_settings_store.gd:207)
     HARNESS: main.use_settings(t4.json)
 PASS [T4] a version-2 file with broken fields is reported newer, not corrupt (got newer): version read first
@@ -116,8 +116,8 @@ WARNING: SettingsStore: settings not saved: the file is a newer version and is k
    GDScript backtrace (most recent call first):
        [0] _warn (res://game/settings_store.gd:99)
        [1] save_settings (res://game/settings_store.gd:74)
-       [2] _save_settings (res://game/main.gd:122)
-       [3] _unhandled_input (res://game/main.gd:259)
+       [2] _save_settings (res://game/main.gd:124)
+       [3] _unhandled_input (res://game/main.gd:281)
        [4] _key (res://tests/test_settings_store.gd:224)
        [5] t4_newer (res://tests/test_settings_store.gd:125)
        [6] _main_with (res://tests/test_settings_store.gd:209)
@@ -126,8 +126,8 @@ WARNING: SettingsStore: settings not saved: the file is a newer version and is k
    GDScript backtrace (most recent call first):
        [0] _warn (res://game/settings_store.gd:99)
        [1] save_settings (res://game/settings_store.gd:74)
-       [2] _save_settings (res://game/main.gd:122)
-       [3] _unhandled_input (res://game/main.gd:262)
+       [2] _save_settings (res://game/main.gd:124)
+       [3] _unhandled_input (res://game/main.gd:284)
        [4] _key (res://tests/test_settings_store.gd:224)
        [5] t4_newer (res://tests/test_settings_store.gd:126)
        [6] _main_with (res://tests/test_settings_store.gd:209)
@@ -143,8 +143,8 @@ WARNING: SettingsStore: settings not saved (File not found)
    GDScript backtrace (most recent call first):
        [0] _warn (res://game/settings_store.gd:99)
        [1] save_settings (res://game/settings_store.gd:80)
-       [2] _save_settings (res://game/main.gd:122)
-       [3] _unhandled_input (res://game/main.gd:259)
+       [2] _save_settings (res://game/main.gd:124)
+       [3] _unhandled_input (res://game/main.gd:281)
        [4] _key (res://tests/test_settings_store.gd:224)
        [5] t5_unwritable (res://tests/test_settings_store.gd:141)
        [6] _main_with (res://tests/test_settings_store.gd:209)

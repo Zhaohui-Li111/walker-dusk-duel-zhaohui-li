@@ -21,6 +21,7 @@ const HITSTOP_FRAMES := 4       # both fighters freeze briefly on a clean hit
 @onready var hud: Control = $HUD/Overlay
 @onready var audio: Node = $AudioDirector
 @onready var menu: Control = $HUD/Menu
+@onready var prop_view: SubViewportContainer = $HUD/PropView
 
 var phase := "title"
 var phase_frame := 0
@@ -56,6 +57,7 @@ func _ready() -> void:
 		f.knocked_out.connect(_on_knocked_out)
 	menu.start_pressed.connect(confirm)
 	menu.difficulty_pressed.connect(cycle_difficulty)
+	menu.prop_room_pressed.connect(enter_prop_room)
 	menu.resume_pressed.connect(func(): set_paused(false))
 	menu.to_title_pressed.connect(quit_to_title)
 	menu.quit_pressed.connect(request_quit)
@@ -143,6 +145,24 @@ func quit_to_title() -> void:
 	winner = null
 	hitstop = 0
 	_show_title()
+
+
+## Start menu: the A3 prop room (phase "props"); the fight does not step, Esc returns.
+func enter_prop_room() -> void:
+	if phase != "title":
+		return
+	phase = "props"
+	menu.hide_all()
+	hud.message = ""
+	hud.sub_message = ""
+	hud.hint = "Prop room  ·  A/D or Left/Right orbit  ·  Esc back"
+	prop_view.open()
+
+
+func leave_prop_room() -> void:
+	prop_view.close()
+	_show_title()
+	menu.prop_room_button.grab_focus.call_deferred()
 
 
 func request_quit() -> void:
@@ -247,7 +267,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if get_viewport().gui_get_focus_owner() == null:
 			confirm()
 	elif event.is_action_pressed("pause"):
-		if phase == "result":
+		if phase == "props":
+			leave_prop_room()
+		elif phase == "result":
 			if is_web:
 				quit_to_title()
 			else:

@@ -293,6 +293,27 @@ A11:Web 隐藏 Quit 按钮，Windows 保留 Quit。两个平台都保留 Quit to
   kick, the shortest gap between KICK decisions in the test was 28 / 20 / 14 reads: P2 can decide
   KICK again while its own kick is still running, and that press does nothing.
 
+## Run 6 notes · 2026-12-17
+
+### The prop room's interaction — Zhaohui
+
+Zhaohui's choice in chat, as given: "View + orbit camera", between "View + orbit camera" and
+"Add a physics strike" (Claude Code's two options, below).
+
+### Finding and options — Claude Code
+
+- **R6-1 — No 3D interaction was specified in A4.** The handout asks the finished build for "a 3D
+  interaction with the collision or physics behaviour specified in Assignment 4". `GDD.md`
+  specifies collision only for the 2D fight ("Fair collision", `GDD.md:149`; "Custom kinematics,
+  not the physics engine", `:289`) and lists the 3D props as "not yet in the 2D game" (`:75`).
+  `prop_room.tscn` has no collision body. So A4's collision behaviour is the 2D hit-box system
+  (in the game, tested since A2–A7), and the 3D layer is a room to look at.
+- **R6-2 — Built (Zhaohui's choice):** a Prop Room button on the start menu opens the A3 room in
+  a SubViewport with its own 3D world (phase `props`, fight not stepped); A/D or Left/Right orbits
+  the camera at 60 degrees per second around the props at the room's own distance and height;
+  Esc frees the room and returns to the title. `prop_room.tscn`, the granite shader and materials
+  are unchanged. The README and GDD say the 3D layer is view-only and why (R6-1).
+
 ---
 
 ## Appendix — Zhaohui's answers, original, as given (2026-12-17)

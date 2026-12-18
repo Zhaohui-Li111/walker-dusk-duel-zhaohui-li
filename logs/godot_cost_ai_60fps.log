@@ -35,19 +35,15 @@ PASS [harness] T2: debug view off while timing
     end of case: P1 44 HP, P2 72 HP
 
 == results, engine µs per frame (wall - harness) ==
-    E   empty scene                                mean      9.4  median     9.0  n 301
-    N   fight, no AI (both controllers null)       mean     45.5  median    44.0  n 301
-    F1  fight, P2 on a CpuFsm                      mean     58.6  median    50.0  n 301
-    F2  fight, P1 and P2 on CpuFsms (2 agents)     mean     65.7  median    54.0  n 301
-    T2  F2 with read() timed                       mean     67.4  median    56.0  n 301
-    F1 - N (1 agent):  median +6.0 µs, mean +13.2 µs
-    F2 - N (2 agents): median +10.0 µs, mean +20.3 µs; per agent median +5.0 µs
-    read() alone (T2, 556 calls): mean 2.88 µs, median 3.0 µs, max 9 µs; per agent per frame = one read
-PASS [control] the empty scene costs less than the game (9.0 < 44.0 µs): the script is not measuring itself
-PASS [budget] per agent at 2 agents, frame-time difference: 5.0 µs <= 500 µs
+    E   empty scene                                mean      7.9  median     7.0  n 301
+    N   fight, no AI (both controllers null)       mean     46.6  median    44.0  n 301
+    F1  fight, P2 on a CpuFsm                      mean     61.3  median    51.0  n 301
+    F2  fight, P1 and P2 on CpuFsms (2 agents)     mean     70.4  median    56.0  n 301
+    T2  F2 with read() timed                       mean     67.3  median    56.0  n 301
+    F1 - N (1 agent):  median +7.0 µs, mean +14.7 µs
+    F2 - N (2 agents): median +12.0 µs, mean +23.7 µs; per agent median +6.0 µs
+    read() alone (T2, 556 calls): mean 2.87 µs, median 3.0 µs, max 9 µs; per agent per frame = one read
+PASS [control] the empty scene costs less than the game (7.0 < 44.0 µs): the script is not measuring itself
+PASS [budget] per agent at 2 agents, frame-time difference: 6.0 µs <= 500 µs
 PASS [budget] the slowest single read() of 556: 9 µs <= 500 µs
 21 checks, 0 failed
-WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 6 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)
