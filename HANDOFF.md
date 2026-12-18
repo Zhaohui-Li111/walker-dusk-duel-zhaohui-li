@@ -3,39 +3,25 @@
 Each A10 run starts by reading this file and rerunning every test listed under "Tests", and ends
 by rewriting the "Last run" section. Brief: `CHANGE-BRIEF.md` ("Build order").
 
-## Last run — run 4, persistence (Claude Code, 2026-12-17)
+## Last run — run 5, the front door (Claude Code, 2026-12-17)
 
-- **Revision:** `4bcd225` plus this run's uncommitted changes. Godot 4.7.2.stable.official.ed1daf0bf,
-  Compatibility, headless, Windows 11, Git Bash.
-- **Files changed:** new `godot/game/settings_store.gd` (`SettingsStore`: the brief's save rules);
-  `godot/game/main.gd` (`settings`, `use_settings(path)`, `_save_settings()` on M / N; the real
-  path `user://settings.json` only when main is the running main scene); `godot/game/hud.gd`
-  (`notice` line for settings warnings); new `godot/tests/test_settings_store.gd`; `.uid` files
-  the import generated for the new scripts and for run 2-3's tests; `HANDOFF.md`.
-- **`--import` now runs in agent sessions** (`logs/a10r4_import.log`, 0 errors). It was needed:
-  a new `class_name` is unknown to `--script` runs until the import refreshes
-  `.godot/global_script_class_cache.cfg` (first run: `SCRIPT ERROR: Identifier "SettingsStore" not
-  declared`). After any new `class_name`, run `--import` before the tests.
-- **Result:** `test_settings_store.gd` 40 / 0 at 30, 60, 144 and realtime, under the scratch
-  `APPDATA`, and 40 / 0 at 60 without it (`logs/a10r4_settings_no_override.log`).
-- **The real main scene reads the file:** a corrupt `settings.json` placed in the scratch user
-  folder, then `godot --headless --path godot --quit-after 120` with that `APPDATA`: it printed
-  `WARNING: SettingsStore: settings field music_muted is missing or not true/false; using defaults`
-  and left the file's bytes as they were (`logs/a10r4_main_scene_probe.log`); file removed after.
-- **Mutant:** saving over a newer file allowed -> T4 fails twice
-  (`logs/godot_mutation_a10_newer_overwrite_60fps.log`); `settings_store.gd` restored from a copy.
-- **The `APPDATA` backstop, verified on this machine:** `OS.get_user_data_dir()` is
-  `C:/Users/rockefeller/AppData/Roaming/Godot/app_userdata/walker-dusk-duel` normally and
-  `D:/courses/7270/scratch-home/Godot/app_userdata/walker-dusk-duel` with
-  `APPDATA=D:/courses/7270/scratch-home` (`logs/a10r4_probe_appdata.log`). The full suite below ran
-  under that `APPDATA`; every file in the real folder (path, size, time) is the same before and after
-  (`logs/a10r4_realdir_full_{before,after}.txt`). **Without** the override, the real folder's
-  `logs/` changes on a run (Godot's own log files; `settings.json` stays absent):
-  `logs/a10r4_realdir_{before,after}.txt`. So the code rule (no path, no file) protects the save;
-  the backstop also keeps Godot's logs out of the real folder.
-- **Prediction 10 checked:** tests save nowhere (no path is set in test mode); nothing is written
-  to `user://test_runs/`. Under the backstop, `user://` is the scratch folder above.
-- Every other test: same counts as run 3. Summary: `logs/a10_run4_summary.txt`.
+- **Revision:** `7f32f57` plus this run's uncommitted changes. Godot 4.7.2.stable.official.ed1daf0bf,
+  Compatibility, headless, Windows 11, Git Bash; all tests under the scratch `APPDATA`.
+- **Files changed:** new `godot/game/menu.gd`; `godot/game/main.tscn` (`HUD/Menu` with `StartMenu`
+  Start / Difficulty / Quit and `PauseMenu` Resume / Quit to Title / Quit, each `Button` with an
+  `accessibility_name`); `godot/game/main.gd` (menu signals, `cycle_difficulty()` saves the level,
+  `quit_to_title()`, `request_quit()` with a test `quit_hook`, `is_web` hides Quit, result-screen
+  Esc goes to the title on Web, Start focused on the title, Resume focused on pause; title's
+  "press Enter" line removed); new `godot/tests/test_menu.gd`; `.uid` files from `--import`.
+- **Defect found and fixed in this run (from a probe):** on Enter, a focused menu button goes
+  down and the same key still reaches `main._unhandled_input` as `confirm`. On the title that
+  started a round and hid the menu before the button's release, so Difficulty and Quit never
+  fired (first `test_menu` run: 26 checks, 8 failed). `confirm` from a key is now ignored while a
+  control has focus (`main.gd`, `_unhandled_input`); with no focus (result screen), Enter still
+  confirms. Every test that starts a round with Enter still passes (Start presses on release).
+- **Result:** `test_menu.gd` 26 / 0 at 30, 60, 144 and realtime. Every other test: same counts as
+  run 4, including `audit_pause_fsm.gd` 40 / 0 (Esc still toggles pause; the menu does not take Esc).
+  Summary: `logs/a10_run5_summary.txt`.
 
 ## Tests (rerun all at the start of every run)
 
@@ -66,6 +52,7 @@ From the repository root, with `GODOT` set to the console build if `godot` is no
 | `scripts/run-test.sh audit_pause_fsm.gd 60 400` (also 30, 144, `realtime 400`) | all four | 40 / 0 in each, twice (run 2); about 2 min per run |
 | `scripts/run-test.sh test_ai_difficulty.gd 60 600` (also 30, 144, `realtime 900`) | all four | 25 / 0 in each, twice (run 3); realtime about 7 min |
 | `scripts/run-test.sh test_settings_store.gd 60` (also 30, 144, `realtime 180`) | all four | 40 / 0 in each (run 4) |
+| `scripts/run-test.sh test_menu.gd 60` (also 30, 144, `realtime 180`) | all four | 26 / 0 in each (run 5) |
 | `scripts/run-test.sh cost_ai.gd 60 300` | 60 | 21 / 0; per agent median +16.5 µs; `read()` mean 12.85 µs, max 42 µs (budget 500 µs) |
 | `GODOT_PROJECT=teach/solution scripts/run-test.sh ex1_state_structure.gd 60` (and `ex2_transitions`, `ex3_actions`) | 60 | 9 / 0, 10 / 0, 13 / 0 |
 | `GODOT_PROJECT=teach/starter scripts/run-test.sh ex1_state_structure.gd 60` (and `ex2`, `ex3`) | 60 | exit 1 on assertions: 8 of 9, 1 of 1, 1 of 1 failed; no `SCRIPT ERROR` |
@@ -81,11 +68,10 @@ no effect on results. `ERROR: CpuFsm: illegal state 99; back to IDLE` in `test_a
 
 ## What the next run may rely on
 
-- `main.use_settings(path)` is the injection point; `main.settings.status` / `warning`;
-  `main._save_settings()` saves music, effects and `difficulty`; `hud.notice` shows warnings.
-- Run 5's Difficulty button must call `_save_settings()` after changing `main.difficulty`.
-- `main.difficulty` is read when a round starts; `CpuFsm.LEVELS` holds the table.
-- Run 5 (pause menu) changes what Esc does: rerun `audit_pause_fsm.gd`, which pauses with Esc.
+- Menus: `main.menu` (`start_button`, `difficulty_button`, `start_quit`, `resume_button`,
+  `to_title_button`, `pause_quit`); run 6 adds the prop-room entry to `StartMenu` and a return to
+  the title. `main.quit_to_title()` resets to the title screen.
+- `main.use_settings(path)`; `main._save_settings()` saves music, effects and `difficulty`.
 - New `class_name` -> run `--import` before the tests.
 - `teach/tools/make_starter.sh`'s same-file guard fails by design (brief F2, **[OPEN]**).
 
@@ -94,5 +80,7 @@ no effect on results. `ERROR: CpuFsm: illegal state 99; back to IDLE` in `test_a
 - No `--import` was run in this session (agent sessions may only call the wrapper); the project's
   `.godot/` cache was already present.
 - Nothing was seen on screen; the cost numbers are one process, not three.
+- The menus' look (position 245-395 x 212+, font 12) and any screen reader's announcement are
+  not observed headless: HUMAN CHECK in play.
 - The audit covers pausing from the fight phase only (the game refuses pause outside intro and
   fight, `main.gd:106`); one scripted P1 and one seed.

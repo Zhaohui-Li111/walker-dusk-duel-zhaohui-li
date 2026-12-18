@@ -1,0 +1,73 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+A10 menu: Godot 4.7.2-stable (official); headless, nothing is drawn
+    HARNESS: main.use_settings(C:/Users/ROCKEF~1/AppData/Local/Temp/a10_menu_test_13784/settings.json)
+
+== M1 focus on start ==
+PASS [M1] Start has the focus when the scene starts (Start)
+PASS [M1] the start menu is shown, the pause menu not
+
+== M2 difficulty by keyboard ==
+    INPUT: Down
+PASS [M2] Down moves the focus to Difficulty (Difficulty)
+    INPUT: Enter
+PASS [M2] Enter: normal -> hard (hard, 'Difficulty: Hard')
+    INPUT: Enter
+PASS [M2] Enter again: hard -> easy (easy)
+    INPUT: Enter
+    INPUT: Enter
+PASS [M2] two more: easy -> normal -> hard; still on the title (hard, title)
+PASS [M2] the level is saved ({ "difficulty": "hard", "effects_muted": false, "music_muted": false, "version": 1.0 })
+
+== M3 start by keyboard ==
+    INPUT: Up
+PASS [M3] Up moves the focus back to Start
+    INPUT: Enter
+PASS [M3] Enter starts the round (intro), the menu hides
+PASS [M3] the fight starts with a hard CPU (fight, hard)
+PASS [M3] no button keeps the focus during the fight (none)
+
+== M4 pause menu ==
+    INPUT: Esc
+PASS [M4] Esc pauses and shows the pause menu
+PASS [M4] Resume has the focus (Resume)
+    INPUT: Enter
+PASS [M4] Enter on Resume resumes and hides the menu
+PASS [M4] the fight goes on (fight)
+
+== M5 quit to title ==
+    INPUT: Esc
+    INPUT: Down
+PASS [M5] Down moves to Quit to Title (ToTitle)
+    INPUT: Enter
+PASS [M5] Enter goes back to the title, not paused (title, paused false)
+PASS [M5] the start menu is shown again
+PASS [M5] Start has the focus (Start)
+
+== M6 quit ==
+    HARNESS: main.quit_hook records Quit presses
+    INPUT: Down
+    INPUT: Down
+PASS [M6] Down, Down reaches Quit (Quit)
+    INPUT: Enter
+PASS [M6] Enter on the start menu's Quit asks to quit (1)
+    INPUT: Up
+    INPUT: Up
+    INPUT: Enter
+    INPUT: Esc
+    INPUT: Down
+    INPUT: Down
+PASS [M6] in the pause menu, Down, Down reaches Quit (Quit)
+    INPUT: Enter
+PASS [M6] Enter on the pause menu's Quit asks to quit (2)
+
+== M8 accessible names ==
+PASS [M8] every button has an accessibility_name: ["Start the fight", "Difficulty, hard. Press to change.", "Quit the game", "Resume the fight", "Quit to the title screen", "Quit the game"]
+
+== M7 Web ==
+    HARNESS: main.is_web = true (before it enters the tree)
+PASS [M7] on Web the start menu has no Quit
+    INPUT: Enter
+    INPUT: Esc
+PASS [M7] on Web the pause menu keeps Quit to Title and has no Quit
+26 checks, 0 failed

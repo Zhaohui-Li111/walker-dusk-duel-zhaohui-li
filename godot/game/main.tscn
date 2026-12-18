@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://game/stage.gd" id="2_stage"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://game/debug_vsync.gd" id="11_debug_vsync"]
 [ext_resource type="PackedScene" path="res://animations/lantern_flame.tscn" id="12_lantern"]
 [ext_resource type="Script" path="res://game/ai_debug.gd" id="13_ai_debug"]
+[ext_resource type="Script" path="res://game/menu.gd" id="14_menu"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -67,6 +68,66 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("5_hud")
+
+[node name="Menu" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("14_menu")
+
+[node name="StartMenu" type="VBoxContainer" parent="HUD/Menu"]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 212.0
+offset_right = 395.0
+offset_bottom = 300.0
+
+[node name="Start" type="Button" parent="HUD/Menu/StartMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Start"
+accessibility_name = "Start the fight"
+
+[node name="Difficulty" type="Button" parent="HUD/Menu/StartMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Difficulty: Normal"
+accessibility_name = "Difficulty, normal. Press to change."
+
+[node name="Quit" type="Button" parent="HUD/Menu/StartMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Quit"
+accessibility_name = "Quit the game"
+
+[node name="PauseMenu" type="VBoxContainer" parent="HUD/Menu"]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 212.0
+offset_right = 395.0
+offset_bottom = 300.0
+
+[node name="Resume" type="Button" parent="HUD/Menu/PauseMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Resume"
+accessibility_name = "Resume the fight"
+
+[node name="ToTitle" type="Button" parent="HUD/Menu/PauseMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Quit to Title"
+accessibility_name = "Quit to the title screen"
+
+[node name="Quit" type="Button" parent="HUD/Menu/PauseMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Quit"
+accessibility_name = "Quit the game"
 
 [node name="AudioDirector" type="Node" parent="."]
 script = ExtResource("6_audio")

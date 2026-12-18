@@ -20,6 +20,7 @@ const HITSTOP_FRAMES := 4       # both fighters freeze briefly on a clean hit
 @onready var effects: Node2D = $Effects
 @onready var hud: Control = $HUD/Overlay
 @onready var audio: Node = $AudioDirector
+@onready var menu: Control = $HUD/Menu
 
 var phase := "title"
 var phase_frame := 0
@@ -34,6 +35,10 @@ var winner: Fighter = null
 ## the running main scene (the real game) or a test calls use_settings() with a path of its own.
 var settings := SettingsStore.new()
 const SETTINGS_PATH := "user://settings.json"
+## A10 run 5: Quit is hidden on Web (brief A11); a test may set is_web, or quit_hook to see a
+## Quit press without quitting its own process.
+var is_web := OS.has_feature("web")
+var quit_hook := Callable()
 var _message_before_pause := ["", ""]
 
 
@@ -49,6 +54,11 @@ func _ready() -> void:
 	for f in [p1, p2]:
 		f.attack_resolved.connect(_on_attack_resolved)
 		f.knocked_out.connect(_on_knocked_out)
+	menu.start_pressed.connect(confirm)
+	menu.difficulty_pressed.connect(cycle_difficulty)
+	menu.resume_pressed.connect(func(): set_paused(false))
+	menu.to_title_pressed.connect(quit_to_title)
+	menu.quit_pressed.connect(request_quit)
 	p1.reset(220.0, 1)
 	p2.reset(420.0, -1)
 	_show_title()
@@ -86,7 +96,7 @@ func step(delta: float) -> void:
 			if phase_frame >= KO_FRAMES:
 				phase = "result"
 				hud.message = "%s WINS" % winner.display_name if winner else "DOUBLE K.O."
-				hud.sub_message = "Enter: rematch     Esc: quit"
+				hud.sub_message = "Enter: rematch     Esc: %s" % ("title" if is_web else "quit")
 
 
 ## The real game only: tests add main under the root without making it the current scene.
@@ -104,6 +114,7 @@ func use_settings(path: String) -> void:
 	if audio.is_muted("SFX") != v["effects_muted"]:
 		audio.toggle_mute("SFX")
 	difficulty = v["difficulty"]
+	menu.set_level(difficulty)
 	hud.notice = settings.warning
 
 
@@ -111,6 +122,34 @@ func _save_settings() -> void:
 	settings.save_settings({"music_muted": audio.is_muted("Music"), "effects_muted": audio.is_muted("SFX"),
 			"difficulty": difficulty})
 	hud.notice = settings.warning
+
+
+## Difficulty button: easy -> normal -> hard -> easy; saved like the mute flags.
+func cycle_difficulty() -> void:
+	var levels: Array = CpuFsm.LEVELS.keys()
+	difficulty = levels[(levels.find(difficulty) + 1) % levels.size()]
+	menu.set_level(difficulty)
+	_save_settings()
+
+
+## Pause menu: leave the fight and go back to the title screen.
+func quit_to_title() -> void:
+	if paused:
+		paused = false
+		paused_changed.emit(false)
+	p1.reset(220.0, 1)
+	p2.reset(420.0, -1)
+	effects.clear()
+	winner = null
+	hitstop = 0
+	_show_title()
+
+
+func request_quit() -> void:
+	if quit_hook.is_valid():
+		quit_hook.call()
+	else:
+		get_tree().quit()
 
 
 ## Enter on the title or result screen.
@@ -130,6 +169,7 @@ func start_round() -> void:
 	hitstop = 0
 	phase = "intro"
 	phase_frame = 0
+	menu.hide_all()
 	hud.message = "ROUND %d  -  FIGHT" % round_number
 	hud.sub_message = ""
 	round_started.emit(round_number)
@@ -143,9 +183,11 @@ func set_paused(value: bool) -> void:
 		_message_before_pause = [hud.message, hud.sub_message]
 		hud.message = "PAUSED"
 		hud.sub_message = "Esc / P: resume"
+		menu.show_pause(is_web)
 	else:
 		hud.message = _message_before_pause[0]
 		hud.sub_message = _message_before_pause[1]
+		menu.hide_all()
 	paused_changed.emit(paused)
 
 
@@ -159,7 +201,8 @@ func start_fight_now() -> void:
 func _show_title() -> void:
 	phase = "title"
 	hud.message = "DUSK DUEL"
-	hud.sub_message = "press Enter"
+	hud.sub_message = ""
+	menu.show_start(difficulty, is_web)
 	hud.hint = "A/D move  W jump  S crouch  J punch  K kick  L block  Esc pause  M/N mute  F1 boxes"
 
 
@@ -199,10 +242,16 @@ func _separate() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("confirm"):
-		confirm()
+		# A focused menu button already takes Enter / Space (button down now, pressed on release);
+		# the same key still arrives here, so it must not also confirm (probe, run 5).
+		if get_viewport().gui_get_focus_owner() == null:
+			confirm()
 	elif event.is_action_pressed("pause"):
 		if phase == "result":
-			get_tree().quit()
+			if is_web:
+				quit_to_title()
+			else:
+				request_quit()
 		else:
 			set_paused(not paused)
 	elif event.is_action_pressed("mute_music"):

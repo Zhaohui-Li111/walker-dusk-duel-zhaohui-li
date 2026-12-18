@@ -52,7 +52,7 @@ PASS [table] idle: `rest`, the arc hidden
 PASS [rig] the arc faces each fighter's opponent (P1 scale.x 1.008, P2 -1.259)
 PASS [rig] sized to each kick hitbox: Akaken 1.008, Aotake 1.259
     INPUT: K (kick)
-PASS [harness] K started a kick (tick 67)
+PASS [harness] K started a kick (tick 70)
 PASS [table] kick: `kick_arc`, the arc shown, on all 28 kick ticks
     MEASURED two clocks: largest |clip time - Fighter.frame / 60| over the kick = 0.000000000 s
 PASS [clock] the clip time equals Fighter.frame / 60 on every physics tick (largest gap 0.000000000 s)
@@ -60,7 +60,7 @@ PASS [table] frame 28: idle, `rest`, the arc hidden on the same tick
 
 == kick in range: hitstop freezes the arc ==
     INPUT: K (kick)
-PASS [harness] K started a kick (tick 201)
+PASS [harness] K started a kick (tick 204)
 PASS [clock] the kick hits on frame 8 (hitstop from tick k0+8)
 PASS [clock] hitstop: the arc holds at frame 8 (clip time 0.1333 s, same rotation) for the hit tick and 4 more
 PASS [clock] after hitstop the arc goes on at frame 9
@@ -69,22 +69,22 @@ PASS [clock] after hitstop the arc goes on at frame 9
     INPUT: K (kick)
     INPUT: P (pause)
 PASS [clock] 30 paused ticks: the arc stays at 0.1667 s, rotation 0.4800
-PASS [lantern] the lanterns keep burning through the pause (left 0.12 -> 0.62 s)
+PASS [lantern] the lanterns keep burning through the pause (left 0.17 -> 0.67 s)
     INPUT: P (unpause)
 
 == kick interrupted by a hit (SETUP) ==
     INPUT: K (kick)
-PASS [harness] K started a kick (tick 348)
+PASS [harness] K started a kick (tick 351)
     SETUP (not input): on P1 kick frame 10, P1.receive_hit(P2, 8) then P1.flush_ko(), as P2's check_hit() does
 PASS [interrupt] on the hit tick: P1 hurt, `rest`, the arc hidden (got hurt, rest, visible false)
 
 == round reset during a kick (SETUP) ==
     INPUT: K (kick)
-PASS [harness] K started a kick (tick 380)
+PASS [harness] K started a kick (tick 383)
     SETUP (not input): main.start_fight_now() on P1 kick frame 4
 PASS [reset] the tick after the reset: P1 idle, `rest`, the arc hidden (got idle, rest)
 58 checks, 0 failed
-WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 6 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

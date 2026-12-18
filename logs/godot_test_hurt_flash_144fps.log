@@ -23,15 +23,15 @@ PASS [parse] AOTAKE: get_shader_uniform_list() is not empty (2), so the shader p
 PASS [names/types] AOTAKE: exactly hurt_amount (float) and flash_color (vec4 source_color, listed as Color): ["hurt_amount=float", "flash_color=Color"]
 PASS [names/types] AOTAKE: hurt_amount is listed with a 0..1 range hint
 PASS [wiring] AOTAKE: the material's shader code is the text of the file
-PASS [6] P1 and P2 have different ShaderMaterial instances (ids -9223372000012007895, -9223371996992109034) of one shader
+PASS [6] P1 and P2 have different ShaderMaterial instances (ids -9223371999290587598, -9223371996270688745) of one shader
 PASS [defaults] source text: uniform float hurt_amount : hint_range(0.0, 1.0) = 0.0
 PASS [defaults] source text: uniform vec4 flash_color : source_color = vec4(1.0, 0.0, 0.0, 1.0)
 PASS [brief] source text: the colour line as written, nothing assigns COLOR or COLOR.a, no render_mode
     INPUT: D (walk right) held from after tick -1
 PASS [harness] P1 walked to punch range with the D key (gap 57.5 px, target <= 58.6) and stopped
-    INPUT: J (punch) pressed after tick 161
-PASS [harness] P1's punch from the J key hit P2 ([{ "tick": 167, "kind": "punch", "result": "hit" }])
-    tick trace (T = 167, the hit tick):
+    INPUT: J (punch) pressed after tick 164
+PASS [harness] P1's punch from the J key hit P2 ([{ "tick": 170, "kind": "punch", "result": "hit" }])
+    tick trace (T = 170, the hit tick):
       T -1  P2 idle  stun  0  hurt_amount 0.0000   P1 punch 0.0000
       T +0  P2 hurt  stun 18  hurt_amount 1.0000   P1 punch 0.0000
       T +1  P2 hurt  stun 18  hurt_amount 1.0000   P1 punch 0.0000
@@ -58,57 +58,57 @@ PASS [harness] P1's punch from the J key hit P2 ([{ "tick": 167, "kind": "punch"
       T+22  P2 idle  stun  0  hurt_amount 0.0000   P1 idle  0.0000
       T+23  P2 idle  stun  0  hurt_amount 0.0000   P1 idle  0.0000
 PASS [1] 0.0 on the tick before the hit (tick T-1: P2 'idle', 0.0000)
-PASS [1] 1.0 on the tick P2 enters hurt (tick T = 167: 'hurt', 1.0000)
+PASS [1] 1.0 on the tick P2 enters hurt (tick T = 170: 'hurt', 1.0000)
 PASS [1] 0.0 on the tick P2 leaves hurt (tick T+22: 'idle', 0.0000)
 PASS [2] 1.0 on ticks T..T+4 (hitstop), then down 1/18 per tick to 1/18 at T+21 (ticks)
 PASS [2] game time: 22 ticks / 60 = 0.367 s, want 22 ticks = 0.367 s (ticks, exact)
-PASS [2] real time at time_scale 1.0: frames 399..452 = 53 frames / 144 fps = 0.3681 s, want 0.367 ± 0.0069 s (frames)
-PASS [sampling] each of 310 frame samples equals the value set on that frame's last physics tick (0 differ)
-PASS [harness] the loop ran 129 ticks in 310 frames = 0.416 ticks per frame, want 60 / 144 = 0.417
+PASS [2] real time at time_scale 1.0: frames 406..459 = 53 frames / 144 fps = 0.3681 s, want 0.367 ± 0.0069 s (frames)
+PASS [sampling] each of 309 frame samples equals the value set on that frame's last physics tick (0 differ)
+PASS [harness] the loop ran 129 ticks in 309 frames = 0.417 ticks per frame, want 60 / 144 = 0.417
 
 == rule 4, pause: P pressed mid-fade, then P again (input only) ==
 PASS [harness] main's _physics_process is on and P1 is driven by its PlayerController
-    INPUT: Enter (title) pressed after tick 194
+    INPUT: Enter (title) pressed after tick 197
 PASS [harness] Enter on the title started round 1; the intro ran into the fight (phase fight)
     HARNESS (writes no fight state): P2's controller set to null when the round starts, so Aotake stands still
-    INPUT: D (walk right) held from after tick 194
+    INPUT: D (walk right) held from after tick 197
 PASS [harness] P1 walked to punch range with the D key (gap 57.5 px, target <= 58.6) and stopped
-    INPUT: J (punch) pressed after tick 351
-    INPUT: P (pause) pressed after tick 369
-    INPUT: P (resume) pressed after tick 412
-PASS [harness] P1's punch from the J key hit P2 ([{ "tick": 357, "kind": "punch", "result": "hit" }])
+    INPUT: J (punch) pressed after tick 357
+    INPUT: P (pause) pressed after tick 375
+    INPUT: P (resume) pressed after tick 418
+PASS [harness] P1's punch from the J key hit P2 ([{ "tick": 363, "kind": "punch", "result": "hit" }])
 PASS [4] the P key paused the fight through main's input handler (43 paused ticks)
-PASS [4] hurt_amount frozen at 0.5556 (stun 10) on all 43 paused ticks and 104 frames
+PASS [4] hurt_amount frozen at 0.5556 (stun 10) on all 43 paused ticks and 103 frames
 PASS [4] after the second P it resumes from there: 0.5556 -> 0.5000 on the first running tick, want 0.5000
 PASS [4] 22 running ticks of flash, paused ticks not counted (want 22), 0.0 at the end (ticks)
 
 == rule 4, time scale: one punch under Engine.time_scale = 0.5 (input only) ==
 PASS [harness] main's _physics_process is on and P1 is driven by its PlayerController
-    INPUT: Enter (title) pressed after tick 427
+    INPUT: Enter (title) pressed after tick 433
 PASS [harness] Enter on the title started round 1; the intro ran into the fight (phase fight)
     HARNESS (writes no fight state): P2's controller set to null when the round starts, so Aotake stands still
-    INPUT: D (walk right) held from after tick 427
+    INPUT: D (walk right) held from after tick 433
 PASS [harness] P1 walked to punch range with the D key (gap 57.5 px, target <= 58.6) and stopped
     CONDITION (engine setting under test, no fight state): Engine.time_scale = 0.5
-    INPUT: J (punch) pressed after tick 584
-PASS [harness] P1's punch from the J key hit P2 ([{ "tick": 590, "kind": "punch", "result": "hit" }])
+    INPUT: J (punch) pressed after tick 593
+PASS [harness] P1's punch from the J key hit P2 ([{ "tick": 599, "kind": "punch", "result": "hit" }])
 PASS [4] game time: 22 ticks / 60 = 0.367 s, want 22 ticks = 0.367 s (ticks, exact)
     expected real time 0.367 s, not 0.367 / 0.5 (revision 7): the fight steps by ticks, and time_scale does not change the tick count
-PASS [4] real time at time_scale 0.5: frames 1414..1467 = 53 frames / 144 fps = 0.3681 s, want 0.367 ± 0.0069 s (frames)
+PASS [4] real time at time_scale 0.5: frames 1436..1489 = 53 frames / 144 fps = 0.3681 s, want 0.367 ± 0.0069 s (frames)
 
 == rule 3 (revision 7): punch 1 by input, second hit by SETUP through P2.receive_hit() ==
 PASS [harness] main's _physics_process is on and P1 is driven by its PlayerController
-    INPUT: Enter (title) pressed after tick 617
+    INPUT: Enter (title) pressed after tick 626
 PASS [harness] Enter on the title started round 1; the intro ran into the fight (phase fight)
     HARNESS (writes no fight state): P2's controller set to null when the round starts, so Aotake stands still
-    INPUT: D (walk right) held from after tick 617
+    INPUT: D (walk right) held from after tick 626
 PASS [harness] P1 walked to punch range with the D key (gap 57.5 px, target <= 58.6) and stopped
-    INPUT: J (punch 1) pressed after tick 774
-PASS [harness] punch 1 from the J key hit P2 ([{ "tick": 780, "kind": "punch", "result": "hit" }])
+    INPUT: J (punch 1) pressed after tick 786
+PASS [harness] punch 1 from the J key hit P2 ([{ "tick": 792, "kind": "punch", "result": "hit" }])
 PASS [harness] P2 is mid-fade in hurt from punch 1 (stun 10, hurt_amount 0.5556)
     SETUP (not input): on tick T1+13, P2 'hurt' stun 9: P2.receive_hit(P1, 8) then P2.flush_ko(), as check_hit() does
-PASS [harness] the SETUP hit ran inside a physics tick (tick 793)
-    tick trace (T2 = 793, the SETUP hit tick; punch 1 hit at T2-13):
+PASS [harness] the SETUP hit ran inside a physics tick (tick 805)
+    tick trace (T2 = 805, the SETUP hit tick; punch 1 hit at T2-13):
       T2 -1  P2 hurt  stun 10  hurt_amount 0.5556
       T2 +0  P2 hurt  stun 18  hurt_amount 1.0000
       T2 +1  P2 hurt  stun 17  hurt_amount 0.9444
@@ -138,39 +138,39 @@ PASS [3] 0.0 at 18 ticks after the SETUP hit, no hitstop hold: P2 leaves hurt at
 
 == rule 5: a K.O. hit, health lowered by SETUP ==
 PASS [harness] main's _physics_process is on and P1 is driven by its PlayerController
-    INPUT: Enter (title) pressed after tick 816
+    INPUT: Enter (title) pressed after tick 828
 PASS [harness] Enter on the title started round 1; the intro ran into the fight (phase fight)
     HARNESS (writes no fight state): P2's controller set to null when the round starts, so Aotake stands still
-    INPUT: D (walk right) held from after tick 816
+    INPUT: D (walk right) held from after tick 828
 PASS [harness] P1 walked to punch range with the D key (gap 57.5 px, target <= 58.6) and stopped
     SETUP (not input): P2.health 100 -> 5, so one punch (8 damage) is a K.O.
-    INPUT: J (punch) pressed after tick 973
-PASS [harness] the punch from the J key hit P2 ([{ "tick": 979, "kind": "punch", "result": "hit" }])
+    INPUT: J (punch) pressed after tick 988
+PASS [harness] the punch from the J key hit P2 ([{ "tick": 994, "kind": "punch", "result": "hit" }])
 PASS [5] on the K.O. tick P2 is in 'ko' and hurt_amount is 0.0 ('ko', 0.0000)
 PASS [5] no flash at all: P2 never in hurt, hurt_amount 0.0 on all 107 ticks and 257 frames (no tail)
 
 == rule 5 (revision 7): a K.O. hit mid-fade, by SETUP through P2.receive_hit() ==
 PASS [harness] main's _physics_process is on and P1 is driven by its PlayerController
-    INPUT: Enter (title) pressed after tick 984
+    INPUT: Enter (title) pressed after tick 999
 PASS [harness] Enter on the title started round 1; the intro ran into the fight (phase fight)
     HARNESS (writes no fight state): P2's controller set to null when the round starts, so Aotake stands still
-    INPUT: D (walk right) held from after tick 984
+    INPUT: D (walk right) held from after tick 999
 PASS [harness] P1 walked to punch range with the D key (gap 57.5 px, target <= 58.6) and stopped
-    INPUT: J (punch 1) pressed after tick 1141
-PASS [harness] punch 1 from the J key hit P2 ([{ "tick": 1147, "kind": "punch", "result": "hit" }])
+    INPUT: J (punch 1) pressed after tick 1159
+PASS [harness] punch 1 from the J key hit P2 ([{ "tick": 1165, "kind": "punch", "result": "hit" }])
 PASS [harness] P2 is mid-fade in hurt from punch 1 (stun 10, hurt_amount 0.5556)
     SETUP (not input): P2.health 92 -> 8, so the next 8-damage hit is a K.O.
     SETUP (not input): on tick T1+13, P2 'hurt' stun 9: P2.receive_hit(P1, 8) then P2.flush_ko(), as check_hit() does
-PASS [harness] the SETUP hit ran inside a physics tick (tick 1160)
+PASS [harness] the SETUP hit ran inside a physics tick (tick 1178)
     P2 on ticks T-1..T+2: ["\'hurt\' 0.5556", "\'ko\' 0.0000", "\'ko\' 0.0000", "\'ko\' 0.0000"]
 PASS [5] on the tick before, P2 was mid-fade in hurt ('hurt', 0.5556)
 PASS [5] on the K.O. tick P2 is in 'ko' and hurt_amount is 0.0 ('ko', 0.0000)
 PASS [5] no tail: hurt_amount 0.0 on all 31 ticks and 72 frames from the K.O. tick on (max 0.0000, 0.0000)
 
 == rule 6 over all scenarios ==
-PASS [6] P1's hurt_amount was 0.0 on all 1968 frames and 820 ticks recorded, while P2 flashed on 368 frames (max P1 0.0000)
+PASS [6] P1's hurt_amount was 0.0 on all 1969 frames and 820 ticks recorded, while P2 flashed on 369 frames (max P1 0.0000)
 69 checks, 0 failed
-WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
-ERROR: 4 resources still in use at exit (run with --verbose for details).
+ERROR: 6 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
