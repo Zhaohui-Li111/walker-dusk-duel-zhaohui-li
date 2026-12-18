@@ -26,14 +26,14 @@ PASS [harness] Lhard: every measured frame is in the fight (0 not)
     end of case: P1 86 HP, P2 100 HP
 
 == results, µs ==
-    N   engine per frame median 46.0, mean 50.2
-    Leasy    engine median 55.0; L - N per agent median +4.5; read() 562 calls: mean 2.92, median 3.0, max 35
-PASS [budget] Leasy: per agent at 2 agents, frame-time difference 4.5 µs <= 500 µs
-PASS [budget] Leasy: the slowest single read() 35 µs <= 500 µs
-    Lnormal  engine median 59.0; L - N per agent median +6.5; read() 556 calls: mean 3.26, median 3.0, max 13
-PASS [budget] Lnormal: per agent at 2 agents, frame-time difference 6.5 µs <= 500 µs
-PASS [budget] Lnormal: the slowest single read() 13 µs <= 500 µs
-    Lhard    engine median 56.0; L - N per agent median +5.0; read() 594 calls: mean 3.08, median 3.0, max 22
-PASS [budget] Lhard: per agent at 2 agents, frame-time difference 5.0 µs <= 500 µs
-PASS [budget] Lhard: the slowest single read() 22 µs <= 500 µs
+    N   engine per frame median 44.0, mean 45.8
+    Leasy    engine median 55.0; L - N per agent median +5.5; read() 562 calls: mean 2.88, median 3.0, max 12
+PASS [budget] Leasy: per agent at 2 agents, frame-time difference 5.5 µs <= 500 µs
+PASS [budget] Leasy: the slowest single read() 12 µs <= 500 µs
+    Lnormal  engine median 58.0; L - N per agent median +7.0; read() 556 calls: mean 3.28, median 3.0, max 40
+PASS [budget] Lnormal: per agent at 2 agents, frame-time difference 7.0 µs <= 500 µs
+PASS [budget] Lnormal: the slowest single read() 40 µs <= 500 µs
+    Lhard    engine median 56.0; L - N per agent median +6.0; read() 594 calls: mean 3.08, median 3.0, max 14
+PASS [budget] Lhard: per agent at 2 agents, frame-time difference 6.0 µs <= 500 µs
+PASS [budget] Lhard: the slowest single read() 14 µs <= 500 µs
 20 checks, 0 failed

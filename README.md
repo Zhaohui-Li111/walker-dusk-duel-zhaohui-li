@@ -17,17 +17,26 @@ temple courtyard.
 
 ## Run it
 
-1. Install Godot 4.7.x.
-2. Open `godot/project.godot` in the editor and press F5, or from a terminal:
+1. Install Godot **4.7.2 stable** (the version every check was run on).
+2. After cloning, import once (creates the ignored `godot/.godot/` cache):
+
+```bash
+godot --headless --path godot --import
+```
+
+3. Open `godot/project.godot` in the editor and press F5, or from a terminal:
 
 ```bash
 godot --path godot
 ```
 
-Automated checks (headless, ~10 s):
+Automated checks run headless through `scripts/run-test.sh` from the repository root (set `GODOT`
+to the console build if `godot` is not on PATH). The full list, with time modes and expected
+counts, is in [Assignment 10](#assignment-10-final-project-from-brief-to-export) below. The first
+check:
 
 ```bash
-godot --headless --path godot --script res://tests/test_runner.gd
+./scripts/run-test.sh test_runner.gd 60
 ```
 
 ## Controls
@@ -37,9 +46,13 @@ godot --headless --path godot --script res://tests/test_runner.gd
 | Move | A / D or ← / → | D-pad / left stick |
 | Jump / crouch | W / S or ↑ / ↓ | D-pad / left stick |
 | Punch / kick / block | J / K / L | X / A / RB |
-| Start, rematch | Enter or Space | — |
-| Pause / resume (quit on the result screen) | Esc or P | Start |
-| **Mute music / mute effects** | **M / N** | — |
+| Menus: move the focus / press the focused button | ↑ / ↓, Enter or Space | — |
+| Start menu: Start · Difficulty (easy → normal → hard, saved) · Prop Room · Quit (A10) | Enter on the focused button | — |
+| Rematch on the result screen | Enter or Space | — |
+| Pause menu: Resume · Quit to Title · Quit (A10) | Esc or P | Start |
+| Result screen: quit (Windows) / back to the title (Web) | Esc | — |
+| Prop room: orbit the camera / back to the title (A10) | A / D or ← / →, Esc | — |
+| **Mute music / mute effects** (saved across restarts, A10) | **M / N** | — |
 | Show collision boxes | F1 | — |
 | AI debug view: P2's FSM state, rule, next decision, cooldown, 30 / 90 / 150 px lines (A9) | F2 | — |
 | Toggle vsync (A6, for the GPU price) | F9 | — |
@@ -445,6 +458,125 @@ it to play the three scenarios (keys 1 / 2 / 3, R restart, F2 the AI view).
   - **Film source and evidence:** [youtube/claude-liam-walker-dusk-duel-zhaohui-li-a9-gamedev/](youtube/claude-liam-walker-dusk-duel-zhaohui-li-a9-gamedev/) (start with BUILD-LOG.md and FACTCHECK.md).
   - **Shown in the film, not fixed:** at the right wall the debug text runs off the screen
     (`godot/game/ai_debug.gd` does not clamp it), so "LOW HP" is cut off (B09).
+
+## Assignment 10: final project, from brief to export
+
+The A9 FSM now runs in the finished game, alongside a start menu, a pause menu, saved settings,
+three difficulty levels and the A3 prop room. The brief is [CHANGE-BRIEF.md](CHANGE-BRIEF.md);
+the "— Zhaohui" sections are Zhaohui's decisions and predictions.
+
+### What changed
+
+- **CPU levels.** `CpuFsm` gains easy / normal / hard (Zhaohui's table, brief Revisions 2-3;
+  the default is normal) and a read-only `current_state`. The A9 rules and lines are unchanged.
+  Choose the level on the start menu.
+- **Saved settings.** Music mute, effects mute and the level survive a restart, in
+  `user://settings.json` (`{"version": 1, ...}`) under the brief's save rules. Missing, corrupt,
+  newer-version and unwritable files each warn and keep the game playable; a newer-version file
+  is never overwritten. On Windows the file is under
+  `%APPDATA%\Godot\app_userdata\walker-dusk-duel\`.
+- **Menus.** Start and pause menus, usable by keyboard alone. Focus is on Start when the scene
+  starts, and every button has an accessible name. Quit is hidden on Web; Quit to Title stays on
+  both platforms.
+- **Prop room.** The A3 props in their granite room, opened from the start menu, with an orbit
+  camera. It is view-only: A4 specified no 3D collision (brief R6-1).
+- **Web export preset** (`godot/export_presets.cfg`): Compatibility, single-threaded, with tests,
+  previews and generators excluded.
+- **Documents:** [TEST-REPORT.md](TEST-REPORT.md) (Assignment 10) ·
+  [PERFORMANCE.md](PERFORMANCE.md) · [GDD.md](GDD.md) (Appendix A, feature status) ·
+  [HANDOFF.md](HANDOFF.md) · [SOURCES.md](SOURCES.md) · [FRICTIONAL.md](FRICTIONAL.md).
+
+### Claimed state: source-ready, not export-ready
+
+| Evidence | Result |
+|---|---|
+| A clean clone imports (three projects) and passes every documented check | yes (run 8a, `logs/a10r8_clone/`); the final clone of tag `a10` is still to run |
+| `--export-pack "Web"` (no templates needed) | exit 0; 173 files; nothing from tests, previews or generators (`logs/a10r7_pack_listing.txt`) |
+| `--export-release "Web"` | **fails**, exit 1: the export templates are not installed (`logs/a10r7_export_release.log`) |
+| The game played in a browser | **not done**: there is no Web build, by Zhaohui's decision not to download templates (brief A1) |
+
+The desktop game runs from source with Godot 4.7.2 (above).
+
+### Checks and time modes
+
+Run once after cloning, for each project:
+
+```bash
+godot --headless --path godot --import
+```
+
+```bash
+godot --headless --path teach/starter --import
+```
+
+```bash
+godot --headless --path teach/solution --import
+```
+
+On Windows, point `APPDATA` at a scratch folder first, so no check can reach the real save folder:
+
+```bash
+export APPDATA="<a scratch folder>"
+```
+
+Every check, from the repository root. The second argument is the time mode: a number fixes
+the frame rate (`--fixed-fps`); `realtime` uses the real frame clock, still headless.
+
+| Command | Modes run | Expected |
+|---|---|---|
+| `./scripts/run-test.sh test_runner.gd 60` and the 11 other earlier suites (CLAUDE.md, "Tests", all but `test_hurt_flash`) | 60 | baseline counts, exit 0 |
+| `./scripts/run-test.sh test_hurt_flash.gd 30` | 30, 60, 144 | 69 / 0 |
+| `./scripts/run-test.sh test_pins_a9.gd 60` | 60 | 21 / 0 |
+| `./scripts/run-test.sh test_ai_fsm.gd 60`, `test_ai_debug.gd 60` | 60 | 32 / 0, 10 / 0 |
+| `./scripts/run-test.sh test_ai_chatter.gd 60` | 60 | **9 checks, 1 failed** (known limitation, below) |
+| `./scripts/run-test.sh test_fsm_current_state.gd 60` | 30, 60, 144, `realtime 180` | 5 / 0 |
+| `./scripts/run-test.sh audit_pause_fsm.gd 60 400` | 30, 60, 144, `realtime 400` | 40 / 0 |
+| `./scripts/run-test.sh test_ai_difficulty.gd 60 600` | 30, 60, 144, `realtime 900` | 25 / 0 |
+| `./scripts/run-test.sh test_settings_store.gd 60` | 30, 60, 144, `realtime 180` | 40 / 0 |
+| `./scripts/run-test.sh test_menu.gd 60` | 30, 60, 144, `realtime 180` | 26 / 0 |
+| `./scripts/run-test.sh test_prop_room.gd 60` | 30, 60, 144, `realtime 180` | 18 / 0 |
+| `./scripts/run-test.sh cost_effects.gd 60 300`, `cost_ai.gd 60 300`, `cost_ai_levels.gd 60 300` | 60, three fresh processes each | 24 / 0, 21 / 0, 20 / 0 (PERFORMANCE.md) |
+| `GODOT_PROJECT=teach/solution ./scripts/run-test.sh ex1_state_structure.gd 60` (also `ex2_transitions`, `ex3_actions`) | 60 | 9 / 0, 10 / 0, 13 / 0 |
+| `GODOT_PROJECT=teach/starter ./scripts/run-test.sh ex1_state_structure.gd 60` (also `ex2`, `ex3`) | 60 | exit 1 on an assertion, never `SCRIPT ERROR` (unfinished exercises) |
+
+Each log goes to `logs/<project>_<test>_<mode>.log`.
+
+### Pitch ledger (the A8 "will exist" list)
+
+The predictions are Zhaohui's (brief decision 8, Revision 2). The results below are Claude Code's
+reading of the evidence, for Zhaohui to confirm.
+
+| # | Item | Predicted | Result | Evidence |
+|---|---|---|---|---|
+| 1 | A Web export that plays a full match and a rematch in Microsoft Edge | changed | **changed**: a source-ready Web project and an inspected pack; no playable build | export rows above; FRICTIONAL.md |
+| 2 | A CPU with more deliberate decisions, distance-aware attack choice, better block timing, adjustable difficulty | delivered | **delivered**, with A9's limits: the FSM's rules and three levels; a kick chosen at 73–150 px against a blocking opponent cannot land | `test_ai_fsm`, `test_ai_difficulty`, `test_pins_a9`; human check "hard版明显难" |
+| 3 | Repeatable CPU and GPU benchmarks, desktop against Web | changed | **changed**: repeatable headless CPU benchmarks on desktop only; no Web figures, and no A10 GPU run | PERFORMANCE.md |
+| 4 | Wider tests: complex combat interactions, repeated matches, state transitions, edge cases | delivered | **delivered**: the pause audit (8 cases), save-file cases, menus, prop room, levels across many rounds, four time modes | TEST-REPORT, A10 |
+| 5 | A test report a stranger can re-run, naming the browser environment | changed | **changed**: re-runnable from a clean clone; it names "no browser", because nothing ran in one | TEST-REPORT, A10 "Environment" |
+
+### A10 known limitations
+
+- No browser: nothing has run on Web.
+- `test_ai_chatter.gd` C3 still fails (A9 N32, accepted).
+- One slow `read()` (254–1585 µs) every few processes; cause unknown.
+- `teach/tools/make_starter.sh` fails its same-file guard by design, because the game's FSM has
+  moved past A9 (brief F2, **[OPEN]**).
+- The fairness and fun of the CPU are not settled (GDD A-05). The human check covered the flow,
+  the settings, the looks and the levels.
+
+### Licence
+
+Code, scenes and notebooks: MIT, [LICENSE](LICENSE) (copyright Zhaohui Li). The MIT choice was
+made by Claude Code; Zhaohui still has to confirm it (SOURCES.md, "Licences"). The project was
+started from an empty Godot project, with no code from `walker-jumpman` or a template.
+Generated assets keep their models' terms (SOURCES.md). The music (MusicGen, CC-BY-NC 4.0) and
+sound effects (Stable Audio Open, Stability AI Community License) are non-commercial, so the
+game is fine for coursework but not for sale. `teach/` is MIT ([teach/LICENSE](teach/LICENSE)).
+
+### A10 films
+
+- **godot-walkthrough film:** not yet made. Link, file name and SHA-256 to come.
+- **godot-gdd film:** not yet made. Link, file name and SHA-256 to come.
 
 ## Final film
 

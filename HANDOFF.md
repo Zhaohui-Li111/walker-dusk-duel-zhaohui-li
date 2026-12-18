@@ -3,34 +3,26 @@
 Each A10 run starts by reading this file and rerunning every test listed under "Tests", and ends
 by rewriting the "Last run" section. Brief: `CHANGE-BRIEF.md` ("Build order").
 
-## Last run — run 8a, clean clone and performance (Claude Code, 2026-12-17)
+## Last run — run 8b, GDD labels, README, SOURCES (Claude Code, 2026-12-17)
 
-- **Revision:** `1187550` plus this run's uncommitted changes. Godot 4.7.2.stable.official.ed1daf0bf,
-  Compatibility, headless, Windows 11, Git Bash.
-- **Files changed:**
-  - new `PERFORMANCE.md`;
-  - new `godot/tests/cost_ai_levels.gd` and its `.uid`;
-  - the A10 section appended to `TEST-REPORT.md`;
-  - `HANDOFF.md`;
-  - logs: `logs/a10r8_clone/` and `logs/godot_cost_*_a10_*.log`.
-
-  No game code changed.
-- **Clean clone** of `1187550` into the empty `D:\tmp\a10-check`.
-  - `--import` of all three projects: exit 0, 0 `ERROR` lines.
-  - It creates the three ignored `.godot/` folders and rewrites the `.import` files with CRLF only.
-  - No uncommitted `.uid` files appear.
-  - Every test below gives exactly the counts in the table.
-  - The main scene run, `--quit-after 120`, exits 0.
-  - `--export-pack` from the clone gives the same 173-file list as run 7.
-  - Logs and summary: `logs/a10r8_clone/`.
-- **Cost, three fresh processes each** (PERFORMANCE.md).
-  - Effect A +9 to +10 µs and Effect B +5 to +6 µs (median), as at a6.
-  - `cost_ai` gives 5.5–7.5 µs per agent, as at a9.
-  - The new `cost_ai_levels` gives 4.5–6.5 µs per agent at easy, normal and hard.
-  - One `read()` of 254 µs in `cost_ai` run 2: under budget, cause unknown.
-- **`cost_ai_levels.gd`'s first harness check was wrong.** It expected 600 reads, but hitstop skips
-  the step. It was corrected to "both agents read once per stepped tick". The first three logs are
-  kept as `logs/godot_cost_ai_levels_60fps_a10_firstharness_run*.log`.
+- **Revision:** `77aaa8a` plus this run's uncommitted changes. Godot 4.7.2.stable.official.ed1daf0bf.
+- **Start-of-run rerun:** every test below gave its listed count (`logs/a10_run8b_summary.txt`).
+  The only failures are the known `test_ai_chatter` C3 and the starter checks, which fail on
+  assertions by design.
+- **Files changed (documents only, no game code):**
+  - `GDD.md`: a header note and Appendix A (37 features labelled proposed / implemented / tested
+    / human decision pending, following the Zelda prompt Zhaohui pasted; human gates; the prompt's
+    18 sections mapped; art provenance; where version 1 no longer matches the build). Sections
+    1–10 are unchanged. `GDD.pdf` was not regenerated and still shows version 1.
+  - `README.md`: "Run it" (4.7.2, import, the wrapper), the A10 controls, and a new "Assignment 10"
+    section (what changed, claimed state and evidence, checks with time modes, pitch ledger,
+    limitations, licence, film placeholders).
+  - `SOURCES.md`: the A10 section and the share-of-code row.
+  - `TEST-REPORT.md`: Zhaohui's human checks (2026-12-17, the full flow and the relaunch), with
+    logs `logs/a10_human_play*.log` and `logs/a10_human_restart_settings_after_launch1.json`.
+  - `HANDOFF.md`.
+- **Real save folder:** Zhaohui's play wrote the real `user://settings.json` (music muted, hard).
+  That is the player's own file and was left as it is.
 
 ## Tests (rerun all at the start of every run)
 
@@ -80,17 +72,18 @@ no effect on results. `ERROR: CpuFsm: illegal state 99; back to IDLE` in `test_a
 
 ## What the next run may rely on
 
-- `godot/export_presets.cfg` is committed; `build/` is ignored.
-- The clean clone of `1187550` reproduces every count. The clone folder `D:\tmp\a10-check` may be
-  deleted.
-- **Run 8b:**
-  - GDD status labels (needs the course prompt `prompts/zelda-gdd.md`, not in the repo: ask
-    Zhaohui);
-  - the README A10 section (run steps, controls, test commands with time modes, claimed state and
-    evidence, pitch ledger, license, film links);
-  - SOURCES.md.
-- The final clean clone is of tag `a10` once it exists. Run 8a's clone was of `1187550`.
-- `teach/tools/make_starter.sh`'s same-file guard fails by design (brief F2, **[OPEN]**).
+- Every document the handout lists now has an A10 part, except FRICTIONAL.md: its entries for the
+  changed ledger items (1, 3, 5) and the five capacities are Zhaohui's to write.
+- **Open for Zhaohui:**
+  - F2: keep the `make_starter.sh` guard as a known limitation, or compare it against `a9`;
+  - confirm the MIT licence (SOURCES.md, "Licences");
+  - confirm the pitch-ledger results in README;
+  - the GDD's missing sections and human gates (GDD A.2, A.3, A.5).
+- **Next:**
+  - the two films (godot-walkthrough, godot-gdd);
+  - tag `a10` and a clean clone of the tag;
+  - SUBMISSION.md;
+  - the README film lines.
 
 ## Unverified
 

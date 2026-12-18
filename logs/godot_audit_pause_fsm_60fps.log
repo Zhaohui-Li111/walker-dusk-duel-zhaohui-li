@@ -69,7 +69,7 @@ PASS [P2] no FSM read while paused (0), current_state / reason / decisions uncha
 PASS [P2] neither fighter moved while paused
 PASS [P3] all 799 reads equal the reference round's (799 reads)
 40 checks, 0 failed
-WARNING: 36 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 42 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 10 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

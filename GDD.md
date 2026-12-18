@@ -5,6 +5,12 @@
 > what is **built** in the current Godot slice and what is **planned** for the full game.
 > Built numbers are copied from the code (`godot/fighter/fighter.gd`, `cpu_controller.gd`,
 > `game/main.gd`).
+>
+> **A10 status (2026-12-17, Claude Code):** every feature below is labelled *proposed*,
+> *implemented*, *tested* or *human decision pending* in
+> [Appendix A — A10 feature status](#appendix-a--a10-feature-status). Sections 1–10 are kept as
+> written in version 1. Where the built game has moved on since then, the appendix says so
+> ([A.4](#a4-where-version-1-no-longer-matches-the-build)) rather than rewriting the text.
 
 ![Gameplay: Akaken's kick lands on Aotake](evidence/flow/04_hit.png)
 
@@ -306,3 +312,144 @@ main.gd (round flow: title → intro → fight → ko → result)
 ```bash
 godot --path godot
 ```
+
+---
+
+## Appendix A — A10 feature status
+
+Added by Claude Code in A10 run 8b, 2026-12-17, at source `77aaa8a`, following the course prompt
+*Zelda — Godot design partner for Walker* (`prompts/zelda-gdd.md` in the public Walker repository,
+pasted by Zhaohui). The prompt asks to keep five things apart: what a source shows, what is
+proposed, what is approved, what is implemented, and what is verified. The A10 handout's four
+labels are used here:
+
+| Label | Meaning here |
+|---|---|
+| **proposed** | Written in this GDD or a brief; not in the game. |
+| **implemented** | In the game's code and scenes and reachable in play; no automated test checks the behaviour. |
+| **tested** | Implemented, and an automated check exercises it. The check is named, with its latest result. The latest run of all checks is run 8b (`logs/a10_run8b_summary.txt`); every count matches the clean clone in run 8a. |
+| **human decision pending** | Something only a person can settle: whether it feels fair, reads clearly or is fun, or a choice Zhaohui has not yet made. Automated checks cannot close it (prompt, "Design and approval boundaries"). |
+
+A tested feature can still carry a pending human decision; both labels are then given. A
+**human check** names a verdict Zhaohui gave in play, quoted as given (TEST-REPORT, A10 "HUMAN
+CHECK", 2026-12-17, source `77aaa8a`). No result is prefilled, and no automated check counts as a
+playtest.
+
+### A.1 Features
+
+IDs are stable from this revision on: G = flow and rules, C = combat, A = CPU, P = presentation,
+S = settings and system, X = planned content.
+
+| ID | Feature (GDD section) | Label | Evidence |
+|---|---|---|---|
+| G-01 | Round flow: title → round call → fight → K.O. → result → rematch on Enter, full health, music from the top (§3, §7.5) | **tested** | `test_runner.gd` `test_ko_once_then_result_and_rematch`, `test_music_follows_the_round` (94 / 0) |
+| G-02 | Double K.O. draw message (§7.5) | **implemented** | `main.gd:100` ("DOUBLE K.O."); no test makes both fighters reach 0 on one tick |
+| G-03 | Pause with Esc / P, the fight frozen (§3, §7.2) | **tested** | `test_runner.gd` `test_pause_freezes_the_fight`; `audit_pause_fsm.gd` (8 cases, 40 / 0) |
+| G-04 | A rematch with no menu in between (pillar "One more round", §2) | **tested** | `test_runner.gd` (rematch on Enter from the result screen); still true with the A10 menus: the start menu appears only at the title (`test_menu.gd`, 26 / 0) |
+| G-05 | Fixed 60 Hz tick, deterministic frame-counted gameplay (§10) | **tested** | `test_runner.gd` `test_cpu_is_deterministic_and_attacks`; `test_ai_difficulty.gd` L7 (same seed, same input, same decisions); behaviour tests at 30 / 60 / 144 fps and realtime |
+| C-01 | Walk 90 / 70 px/s, always facing the opponent (§7.2) | **tested** | `test_runner.gd` `test_walk_and_facing`, `test_cross_over_flips_facing` |
+| C-02 | Jump 330 px/s, gravity 900 px/s², over the opponent (§7.2) | **tested** | `test_runner.gd` `test_jump_arc_and_states`, `test_cross_over_flips_facing` |
+| C-03 | Crouch: a smaller hurtbox, so high attacks pass over (§7.2) | **implemented** | crouch art and hurtbox present (`test_runner.gd` `test_every_state_has_art`); no test checks that an attack passes over a crouch |
+| C-04 | Punch 4 / 4 / 10 frames, 8 damage; kick 7 / 5 / 16 (§7.2) | **tested**, with a version-1 mismatch | `test_runner.gd` `test_punch_hits_once`, `test_point_blank_attacks_connect`; the kick is measured as frames 0–7 startup, 8–12 active and 13–27 recovery (`test_kick_readback.gd`, `test_anim_states.gd`, `test_kick_edges.gd`), which differs from §7.2 (A.4) |
+| C-05 | Block stops frontal damage, with blockstun and push back (§7.2) | **tested** (no damage); **implemented** (blockstun length) | `test_runner.gd` `test_block_takes_no_damage`; the 10-frame blockstun has no check of its own |
+| C-06 | Each attack resolves once as hit / blocked / whiff / interrupted; startup is interrupted by a hit (§7.2, §10) | **tested** | `test_runner.gd` `test_every_attack_resolves_exactly_once` (hit 17, blocked 5, whiff 2, interrupted 9), `test_held_attack_starts_once` |
+| C-07 | Hitstop 4 frames on a clean hit; hurt pushes away from the attacker (§7.2) | **tested** | `test_runner.gd` `test_hurt_pushes_away_from_attacker`; the hitstop hold is measured in `test_hit_spark_state.gd` (36-tick lifetime + the hitstop ticks) |
+| C-08 | Fair collision: only the body core can be hit, hitboxes only on active frames; F1 shows the boxes (§7.2) | **tested** (boxes); **implemented** (F1 view) | `test_runner.gd` `test_out_of_range_whiffs`, the hurtbox checks, `test_every_state_has_art` |
+| A-01 | CPU FSM: five states, decisions on a fixed period, lines at 30 / 90 px with a buffer, BLOCK held 20 ticks (§7.2, replacing `CpuController`) | **tested**; one **known limitation** | `test_ai_fsm.gd` 32 / 0, `test_pins_a9.gd` 21 / 0; `test_ai_chatter.gd` C3 fails in the P1-still scenario (3.1 flips per 600 ticks against 3; A9 N32, accepted by Zhaohui) |
+| A-02 | Read-only `current_state` for tests (A10 brief, A4) | **tested** | `test_fsm_current_state.gd` 5 / 0 |
+| A-03 | Difficulty easy / normal / hard: block, kick, cooldown and decision period per level; low health +0.2 block / −0.2 kick; default normal (§7.4 "difficulty rises through the CPU's settings"; A10 brief Revisions 2-3) | **tested**; human check given | `test_ai_difficulty.gd` 25 / 0; human check: "hard版明显难" ("hard is clearly harder") |
+| A-04 | F2 AI debug view (A9) | **tested** | `test_ai_debug.gd` 10 / 0 |
+| A-05 | The CPU as an opponent: fair, readable, fun to play against (pillar "Read the opponent") | **human decision pending** | No automated check can show it (A10 handout, technique table). Zhaohui's verdict "这些都没有问题" covered the flow, the settings, the looks and the levels; it did not name fairness or fun. |
+| P-01 | One static image per state, facing the opponent (§5, §8) | **tested** | `test_runner.gd` `test_every_state_has_art`; `fighter.gd` `_update_sprite()` |
+| P-02 | Hit feedback: the A5 hurt flash, the A6 hit sparks and embers, the A7 lantern flame and kick arc (version 1 said "drawn in code", §4) | **tested** | `test_hurt_flash.gd` 69 / 0 at 30 / 60 / 144; `test_materials.gd` 96 / 0; `test_hit_spark_config` / `_state`, `test_embers_config` / `_state`; `test_lantern_readback`, `test_kick_readback`, `test_anim_states`, `test_kick_edges`, `test_pins_a7` |
+| P-03 | Sound: one sound per event, the final hit plays hit then K.O. (§9) | **tested** | `test_runner.gd` `test_one_sound_per_event`, `test_final_hit_sounds_hit_then_ko` |
+| P-04 | Music: ducks −12 dB with a low-pass on pause, stops at K.O., restarts on rematch (§9) | **tested** | `test_runner.gd` `test_music_follows_the_round` |
+| P-05 | Mute M / N with an on-screen indicator; muting never changes the fight (§9) | **tested** (fight unchanged); **implemented** (indicator) | `test_runner.gd` `test_mute_never_changes_the_fight`; the indicator is drawn by `hud.gd`, with no check of its own |
+| P-06 | Whether hits, blocks and whiffs read and sound distinct (pillars "Every hit is felt", "Read the opponent") | **human decision pending** | Audio picks were made by measurement (TEST-REPORT A2); a headless run draws nothing and plays nothing |
+| S-01 | Settings persist across a restart: music mute, effects mute, difficulty (A10 brief, decision 3, Revision 3) | **tested**; human check given | `test_settings_store.gd` T1–T8, 40 / 0 at 30 / 60 / 144 / realtime; human check: settings kept across a relaunch ("对，和之前一样") |
+| S-02 | The save rules: missing, corrupt, newer-version and unwritable files (A10 brief "Save rules", A13) | **tested** | `test_settings_store.gd` T2–T6; mutation (a newer-version file allowed to be overwritten) fails T4 |
+| S-03 | Start menu (Start / Difficulty / Prop Room / Quit) and pause menu (Resume / Quit to Title / Quit), keyboard only, focus on Start, accessible names; Quit hidden on Web (§4 "menu screens", planned in version 1) | **tested**; human check given | `test_menu.gd` M1–M8, 26 / 0; human check: "没有问题" |
+| S-04 | 3D props in the game: the A3 prop room opened from the start menu, orbit camera, Esc back; view-only (§4 "not yet in the 2D game") | **tested**; human check given | `test_prop_room.gd` R1–R6, 18 / 0; `check_props3d.gd` 49 / 0. No 3D collision: A4 specified none (A10 brief R6-1) |
+| S-05 | Gamepad controls (§2, §7.2) | **implemented** | input map built in `godot/game/controls.gd` (joypad buttons and stick); no test presses a joypad event, and no gamepad was used in the human check |
+| S-06 | Web export, Compatibility renderer, GDScript only (A10 decisions 1-2) | **implemented** (preset, pack); **proposed** (a playable Web build) | `godot/export_presets.cfg`; `--export-pack` gives 173 files (`logs/a10r7_pack_listing.txt`); `--export-release` fails without templates (`logs/a10r7_export_release.log`). Claimed state: source-ready, not export-ready |
+| S-07 | Local 2-player versus (§2, §10) | **proposed** | the `Intent` controller design allows it (§10); no second `PlayerController` is in the game |
+| X-01 | Mode select (Ladder / Versus / Practice), best-of-3 rounds, Continue (§3, §7.5) | **proposed** | not built |
+| X-02 | Stages 0, 2, 3, 4: training yard, lantern bridge, bell tower, drum hall (§7.4) | **proposed** | not built; the makiwara model exists (A3) and is shown only in the prop room |
+| X-03 | Kuromori and Shirokaze (§5) | **proposed** | not built |
+| X-04 | Ki meter, Iron Fist, Guard Break, Counter, Lantern blessing, Taiko rhythm (§7.3) | **proposed** | not built |
+| X-05 | Story cards before each stage; the taiko ending (§6) | **proposed** | not built |
+| X-06 | Per-stage music, crowd murmur, lantern chime, the great taiko hit (§9) | **proposed** | not built |
+
+Totals: 37 features, each counted once by its first label. 24 are *tested* (on all or part of
+the feature), 4 are *implemented* (G-02, C-03, S-05, S-06), 7 are *proposed* (S-07, X-01 to
+X-06), and 2 are *human decision pending* only (A-05, P-06).
+
+### A.2 Human gates (prompt, "Design and approval boundaries")
+
+The prompt names four human gates: vision, systems, world, scope. Each gate record names the
+person, the date and the revision reviewed. This repository has no such record for the GDD.
+Zhaohui's design decisions are recorded in the briefs (A9 and A10, "— Zhaohui" sections), which
+are decisions, not GDD gate sign-offs. **All four gates: human decision pending.** No agent signs
+a gate.
+
+### A.3 The prompt's eighteen sections, against this GDD
+
+This GDD keeps the A4 course template (sections 1–10). It was not restructured, because the
+prompt says to preserve existing human edits. Where each of the eighteen sections lives:
+
+| Prompt section | Here |
+|---|---|
+| metadata | header block |
+| vision, pillars, core loop | §2 |
+| characters | §5 |
+| narrative, world | §6 (story and setting) |
+| mechanics, progression | §7.2, §7.3, §7.4 |
+| art direction | §8 |
+| sound and music | §9 |
+| technical | §10 |
+| features | §4 and A.1 above |
+| player-experience goals | §7.1 and §7.6 as written; no goal has an ID of its own |
+| systems | §10 (architecture) as written |
+| out of scope | **missing**; the nearest is the "Planned" rows, which are proposed, not out of scope |
+| risks | **missing** in the GDD; the briefs and TEST-REPORT "Honest limitations" hold them |
+| open questions | **missing**; the A10 brief's **[OPEN]** items stand in for them (F2, the `make_starter.sh` guard) |
+
+Writing the missing sections is design work, and the prompt leaves it to the human designer:
+**human decision pending**.
+
+**Art direction provenance**, which the prompt asks for. Images in §8 and elsewhere:
+
+| Image | Kind | Source, licence |
+|---|---|---|
+| `evidence/flow/04_hit.png`, `evidence/flow_contact.png`, `evidence/states_contact.png` | in-engine capture | the game; the art inside is generated (below) |
+| `godot/art/env/bg.png` | generated asset, used in the game | SDXL base 1.0 (CreativeML Open RAIL++-M), SOURCES.md |
+| fighter state images | generated assets, used in the game | SDXL + OpenPose ControlNet + IP-Adapter, SOURCES.md, ASSET-LOG.md |
+| `design/character/colorblock_sheet.png`, `design/character/silhouette.png` | mock-up (design input, drawn by `tools/`, not generated) | Claude Code's scripts, SOURCES.md |
+| `design/storyboard/*.png` | mock-up | `tools/make_storyboard.py`, SOURCES.md |
+| `evidence/props3d/prop_room_front.png` | in-engine capture | the A3 props, built in Blender through the Blender MCP; SOURCES.md, Assignment 3 |
+| Music and the four sound effects | generated assets | MusicGen medium (CC-BY-NC 4.0 weights), Stable Audio Open 1.0 (Stability AI Community License); non-commercial |
+
+### A.4 Where version 1 no longer matches the build
+
+These differences are reported here, not edited into §1–10 (prompt step 8). Which text is right
+for the GDD is Zhaohui's decision.
+
+| Version 1 says | The build now | Since |
+|---|---|---|
+| §7.2: kick startup 7, active 5, recovery 16 (28 frames) | frames 0–7 startup, 8–12 active, 13–27 recovery: 8 / 5 / 15, also 28 frames in total | A7 brief (from the code) |
+| §7.2: the CPU blocks 55 %, kicks 50 %, has a 40-frame cooldown, decides every 10 frames (`CpuController`) | `CpuFsm`. At the default level, normal: block 45 %, kick 55 %, cooldown 12, decision 10 (easy and hard in A-03) | A9 (FSM), A10 Revisions 2-3 (levels) |
+| §7.4: difficulty from constants in `cpu_controller.gd` | three levels in `cpu_fsm.gd`, chosen on the start menu and saved | A10 |
+| §3, §7.5: Enter starts from the title; Esc quits from the result | a start menu with keyboard focus; on Web, Esc on the result returns to the title (no quit in a browser) | A10 |
+| §4: menu screens planned | start and pause menus built (S-03) | A10 |
+| §4, §8: 3D props not yet in the 2D game | in the game through the Prop Room entry, view-only (S-04) | A10 |
+| §4: effects drawn in code | A6 particle sparks and embers, A5 hurt flash shader, A7 clips (P-02) | A5–A7 |
+| §2, §10: target Windows PC | A10 target Web (Compatibility); source-ready, not export-ready (S-06). Desktop runs as before | A10 |
+| §10: architecture lists `CpuController` and the test command `godot --headless --path godot --script res://tests/test_runner.gd` | P2 runs on `CpuFsm`; checks run through `scripts/run-test.sh` (README) | A9 |
+| §10 "Known limits": the CPU was tuned by tests, not yet by playtesting | Zhaohui played all three levels in A10 (human check); the design values were never tuned to pass a test | A10 |
+
+### A.5 Scope
+
+The prompt's CORE > 40 % warning needs features tagged CORE, and this GDD has no CORE tags, so
+the ratio is not computed. Of the 37 features above, 7 are *proposed* only, all of them planned
+content for the full game (X-01 to X-06, S-07). Whether they stay in scope is Zhaohui's
+decision: **human decision pending**.

@@ -253,6 +253,61 @@ After the tryout, Zhaohui's answer, as given: "Adopt both". Marked the same way.
 - **E11** Exercise 1: why the AI starts in `IDLE`, what `IDLE` does, and how long it lasts.
 - **E12** Exercise 1: "decide first, then count down", with a table of `ticks_to_decision` per call.
 
+## Assignment 10: the finished game, tools and who did what
+
+**Assets:** none new. No generative model made anything for A10. The prop room shows the A3
+props (`godot/props3d/`) in the A4/A5 room, unchanged. The menus use the engine's default theme
+and font, and `prop_room.tscn`, the granite shader and its materials are unchanged.
+
+**Code reused inside this repository:** the A9 `CpuFsm` (extended with levels and
+`current_state`); `cost_ai_levels.gd` follows `cost_ai.gd`'s method; the A10 tests follow the A2
+/ A5 test pattern (`Input.parse_input_event`, a real physics loop). No outside code.
+
+**Course material used:**
+- *Zelda — Godot design partner for Walker* (`prompts/zelda-gdd.md` in the public Walker
+  repository, https://github.com/nikbearbrown/walker), pasted by Zhaohui on 2026-12-17. It was
+  used to label the GDD's features (GDD Appendix A). It is not copied into this repository; no
+  licence for it was checked.
+- The A10 handout's save-rule, menu and export requirements (brief "Proposals").
+
+**References consulted:** the Godot 4.7.2 engine itself (`ClassDB`, `--export-pack`,
+`--export-release` output). No outside tutorial or code.
+
+**Tools:**
+- Godot 4.7.2 stable (Compatibility, console build for every headless check). The editor was
+  not used; windowed runs only for Zhaohui's human checks.
+- Claude Code 2.1.311 (Opus 5.5) in the desktop app, one interactive session across runs 1–8b
+  (no `claude -p` run).
+- `scripts/run-test.sh`, the A9 wrapper, unchanged.
+- No export templates (Zhaohui's decision 2).
+- Every A10 commit was made from that session; no other agent tool was used.
+
+**Who did what in A10:**
+- **Zhaohui Li:**
+  - The decisions and predictions in the brief (export target Web, source-ready claim, the
+    persisted data, save rules, Start menu, integrating the props, delivering difficulty, the
+    pitch-ledger and the test/export predictions), in English and Chinese (translated by Claude
+    Code, originals kept).
+  - Answered open items A1–A7, A10–A12 (Revisions 2-3): not downloading templates, the three
+    predicted failure cases, the difficulty table and the low-health offsets, saving the level,
+    Quit hidden on Web, the prop room by a menu entry; chose "View + orbit camera" (Run 6 notes).
+  - Approved each run's plan and each commit.
+  - The A10 human checks: the full flow, the menus, the prop room, the three levels ("这些都没有
+    问题，hard版明显难"), and settings kept across a relaunch ("对，和之前一样").
+  - Pasted the Zelda prompt for the GDD step.
+  - Still to do: the FRICTIONAL entries for the changed ledger items, the five capacities, the
+    answer to F2, confirming the MIT licence, the two films, and the tag `a10`.
+- **Claude Code (Opus 5.5):**
+  - The brief's project facts, proposals, review notes A1–A14, fact corrections F1–F2, run notes;
+    CLAUDE.md and HANDOFF.md.
+  - Code: `current_state` and the levels in `cpu_fsm.gd`; `settings_store.gd`; `menu.gd`;
+    `prop_view.gd`; the `main.gd`, `hud.gd` and `main.tscn` changes; `export_presets.cfg`.
+  - Tests: `test_fsm_current_state.gd`, `audit_pause_fsm.gd`, `test_ai_difficulty.gd`,
+    `test_settings_store.gd`, `test_menu.gd`, `test_prop_room.gd`, `cost_ai_levels.gd`; the
+    `test_pins_a9.gd` re-pin (brief A12); the three mutant runs.
+  - The exports, the clean clone, PERFORMANCE.md, the A10 sections of TEST-REPORT, README and
+    these notes, and GDD Appendix A (feature status). The GDD's sections 1–10 are unchanged.
+
 ## References consulted (not copied)
 
 - GDQuest, godot-4-hitbox-hurtbox demo: https://github.com/gdquest-demos/godot-4-hitbox-hurtbox
@@ -299,6 +354,7 @@ See [ASSET-LOG.md](ASSET-LOG.md) and `asset_log.csv`: one row per generation, in
 | Film tools (`youtube/*/tools/`) | 0 % | about 100 % |
 | Blender Python, A3 (`tools/blender/`) | 0 % | 100 % (run through the MCP; the required hand edit in Blender is to be done by Zhaohui with the mouse, not in code) |
 | Shaders, A5 (`godot/shaders/*.gdshader`, three files, 46 lines) | **100 %** | 0 % (explained the parts and checked the files; edited none) |
+| A10 code and tests (`godot/game/`, `godot/fighter/cpu_fsm.gd`, `godot/tests/`) | 0 % | 100 %, to Zhaohui's decisions; human-checked in play by Zhaohui |
 
 Zhaohui's contribution is the specification, the decisions and the verification, not lines of
 code. This is the course's intended division of work. A5 is the exception the course requires: the

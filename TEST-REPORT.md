@@ -1236,19 +1236,40 @@ under the scratch `APPDATA` printed the warning and was left unchanged
 - **Claimed state: source-ready, not export-ready.** The project imports, every check passes in a
   clean clone, and the pack builds. No playable Web build exists.
 
-## HUMAN CHECK — TO DO (Zhaohui)
+## HUMAN CHECK (Zhaohui, 2026-12-17, source `77aaa8a`)
 
-The headless runs cannot see the screen, hear the sound or press keys in a window. These are
-Zhaohui's, in Zhaohui's words, with the build or commit named:
+The game was opened in a window by Claude Code, at Zhaohui's request ("你把游戏打开"), with
+Godot 4.7.2 (Compatibility, Intel UHD Graphics) and the real save folder, not the scratch
+`APPDATA`. The checklist Claude Code gave Zhaohui:
 
-- [ ] **Full playtest**, keyboard only: start menu → Difficulty (each level) → Start → a full
-  match → rematch → pause (Esc) → Resume → Quit to Title → Prop Room (orbit, Esc) → Quit.
-  Verdict:
-- [ ] **Settings survive a restart:** press M, N and pick a level, quit, launch again. Are the
-  mutes and level kept? Verdict:
-- [ ] **The menus' look** (position, font 12, focus highlight) and the **prop room's look**
-  (lighting, granite, orbit). Verdict:
-- [ ] **Does the CPU feel different** at easy, normal and hard? Verdict:
+- the full flow: start menu → Difficulty → Start → a full match → rematch → Esc pause → Resume
+  → Quit to Title → Prop Room (A/D orbit, Esc back) → Quit;
+- press M and N, pick a level, quit, relaunch: are they kept?;
+- do the menus and the prop room look right?;
+- do easy, normal and hard feel different?
+
+**Zhaohui's verdict, as given:** "这些都没有问题，hard版明显难"
+("none of these had a problem; hard is clearly harder").
+
+Claude Code's notes:
+
+- **The verdict covers the whole checklist at once.** It is one sentence, not a separate answer
+  for each check.
+- **The first window.** When the verdict arrived, the window Claude Code opened was still
+  running, and the save file held the defaults (written 19:38:37). So the relaunch was checked
+  again, separately, below.
+
+**Settings survive a restart (relaunch check, same day).**
+
+1. Launch 1 (`logs/a10_human_play_restart1.log`). Zhaohui pressed M, set the level to hard and
+   chose Quit; the game exited with code 0. The save file then held
+   `{"version": 1, "music_muted": true, "effects_muted": false, "difficulty": "hard"}`, written
+   19:41:24 (`logs/a10_human_restart_settings_after_launch1.json`).
+2. Launch 2 (`logs/a10_human_play_restart2.log`). Claude Code asked whether the title had no music
+   and the Difficulty button read hard.
+
+**Zhaohui, as given:** "对，和之前一样" ("yes, the same as before"). Claude Code reads this as both
+kept: music muted and level hard.
 
 ## What the agent got wrong (A10)
 
