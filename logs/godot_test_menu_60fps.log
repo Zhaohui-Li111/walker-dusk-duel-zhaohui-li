@@ -1,7 +1,7 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 A10 menu: Godot 4.7.2-stable (official); headless, nothing is drawn
-    HARNESS: main.use_settings(C:/Users/ROCKEF~1/AppData/Local/Temp/a10_menu_test_28400/settings.json)
+    HARNESS: main.use_settings(C:/Users/ROCKEF~1/AppData/Local/Temp/a10_menu_test_28324/settings.json)
 
 == M1 focus on start ==
 PASS [M1] Start has the focus when the scene starts (Start)

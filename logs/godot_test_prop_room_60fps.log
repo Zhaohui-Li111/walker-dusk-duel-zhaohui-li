@@ -41,7 +41,3 @@ PASS [R5] start menu shown, Prop Room focused (PropRoom)
     INPUT: Enter
 PASS [R6] the round starts and the CPU reads (fight)
 18 checks, 0 failed
-WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 2 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

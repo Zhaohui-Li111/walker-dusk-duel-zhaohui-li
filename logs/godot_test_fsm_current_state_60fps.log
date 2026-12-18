@@ -17,7 +17,3 @@ PASS [S1] current_state equals the state on all 600 reads (0 mismatches)
 PASS [S1] every value is one of the five states; seen: ["IDLE", "APPROACH", "KICK", "RETREAT", "BLOCK"]
 PASS [S3] current_state's setter assigns nothing
 5 checks, 0 failed
-WARNING: 28 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 8 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

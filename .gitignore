@@ -45,3 +45,6 @@ youtube/*/_qc/clips/
 
 # Blender save backups
 *.blend1
+
+# A10: Web export output (export_presets.cfg writes to ../build/)
+build/

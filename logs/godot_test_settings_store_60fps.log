@@ -1,6 +1,6 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-A10 settings: Godot 4.7.2-stable (official); scratch folder C:/Users/ROCKEF~1/AppData/Local/Temp/a10_settings_test_25020
+A10 settings: Godot 4.7.2-stable (official); scratch folder C:/Users/ROCKEF~1/AppData/Local/Temp/a10_settings_test_13500
     real user://settings.json is D:/courses/7270/scratch-home/Godot/app_userdata/walker-dusk-duel/settings.json (absent)
 ERROR: Index p_bus = -1 is out of bounds (buses.size() = 1).
    at: set_bus_mute (servers/audio/audio_server.cpp:1077)
