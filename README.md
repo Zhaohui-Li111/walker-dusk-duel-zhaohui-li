@@ -543,8 +543,8 @@ Each log goes to `logs/<project>_<test>_<mode>.log`.
 
 ### Pitch ledger (the A8 "will exist" list)
 
-The predictions are Zhaohui's (brief decision 8, Revision 2). The results below are Claude Code's
-reading of the evidence, for Zhaohui to confirm.
+The predictions are Zhaohui's (brief decision 8, Revision 2). The results below were drafted by
+Claude Code from the evidence and confirmed by Zhaohui (brief Revision 4).
 
 | # | Item | Predicted | Result | Evidence |
 |---|---|---|---|---|
@@ -560,14 +560,15 @@ reading of the evidence, for Zhaohui to confirm.
 - `test_ai_chatter.gd` C3 still fails (A9 N32, accepted).
 - One slow `read()` (254–1585 µs) every few processes; cause unknown.
 - `teach/tools/make_starter.sh` fails its same-file guard by design, because the game's FSM has
-  moved past A9 (brief F2, **[OPEN]**).
+  moved past A9 (brief F2). It was kept as a known limitation by Zhaohui's decision (brief
+  Revision 4); `teach/` stays at A9 and its checks pass.
 - The fairness and fun of the CPU are not settled (GDD A-05). The human check covered the flow,
   the settings, the looks and the levels.
 
 ### Licence
 
-Code, scenes and notebooks: MIT, [LICENSE](LICENSE) (copyright Zhaohui Li). The MIT choice was
-made by Claude Code; Zhaohui still has to confirm it (SOURCES.md, "Licences"). The project was
+Code, scenes and notebooks: MIT, [LICENSE](LICENSE) (copyright Zhaohui Li). Claude Code proposed
+MIT, and Zhaohui confirmed it (brief Revision 4). The project was
 started from an empty Godot project, with no code from `walker-jumpman` or a template.
 Generated assets keep their models' terms (SOURCES.md). The music (MusicGen, CC-BY-NC 4.0) and
 sound effects (Stable Audio Open, Stability AI Community License) are non-commercial, so the

@@ -73,11 +73,10 @@ no effect on results. `ERROR: CpuFsm: illegal state 99; back to IDLE` in `test_a
 ## What the next run may rely on
 
 - Every document the handout lists now has an A10 part. FRICTIONAL.md has Zhaohui's accounts of
-  the changed ledger items and the five capacities (uncommitted after run 8b).
+  the changed ledger items and the five capacities (`9bed2b9`).
+- Settled by Zhaohui (brief Revision 4): the F2 guard is kept as a known limitation, the MIT
+  licence is confirmed, and the pitch-ledger results are confirmed.
 - **Open for Zhaohui:**
-  - F2: keep the `make_starter.sh` guard as a known limitation, or compare it against `a9`;
-  - confirm the MIT licence (SOURCES.md, "Licences");
-  - confirm the pitch-ledger results in README;
   - the GDD's missing sections and human gates (GDD A.2, A.3, A.5).
 - **Next:**
   - the two films (godot-walkthrough, godot-gdd);

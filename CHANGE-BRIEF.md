@@ -330,3 +330,16 @@ Zhaohui's choice in chat, as given: "View + orbit camera", between "View + orbit
 10. Godot 的 user://test_runs/ 目录
 11. 两个结果都需要验证
 12. 启动并检查
+
+## Revision 4 · 2026-12-17 · F2, the licence and the pitch ledger — Zhaohui
+
+Zhaohui's answers in chat, as given: "保留  确认  确认". They answer, in order, three questions
+Claude Code asked:
+
+- **F2: "保留" (keep).** The `teach/tools/make_starter.sh` same-file guard is left as it is. It
+  fails by design because the game's FSM has moved past A9, and it is recorded as a known
+  limitation. `teach/` stays at A9 and its checks still pass. No file changes.
+- **Licence: "确认" (confirm).** MIT for the repository's own code, scenes and notebooks
+  (`LICENSE`, copyright Zhaohui Li), as Claude Code proposed.
+- **Pitch ledger: "确认" (confirm).** The results in README ("Pitch ledger") stand: items 2 and 4
+  delivered; items 1, 3 and 5 changed.

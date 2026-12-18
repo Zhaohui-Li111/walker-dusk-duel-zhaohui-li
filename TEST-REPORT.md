@@ -1295,6 +1295,7 @@ kept: music muted and level hard.
 - **Intermittent slow `read()`.** Once per few processes, a single call takes 250–1600 µs (run 2
   of 8a: 254 µs; run 3: 806 µs; A9 R7: 1585 µs); the cause is unknown (PERFORMANCE.md).
 - **`teach/tools/make_starter.sh`** now fails its same-file guard by design, because the game's FSM
-  has moved past A9 (brief F2, **[OPEN]** for Zhaohui).
+  has moved past A9 (brief F2). It was kept as a known limitation by Zhaohui's decision (brief
+  Revision 4).
 - **The real save folder** is protected only by the `APPDATA` backstop and by the empty test path.
   A test run without the backstop still lets Godot write its own logs there.

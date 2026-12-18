@@ -304,8 +304,9 @@ and font, and `prop_room.tscn`, the granite shader and its materials are unchang
       after approval (`fa53395` to `1f56775`).
     - **IJ:** hard is clearly harder, judged in play (A10 human check).
     - **EI:** the semester's layers in one game (`main.tscn`; the props joined in `2d55115`).
-  - Still to do: the answer to F2, confirming the MIT licence and the ledger results, the two
-    films, and the tag `a10`.
+  - Kept the `make_starter.sh` guard as a known limitation (F2), and confirmed the MIT licence and
+    the pitch-ledger results (brief Revision 4).
+  - Still to do: the two films and the tag `a10`.
 - **Claude Code (Opus 5.5):**
   - The brief's project facts, proposals, review notes A1–A14, fact corrections F1–F2, run notes;
     CLAUDE.md and HANDOFF.md.
@@ -377,8 +378,8 @@ three shaders are Zhaohui's own lines.
 
 ## Licences of this repository's own files
 
-- **Code and notebooks:** MIT. This licence was chosen by Claude for the submission; Zhaohui
-  should confirm it or change it. It covers `godot/` scripts and scenes, `tools/`, `notebooks/`
+- **Code and notebooks:** MIT. Claude proposed this licence for the submission, and Zhaohui
+  confirmed it (A10, CHANGE-BRIEF Revision 4). It covers `godot/` scripts and scenes, `tools/`, `notebooks/`
   and the film tools.
 - **Generated assets:** they keep the terms of the models that made them (table above). Music and
   sound effects are non-commercial or limited.
