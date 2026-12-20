@@ -12,7 +12,7 @@
 - **GitHub repository URL:** https://github.com/Zhaohui-Li111/walker-dusk-duel-zhaohui-li
 - **Tag a10 commit SHA:** tag `a10`. The SHA the tag points at goes in the Canvas note (a file cannot
   contain its own commit hash). The commits after `40a5b28` add only documents and logs
-  (this file, the renamed A9 note, TEST-REPORT.md and the clean-clone logs; nothing in `godot/`,
+  (this file, the renamed A9 note, TEST-REPORT.md, HANDOFF.md and the clean-clone logs; nothing in `godot/`,
   `teach/` or `scripts/`); a clean clone of `40a5b28`
   reproduced every check (`logs/a10_tag_clone/summary.txt`), and so did a clean clone of the
   commit that added them (`logs/a10_final_clone/`).
