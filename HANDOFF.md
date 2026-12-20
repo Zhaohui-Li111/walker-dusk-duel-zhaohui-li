@@ -78,11 +78,12 @@ no effect on results. `ERROR: CpuFsm: illegal state 99; back to IDLE` in `test_a
   licence is confirmed, and the pitch-ledger results are confirmed.
 - **Open for Zhaohui:**
   - the GDD's missing sections and human gates (GDD A.2, A.3, A.5).
+- **Films (2026-12-19):** both made, checked and watched by Zhaohui ("Both watched"); links,
+  file names and SHA-256s in README ("A10 films"). Their sources are under `youtube/` (big media
+  ignored).
 - **Next:**
-  - the two films (godot-walkthrough, godot-gdd);
   - tag `a10` and a clean clone of the tag;
-  - SUBMISSION.md;
-  - the README film lines.
+  - SUBMISSION.md and the source ZIP.
 
 ## Unverified
 

@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 31.0.101.4502 - Compatibility - Using Device: Intel - Intel(R) UHD Graphics
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'tru'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] load_settings (res://game/settings_store.gd:44)
+       [1] use_settings (res://game/main.gd:113)
+       [2] _settings_for_game (res://game/main.gd:107)
+WARNING: SettingsStore: settings file is not a JSON object; using defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _warn (res://game/settings_store.gd:99)
+       [1] _fail (res://game/settings_store.gd:93)
+       [2] load_settings (res://game/settings_store.gd:46)
+       [3] use_settings (res://game/main.gd:113)
+       [4] _settings_for_game (res://game/main.gd:107)
+{"current_scene":"res://game/main.tscn","event":"start","godot":"4.7.2-stable (official)","physics_frame":1,"proc_frame":0,"run":"P","t":0.017,"tick":1,"user_dir":"D:/tmp/a10-film1-appdata/probe2w/Godot/app_userdata/walker-dusk-duel","viewport":"(640.0, 360.0)","window":"(640, 360)"}
+{"event":"window_mode","minimized":false,"mode":0,"physics_frame":1,"proc_frame":0,"t":0.017,"tick":1}
+{"difficulty":"normal","event":"phase","phase":"title","physics_frame":2,"proc_frame":1,"round":0,"t":0.033,"tick":2}
+{"down":true,"event":"input","key":"Down","label":"Down","physics_frame":6,"proc_frame":5,"t":0.083,"tick":5}
+{"down":false,"event":"input","key":"Down","label":"","physics_frame":9,"proc_frame":8,"t":0.15,"tick":9}
+{"down":true,"event":"input","key":"Down","label":"Down","physics_frame":26,"proc_frame":25,"t":0.417,"tick":25}
+{"down":false,"event":"input","key":"Down","label":"","physics_frame":29,"proc_frame":28,"t":0.483,"tick":29}
+{"event":"window_mode","minimized":true,"mode":1,"physics_frame":31,"proc_frame":30,"t":0.517,"tick":31}
+{"down":true,"event":"input","key":"Down","label":"Down","physics_frame":46,"proc_frame":45,"t":0.75,"tick":45}
+{"down":false,"event":"input","key":"Down","label":"","physics_frame":49,"proc_frame":48,"t":0.817,"tick":49}
+{"down":true,"event":"input","key":"Down","label":"Down","physics_frame":66,"proc_frame":65,"t":1.083,"tick":65}
+{"down":false,"event":"input","key":"Down","label":"","physics_frame":69,"proc_frame":68,"t":1.15,"tick":69}
+{"down":true,"event":"input","key":"Down","label":"Down","physics_frame":86,"proc_frame":85,"t":1.417,"tick":85}
+{"down":false,"event":"input","key":"Down","label":"","physics_frame":89,"proc_frame":88,"t":1.483,"tick":89}
+{"event":"end","exit":0,"forced_draws":120,"physics_frame":151,"proc_frame":150,"t":2.5,"tick":150}
+--------------------------------------------------------------------------------
+Done recording movie at path: D:/courses/7270/walker-dusk-duel-zhaohui-li/youtube/claude-liam-walker-dusk-duel-zhaohui-li-a10-walkthrough/capture/probe2/probe2.avi
+29 frames at 60 FPS (movie length: 00:00:00:29), recorded in 00:01:15 (1% of real-time speed).
+CPU render time: 0.11 seconds (average: 3.78 ms/frame)
+GPU render time: 0.03 seconds (average: 1.08 ms/frame)
+Encoding time: 28.01 seconds (average: 965.78 ms/frame)
+--------------------------------------------------------------------------------
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

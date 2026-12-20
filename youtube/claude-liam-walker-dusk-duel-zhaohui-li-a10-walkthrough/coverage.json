@@ -1,0 +1,319 @@
+{
+ "schema_version": 1,
+ "game": {
+  "name": "walker-dusk-duel",
+  "build_id": "085c9e6898de2c496907028f76b83ac37c83a0518c5737e2a47429301f5e6854",
+  "build_id_method": "sha256 over '<relpath>\\0<sha256(file)>\\n' for git ls-tree -r --name-only <rev> godot, sorted",
+  "source_revision": "f08a0bf02ed50694c4173341f2f7a25ed2288efd"
+ },
+ "scope": "The film brief's nine required Film 1 items; not a claim that every implemented feature is shown.",
+ "captures": {
+  "run-a": {
+   "path": "capture/run-a.avi",
+   "sha256": "b059b9b978f2e0ea4b4296fd9ced4fb3996c0131788713e6a0f20a9a6bd6dbaa",
+   "build_id": "085c9e6898de2c496907028f76b83ac37c83a0518c5737e2a47429301f5e6854",
+   "method": "scripted-input",
+   "input_log": "capture/run-a-log.jsonl"
+  },
+  "run-b": {
+   "path": "capture/run-b.avi",
+   "sha256": "f26706306ba9489ac7153491a67d76e3299caacf613b3172d5041ef1c96f3ca7",
+   "build_id": "085c9e6898de2c496907028f76b83ac37c83a0518c5737e2a47429301f5e6854",
+   "method": "scripted-input",
+   "input_log": "capture/run-b-log.jsonl"
+  }
+ },
+ "features": [
+  {
+   "id": "1-launch-start-menu-keyboard-focus",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-a",
+     "beat_id": "B02",
+     "start_s": 0.017,
+     "action_s": 0.083,
+     "end_s": 2.917,
+     "observation": "Launch: DUSK DUEL title, start menu Start / Difficulty: Normal / Prop Room / Quit, keyboard focus on Start (driver check A2).",
+     "riff": "Focus is set when the scene starts, so the keyboard works at once."
+    }
+   ]
+  },
+  {
+   "id": "1-difficulty-cycles-by-keyboard",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-a",
+     "beat_id": "B03",
+     "start_s": 2.75,
+     "action_s": 3.667,
+     "end_s": 6.067,
+     "observation": "Down moves focus to Difficulty; Enter: Normal -> Hard; Enter: Hard -> Easy (checks A3).",
+     "riff": "The level is one button that cycles; each press saves."
+    },
+    {
+     "capture": "run-a",
+     "beat_id": "B13",
+     "start_s": 46.25,
+     "action_s": 49.117,
+     "end_s": 50.483,
+     "observation": "On the title after Quit to Title: Easy -> Normal -> Hard (checks A8).",
+     "riff": "Seen across the take: normal, hard, easy, normal, hard."
+    }
+   ]
+  },
+  {
+   "id": "2-core-loop-walk-punch-kick-block",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-a",
+     "beat_id": "B06",
+     "start_s": 15.9,
+     "action_s": 17.467,
+     "end_s": 21.917,
+     "observation": "Round 1 at easy: P1's opening punch whiffs at 177.5 px; P1 walks in, kicks, punches; P2's first kick is blocked by P1.",
+     "riff": "Scripted input; the whiff shows reach."
+    },
+    {
+     "capture": "run-a",
+     "beat_id": "B10",
+     "start_s": 25.317,
+     "action_s": 26.317,
+     "end_s": 32.4,
+     "observation": "Real-speed exchanges: hits, blocks, interrupted attacks, whiffs; P2's unblocked kicks hit P1.",
+     "riff": "The bot blocks every second kick, so both sides land hits."
+    }
+   ]
+  },
+  {
+   "id": "3-earlier-layers-in-context",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-a",
+     "beat_id": "B07",
+     "start_s": 18.183,
+     "action_s": 18.95,
+     "end_s": 19.617,
+     "observation": "1/4 replay, cropped: P2 kick blocked; P1 kick hit with hitstop, the A5 hurt flash on Aotake, an A6 spark burst, the A7 kick arc; A7 lantern flame and A6 embers behind; A2 generated art throughout. The A2 sound is heard unnarrated in B11 (same take).",
+     "riff": "Every earlier layer, reacting to the same game signals."
+    }
+   ]
+  },
+  {
+   "id": "4-cpu-fsm-with-debug-view-easy",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-a",
+     "beat_id": "B08",
+     "start_s": 19.45,
+     "action_s": 19.7,
+     "end_s": 20.45,
+     "observation": "1/4 replay, cropped: F2 debug text above Aotake: state + rule, 'next' counting down from 13, 'cd' (easy: decision every 14 ticks, cooldown 18).",
+     "riff": "The machine shows what it decided and why; easy's numbers."
+    }
+   ]
+  },
+  {
+   "id": "4-level-difference-hard",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-b",
+     "beat_id": "B16",
+     "start_s": 3.5,
+     "action_s": 5.833,
+     "end_s": 24.583,
+     "observation": "Run B at hard, same scripted P1: decisions every 7 ticks, cooldown 8; P1 loses (0 vs 50); at easy the same script won (44 vs 0).",
+     "riff": "One round each: the levels differ; fairness not shown."
+    }
+   ]
+  },
+  {
+   "id": "5-corrupt-save-recovery",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-a",
+     "beat_id": "B02",
+     "start_s": 0.017,
+     "action_s": 0.083,
+     "end_s": 2.917,
+     "observation": "A truncated settings.json planted in the scratch user:// before launch: the HUD warns 'settings file is not a JSON object; using defaults'; defaults used; the file left alone (check A1).",
+     "riff": "The game keeps playing; the bad file is not overwritten by loading."
+    },
+    {
+     "capture": "run-a",
+     "beat_id": "B03",
+     "start_s": 2.75,
+     "action_s": 3.667,
+     "end_s": 6.067,
+     "observation": "First Difficulty press writes a valid version-1 file; the warning disappears (check A3).",
+     "riff": "Recovery happens on the player's own change."
+    }
+   ]
+  },
+  {
+   "id": "5-failure-loss-and-rematch",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-b",
+     "beat_id": "B16",
+     "start_s": 4.667,
+     "action_s": 22.067,
+     "end_s": 24.583,
+     "observation": "P1 is knocked out at hard: K.O., AOTAKE WINS (P1 0, P2 50).",
+     "riff": "A genuine loss from the normal input path."
+    },
+    {
+     "capture": "run-b",
+     "beat_id": "B18",
+     "start_s": 24.583,
+     "action_s": 26.4,
+     "end_s": 34.217,
+     "observation": "Enter: rematch at hard, both at full health, the fight runs again (check B4); Esc, pause menu Quit.",
+     "riff": "Recovery from failure is one key."
+    }
+   ]
+  },
+  {
+   "id": "6-pause-menu-resume",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-a",
+     "beat_id": "B09",
+     "start_s": 21.617,
+     "action_s": 21.95,
+     "end_s": 25.317,
+     "observation": "Esc: PAUSED, pause menu Resume / Quit to Title / Quit, Resume focused; 150 ticks with no CPU read, no health change; Enter: resumed (driver PAUSE checks).",
+     "riff": "Pause stops the step before either controller is read."
+    },
+    {
+     "capture": "run-a",
+     "beat_id": "B13",
+     "start_s": 43.733,
+     "action_s": 44.25,
+     "end_s": 46.75,
+     "observation": "Esc in the round call; Down; Enter on Quit to Title: back to the title (checks A7).",
+     "riff": "The pause menu's second exit."
+    }
+   ]
+  },
+  {
+   "id": "7-prop-room-view-only",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-a",
+     "beat_id": "B05",
+     "start_s": 6.067,
+     "action_s": 7.817,
+     "end_s": 14.067,
+     "observation": "Prop Room from the start menu: A3 props in the granite room; D held 180 ticks orbits 179 degrees, A held back; Esc returns to the title (checks A4).",
+     "riff": "View-only by design: A4 specified no 3D collision (brief R6-1)."
+    }
+   ]
+  },
+  {
+   "id": "8-completion-win-result",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-a",
+     "beat_id": "B12",
+     "start_s": 41.75,
+     "action_s": 41.917,
+     "end_s": 42.733,
+     "observation": "Result screen after the K.O.: AKAKEN WINS, 'Enter: rematch  Esc: quit'; P1 44 HP, P2 0 (check A6).",
+     "riff": "A round played to its end with a winner."
+    }
+   ]
+  },
+  {
+   "id": "9-settings-survive-restart",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "run-a",
+     "beat_id": "B13",
+     "start_s": 49.117,
+     "action_s": 50.483,
+     "end_s": 54.233,
+     "observation": "Run A: level hard, M (music off shown on the title), then Quit: the game closes itself (exit 0).",
+     "riff": "Each change is saved when made."
+    },
+    {
+     "capture": "run-b",
+     "beat_id": "B15",
+     "start_s": 0.017,
+     "action_s": 0.083,
+     "end_s": 3.583,
+     "observation": "Run B, a fresh process on the same scratch user://: the title shows 'music off (M)' and 'Difficulty: Hard', no warning (checks B1).",
+     "riff": "The saved file is read before anything changes."
+    }
+   ]
+  },
+  {
+   "id": "web-build-playable",
+   "status": "planned",
+   "evidence": [],
+   "reason": "No Web build: export templates not installed by Zhaohui's decision (brief A1); claimed state source-ready, not export-ready (README A10, GDD S-06)."
+  },
+  {
+   "id": "local-2-player-versus",
+   "status": "planned",
+   "evidence": [],
+   "reason": "GDD S-07: proposed, not built."
+  },
+  {
+   "id": "modes-best-of-3-continue",
+   "status": "planned",
+   "evidence": [],
+   "reason": "GDD X-01: proposed, not built."
+  },
+  {
+   "id": "stages-0-2-3-4",
+   "status": "planned",
+   "evidence": [],
+   "reason": "GDD X-02: proposed, not built."
+  },
+  {
+   "id": "kuromori-shirokaze",
+   "status": "planned",
+   "evidence": [],
+   "reason": "GDD X-03: proposed, not built."
+  },
+  {
+   "id": "ki-meter-specials",
+   "status": "planned",
+   "evidence": [],
+   "reason": "GDD X-04: proposed, not built."
+  },
+  {
+   "id": "story-cards-taiko-ending",
+   "status": "planned",
+   "evidence": [],
+   "reason": "GDD X-05: proposed, not built."
+  },
+  {
+   "id": "per-stage-music-ambience",
+   "status": "planned",
+   "evidence": [],
+   "reason": "GDD X-06: proposed, not built."
+  }
+ ],
+ "not_shown_in_play": [
+  "jump and crouch (GDD C-02, C-03): implemented, not pressed by the script",
+  "N (effects mute): implemented; only M is pressed in the takes",
+  "F1 collision boxes, F9 vsync toggle: implemented debug keys, not pressed",
+  "gamepad controls (GDD S-05): implemented in controls.gd; keyboard only here",
+  "double K.O. message (GDD G-02): implemented, not reached",
+  "newer-version and unwritable save files (S-02): tested headless (test_settings_store T4-T6), not filmed",
+  "Esc on the result screen = quit (Windows): implemented, not pressed"
+ ]
+}

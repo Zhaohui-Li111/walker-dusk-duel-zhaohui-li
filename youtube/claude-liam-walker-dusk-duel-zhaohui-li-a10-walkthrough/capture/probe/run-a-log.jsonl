@@ -1,0 +1,19 @@
+{"current_scene":"res://game/main.tscn","event":"start","godot":"4.7.2-stable (official)","physics_frame":1,"proc_frame":0,"run":"A","t":0.017,"tick":1,"user_dir":"D:/tmp/a10-film1-appdata/probe/Godot/app_userdata/walker-dusk-duel","viewport":"(640.0, 360.0)","window":"(1924, 1175)"}
+{"difficulty":"normal","event":"phase","phase":"title","physics_frame":2,"proc_frame":1,"round":0,"t":0.033,"tick":2}
+{"event":"check","id":"A1","msg":"main is the current scene and uses user://settings.json (user://settings.json)","pass":true,"physics_frame":6,"proc_frame":5,"t":0.083,"tick":5}
+{"event":"check","id":"A1","msg":"the corrupt file is read as corrupt (corrupt)","pass":true,"physics_frame":6,"proc_frame":5,"t":0.083,"tick":5}
+{"event":"check","id":"A1","msg":"the HUD shows the warning: 'settings file is not a JSON object; using defaults'","pass":true,"physics_frame":6,"proc_frame":5,"t":0.083,"tick":5}
+{"event":"check","id":"A1","msg":"defaults for the session: normal, music and effects on","pass":true,"physics_frame":6,"proc_frame":5,"t":0.083,"tick":5}
+{"event":"settings_file","notice":"settings file is not a JSON object; using defaults","path":"D:/tmp/a10-film1-appdata/probe/Godot/app_userdata/walker-dusk-duel/settings.json","physics_frame":6,"proc_frame":5,"status":"corrupt","t":0.083,"text":"{\"version\": 1, \"music_muted\": tru","tick":5,"why":"launch: corrupt file, left as it is"}
+{"event":"check","id":"A2","msg":"Start has the keyboard focus at launch (Start)","pass":true,"physics_frame":6,"proc_frame":5,"t":0.083,"tick":5}
+{"down":true,"event":"input","key":"Down","label":"Down: focus to Difficulty","physics_frame":176,"proc_frame":175,"t":2.917,"tick":175}
+{"down":false,"event":"input","key":"Down","label":"","physics_frame":179,"proc_frame":178,"t":2.983,"tick":179}
+{"event":"check","id":"A3","msg":"Down moves the focus to Difficulty (Difficulty)","pass":true,"physics_frame":221,"proc_frame":220,"t":3.667,"tick":220}
+{"down":true,"event":"input","key":"Enter","label":"Enter: Difficulty","physics_frame":221,"proc_frame":220,"t":3.667,"tick":220}
+{"down":false,"event":"input","key":"Enter","label":"","physics_frame":224,"proc_frame":223,"t":3.733,"tick":224}
+{"event":"check","id":"A3","msg":"Enter: normal -> hard (hard, 'Difficulty: Hard')","pass":true,"physics_frame":233,"proc_frame":232,"t":3.867,"tick":232}
+{"event":"settings_file","notice":"","path":"D:/tmp/a10-film1-appdata/probe/Godot/app_userdata/walker-dusk-duel/settings.json","physics_frame":233,"proc_frame":232,"status":"ok","t":3.867,"text":"{\n  \"difficulty\": \"hard\",\n  \"effects_muted\": false,\n  \"music_muted\": false,\n  \"version\": 1\n}\n","tick":232,"why":"after the first change: a valid file replaces the corrupt one"}
+{"event":"check","id":"A3","msg":"the file is now valid JSON, version 1, difficulty hard","pass":true,"physics_frame":233,"proc_frame":232,"t":3.867,"tick":232}
+{"event":"check","id":"A3","msg":"the warning is gone after a successful save ('')","pass":true,"physics_frame":233,"proc_frame":232,"t":3.867,"tick":232}
+{"down":true,"event":"input","key":"Enter","label":"Enter: Difficulty","physics_frame":293,"proc_frame":292,"t":4.867,"tick":292}
+{"down":false,"event":"input","key":"Enter","label":"","physics_frame":296,"proc_frame":295,"t":4.933,"tick":296}

@@ -1,0 +1,134 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 - Build 31.0.101.4502 - Compatibility - Using Device: Intel - Intel(R) UHD Graphics
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 60 FPS...
+{"current_scene":"res://game/main.tscn","event":"start","godot":"4.7.2-stable (official)","physics_frame":1,"proc_frame":0,"run":"B","t":0.017,"tick":1,"user_dir":"D:/tmp/a10-film1-appdata/take3/Godot/app_userdata/walker-dusk-duel","viewport":"(640.0, 360.0)","window":"(1924, 1175)"}
+{"difficulty":"hard","event":"phase","phase":"title","physics_frame":2,"proc_frame":1,"round":0,"t":0.033,"tick":2}
+{"event":"settings_file","notice":"","path":"D:/tmp/a10-film1-appdata/take3/Godot/app_userdata/walker-dusk-duel/settings.json","physics_frame":6,"proc_frame":5,"status":"ok","t":0.083,"text":"{\n  \"difficulty\": \"hard\",\n  \"effects_muted\": false,\n  \"music_muted\": true,\n  \"version\": 1\n}\n","tick":5,"why":"launch of a fresh process on the same user://"}
+{"event":"check","id":"B1","msg":"the saved file loads (ok)","pass":true,"physics_frame":6,"proc_frame":5,"t":0.083,"tick":5}
+{"event":"check","id":"B1","msg":"music muted, effects on, as saved","pass":true,"physics_frame":6,"proc_frame":5,"t":0.083,"tick":5}
+{"event":"check","id":"B1","msg":"the level is hard ('Difficulty: Hard')","pass":true,"physics_frame":6,"proc_frame":5,"t":0.083,"tick":5}
+{"event":"check","id":"B1","msg":"no warning ('')","pass":true,"physics_frame":6,"proc_frame":5,"t":0.083,"tick":5}
+{"event":"check","id":"B1","msg":"Start has the focus (Start)","pass":true,"physics_frame":6,"proc_frame":5,"t":0.083,"tick":5}
+{"down":true,"event":"input","key":"Enter","label":"Enter: Start","physics_frame":216,"proc_frame":215,"t":3.583,"tick":215}
+{"down":false,"event":"input","key":"Enter","label":"","physics_frame":219,"proc_frame":218,"t":3.65,"tick":219}
+{"event":"health","hp":100,"physics_frame":219,"proc_frame":219,"t":3.65,"tick":219,"who":"P1"}
+{"event":"health","hp":100,"physics_frame":219,"proc_frame":219,"t":3.65,"tick":219,"who":"P2"}
+{"difficulty":"hard","event":"round_started","physics_frame":219,"proc_frame":219,"round":1,"seed":7271,"t":3.65,"tick":219}
+{"event":"check","id":"B2","msg":"P2's CpuFsm is at hard (hard)","pass":true,"physics_frame":220,"proc_frame":219,"t":3.65,"tick":219}
+{"difficulty":"hard","event":"phase","phase":"intro","physics_frame":220,"proc_frame":219,"round":1,"t":3.667,"tick":220}
+{"down":true,"event":"input","key":"F2","label":"F2: AI debug view on","physics_frame":240,"proc_frame":239,"t":3.983,"tick":239}
+ai_debug: on
+{"down":false,"event":"input","key":"F2","label":"","physics_frame":243,"proc_frame":242,"t":4.05,"tick":243}
+{"event":"fight_start","gap":200.0,"level":"hard","physics_frame":280,"proc_frame":279,"t":4.65,"tick":279}
+{"difficulty":"hard","event":"phase","phase":"fight","physics_frame":280,"proc_frame":279,"round":1,"t":4.667,"tick":280}
+{"cd":0,"dist":200.0,"event":"decision","level":"hard","n":0,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":288,"proc_frame":287,"read":7,"reason":"3 far","state":"APPROACH","t":4.8,"tick":288}
+{"cd":0,"dist":189.5,"event":"decision","level":"hard","n":1,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":295,"proc_frame":294,"read":14,"reason":"3 far","state":"APPROACH","t":4.917,"tick":295}
+{"down":true,"event":"input","key":"J","label":"J: punch from far (opening whiff)","physics_frame":299,"proc_frame":298,"t":4.967,"tick":298}
+{"down":false,"event":"input","key":"J","label":"","physics_frame":301,"proc_frame":300,"t":5.017,"tick":301}
+{"cd":0,"dist":179.0,"event":"decision","level":"hard","n":2,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":302,"proc_frame":301,"read":21,"reason":"3 far","state":"APPROACH","t":5.033,"tick":302}
+{"cd":0,"dist":168.5,"event":"decision","level":"hard","n":3,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":309,"proc_frame":308,"read":28,"reason":"3 far","state":"APPROACH","t":5.15,"tick":309}
+{"by":"P1","event":"attack","gap":167.0,"kind":"punch","p1_hp":100,"p1_state":"punch","p2_hp":100,"p2_state":"walk","physics_frame":309,"proc_frame":308,"result":"whiff","t":5.15,"tick":309}
+{"cd":0,"dist":158.0,"event":"decision","level":"hard","n":4,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":316,"proc_frame":315,"read":35,"reason":"3 far","state":"APPROACH","t":5.267,"tick":316}
+{"cd":0,"dist":147.5,"event":"decision","level":"hard","n":5,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":323,"proc_frame":322,"read":42,"reason":"3 middle","state":"APPROACH","t":5.383,"tick":323}
+{"cd":0,"dist":137.0,"event":"decision","level":"hard","n":6,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":330,"proc_frame":329,"read":49,"reason":"3 middle","state":"APPROACH","t":5.5,"tick":330}
+{"cd":0,"dist":126.5,"event":"decision","level":"hard","n":7,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":337,"proc_frame":336,"read":56,"reason":"3 middle","state":"APPROACH","t":5.617,"tick":337}
+{"attack_gap":60,"block_every":2,"blocks":true,"event":"bot","on":true,"physics_frame":339,"proc_frame":338,"t":5.633,"tick":338}
+{"down":true,"event":"input","key":"D","label":"bot","physics_frame":339,"proc_frame":338,"t":5.65,"tick":339}
+{"cd":0,"dist":110.0,"event":"decision","level":"hard","n":8,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":344,"proc_frame":343,"read":63,"reason":"3 middle","state":"APPROACH","t":5.733,"tick":344}
+{"bot_blocks_it":true,"event":"p2_attack_started","kind":"kick","n":1,"physics_frame":350,"proc_frame":349,"t":5.833,"tick":350}
+{"cd":8,"dist":89.0,"event":"decision","level":"hard","n":9,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":351,"proc_frame":350,"read":70,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":5.85,"tick":351}
+{"down":false,"event":"input","key":"D","label":"","physics_frame":351,"proc_frame":350,"t":5.85,"tick":351}
+{"down":true,"event":"input","key":"L","label":"bot","physics_frame":351,"proc_frame":350,"t":5.85,"tick":351}
+{"cd":1,"dist":87.5,"event":"decision","level":"hard","n":10,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":358,"proc_frame":357,"read":77,"reason":"3 buffer, keep moving","state":"APPROACH","t":5.967,"tick":358}
+{"by":"P2","event":"attack","gap":87.5,"kind":"kick","p1_hp":100,"p1_state":"block","p2_hp":100,"p2_state":"kick","physics_frame":363,"proc_frame":362,"result":"whiff","t":6.05,"tick":363}
+{"down":false,"event":"input","key":"L","label":"","physics_frame":364,"proc_frame":363,"t":6.067,"tick":364}
+{"cd":0,"dist":87.5,"event":"decision","level":"hard","n":11,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":365,"proc_frame":364,"read":84,"reason":"3 buffer, keep moving","state":"APPROACH","t":6.083,"tick":365}
+{"down":true,"event":"input","key":"D","label":"bot","physics_frame":366,"proc_frame":365,"t":6.1,"tick":366}
+{"cd":8,"dist":80.0,"event":"decision","level":"hard","n":12,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":372,"proc_frame":371,"read":91,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":6.2,"tick":372}
+{"cd":1,"dist":69.5,"event":"decision","level":"hard","n":13,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":379,"proc_frame":378,"read":98,"reason":"3 buffer, keep moving","state":"APPROACH","t":6.317,"tick":379}
+{"down":false,"event":"input","key":"D","label":"","physics_frame":384,"proc_frame":383,"t":6.4,"tick":384}
+{"down":true,"event":"input","key":"K","label":"bot kick","physics_frame":384,"proc_frame":383,"t":6.4,"tick":384}
+{"cd":0,"dist":51.5,"event":"decision","level":"hard","n":14,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":386,"proc_frame":385,"read":105,"reason":"3 buffer, keep moving","state":"APPROACH","t":6.433,"tick":386}
+{"down":false,"event":"input","key":"K","label":"","physics_frame":387,"proc_frame":386,"t":6.45,"tick":387}
+{"cd":0,"dist":41.0,"event":"decision","level":"hard","n":15,"next":19,"p1_hp":100,"p2_hp":100,"physics_frame":393,"proc_frame":392,"read":112,"reason":"1 opponent attacking","state":"BLOCK","t":6.55,"tick":393}
+{"by":"P1","event":"attack","gap":41.0,"kind":"kick","p1_hp":100,"p1_state":"kick","p2_hp":100,"p2_state":"block","physics_frame":393,"proc_frame":392,"result":"blocked","t":6.55,"tick":393}
+{"cd":0,"dist":46.3,"event":"decision","level":"hard","n":16,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":413,"proc_frame":412,"read":132,"reason":"3 buffer, keep moving","state":"APPROACH","t":6.883,"tick":413}
+{"bot_blocks_it":false,"event":"p2_attack_started","kind":"kick","n":2,"physics_frame":419,"proc_frame":418,"t":6.983,"tick":419}
+{"cd":8,"dist":35.8,"event":"decision","level":"hard","n":17,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":420,"proc_frame":419,"read":139,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":7.0,"tick":420}
+{"cd":1,"dist":35.8,"event":"decision","level":"hard","n":18,"next":6,"p1_hp":100,"p2_hp":100,"physics_frame":427,"proc_frame":426,"read":146,"reason":"3 buffer, keep moving","state":"APPROACH","t":7.117,"tick":427}
+{"event":"health","hp":86,"physics_frame":427,"proc_frame":426,"t":7.117,"tick":427,"who":"P1"}
+{"by":"P2","event":"attack","gap":35.8,"kind":"kick","p1_hp":86,"p1_state":"hurt","p2_hp":100,"p2_state":"kick","physics_frame":427,"proc_frame":426,"result":"hit","t":7.117,"tick":427}
+{"cd":8,"dist":42.9,"event":"decision","level":"hard","n":19,"next":6,"p1_hp":86,"p2_hp":100,"physics_frame":438,"proc_frame":437,"read":153,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":7.3,"tick":438}
+{"cd":1,"dist":45.8,"event":"decision","level":"hard","n":20,"next":6,"p1_hp":86,"p2_hp":100,"physics_frame":445,"proc_frame":444,"read":160,"reason":"3 buffer, keep moving","state":"APPROACH","t":7.417,"tick":445}
+{"down":true,"event":"input","key":"J","label":"bot punch","physics_frame":450,"proc_frame":449,"t":7.5,"tick":450}
+{"cd":0,"dist":46.5,"event":"decision","level":"hard","n":21,"next":19,"p1_hp":86,"p2_hp":100,"physics_frame":452,"proc_frame":451,"read":167,"reason":"1 opponent attacking","state":"BLOCK","t":7.533,"tick":452}
+{"down":false,"event":"input","key":"J","label":"","physics_frame":453,"proc_frame":452,"t":7.55,"tick":453}
+{"by":"P1","event":"attack","gap":46.5,"kind":"punch","p1_hp":86,"p1_state":"punch","p2_hp":100,"p2_state":"block","physics_frame":456,"proc_frame":455,"result":"blocked","t":7.6,"tick":456}
+{"cd":0,"dist":51.8,"event":"decision","level":"hard","n":22,"next":6,"p1_hp":86,"p2_hp":100,"physics_frame":472,"proc_frame":471,"read":187,"reason":"3 buffer, keep moving","state":"APPROACH","t":7.867,"tick":472}
+{"bot_blocks_it":true,"event":"p2_attack_started","kind":"kick","n":3,"physics_frame":478,"proc_frame":477,"t":7.967,"tick":478}
+{"cd":8,"dist":41.3,"event":"decision","level":"hard","n":23,"next":6,"p1_hp":86,"p2_hp":100,"physics_frame":479,"proc_frame":478,"read":194,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":7.983,"tick":479}
+{"down":true,"event":"input","key":"L","label":"bot","physics_frame":479,"proc_frame":478,"t":7.983,"tick":479}
+{"cd":1,"dist":41.3,"event":"decision","level":"hard","n":24,"next":6,"p1_hp":86,"p2_hp":100,"physics_frame":486,"proc_frame":485,"read":201,"reason":"3 buffer, keep moving","state":"APPROACH","t":8.1,"tick":486}
+{"by":"P2","event":"attack","gap":41.3,"kind":"kick","p1_hp":86,"p1_state":"block","p2_hp":100,"p2_state":"kick","physics_frame":486,"proc_frame":485,"result":"blocked","t":8.1,"tick":486}
+{"down":false,"event":"input","key":"L","label":"","physics_frame":492,"proc_frame":491,"t":8.2,"tick":492}
+{"cd":8,"dist":45.5,"event":"decision","level":"hard","n":25,"next":6,"p1_hp":86,"p2_hp":100,"physics_frame":493,"proc_frame":492,"read":208,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":8.217,"tick":493}
+{"cd":1,"dist":46.7,"event":"decision","level":"hard","n":26,"next":6,"p1_hp":86,"p2_hp":100,"physics_frame":500,"proc_frame":499,"read":215,"reason":"3 buffer, keep moving","state":"APPROACH","t":8.333,"tick":500}
+{"cd":8,"dist":46.7,"event":"decision","level":"hard","n":27,"next":6,"p1_hp":86,"p2_hp":100,"physics_frame":507,"proc_frame":506,"read":222,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":8.45,"tick":507}
+{"down":true,"event":"input","key":"K","label":"bot kick","physics_frame":511,"proc_frame":510,"t":8.517,"tick":511}
+{"down":false,"event":"input","key":"K","label":"","physics_frame":514,"proc_frame":513,"t":8.567,"tick":514}
+{"cd":1,"dist":46.7,"event":"decision","level":"hard","n":28,"next":19,"p1_hp":86,"p2_hp":100,"physics_frame":514,"proc_frame":513,"read":229,"reason":"1 opponent attacking","state":"BLOCK","t":8.567,"tick":514}
+{"by":"P1","event":"attack","gap":46.7,"kind":"kick","p1_hp":86,"p1_state":"kick","p2_hp":100,"p2_state":"block","physics_frame":520,"proc_frame":519,"result":"blocked","t":8.667,"tick":520}
+{"cd":0,"dist":52.0,"event":"decision","level":"hard","n":29,"next":6,"p1_hp":86,"p2_hp":100,"physics_frame":534,"proc_frame":533,"read":249,"reason":"3 buffer, keep moving","state":"APPROACH","t":8.9,"tick":534}
+{"bot_blocks_it":false,"event":"p2_attack_started","kind":"kick","n":4,"physics_frame":540,"proc_frame":539,"t":9.0,"tick":540}
+{"cd":8,"dist":41.5,"event":"decision","level":"hard","n":30,"next":6,"p1_hp":86,"p2_hp":100,"physics_frame":541,"proc_frame":540,"read":256,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":9.017,"tick":541}
+{"cd":1,"dist":41.5,"event":"decision","level":"hard","n":31,"next":6,"p1_hp":86,"p2_hp":100,"physics_frame":548,"proc_frame":547,"read":263,"reason":"3 buffer, keep moving","state":"APPROACH","t":9.133,"tick":548}
+{"event":"health","hp":72,"physics_frame":548,"proc_frame":547,"t":9.133,"tick":548,"who":"P1"}
+{"by":"P2","event":"attack","gap":41.5,"kind":"kick","p1_hp":72,"p1_state":"hurt","p2_hp":100,"p2_state":"kick","physics_frame":548,"proc_frame":547,"result":"hit","t":9.133,"tick":548}
+{"cd":0,"dist":48.5,"event":"decision","level":"hard","n":32,"next":6,"p1_hp":72,"p2_hp":100,"physics_frame":559,"proc_frame":558,"read":270,"reason":"3 buffer, keep moving","state":"APPROACH","t":9.317,"tick":559}
+{"cd":8,"dist":51.4,"event":"decision","level":"hard","n":33,"next":6,"p1_hp":72,"p2_hp":100,"physics_frame":566,"proc_frame":565,"read":277,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":9.433,"tick":566}
+{"down":true,"event":"input","key":"J","label":"bot punch","physics_frame":572,"proc_frame":571,"t":9.533,"tick":572}
+{"cd":1,"dist":52.2,"event":"decision","level":"hard","n":34,"next":6,"p1_hp":72,"p2_hp":100,"physics_frame":573,"proc_frame":572,"read":284,"reason":"3 buffer, keep moving","state":"APPROACH","t":9.55,"tick":573}
+{"down":false,"event":"input","key":"J","label":"","physics_frame":575,"proc_frame":574,"t":9.583,"tick":575}
+{"event":"health","hp":92,"physics_frame":578,"proc_frame":577,"t":9.633,"tick":578,"who":"P2"}
+{"by":"P1","event":"attack","gap":43.2,"kind":"punch","p1_hp":72,"p1_state":"punch","p2_hp":92,"p2_state":"hurt","physics_frame":578,"proc_frame":577,"result":"hit","t":9.633,"tick":578}
+{"cd":0,"dist":43.2,"event":"decision","level":"hard","n":35,"next":6,"p1_hp":72,"p2_hp":92,"physics_frame":584,"proc_frame":583,"read":291,"reason":"3 buffer, keep moving","state":"APPROACH","t":9.733,"tick":584}
+{"cd":0,"dist":50.9,"event":"decision","level":"hard","n":36,"next":19,"p1_hp":72,"p2_hp":92,"physics_frame":591,"proc_frame":590,"read":298,"reason":"1 opponent attacking","state":"BLOCK","t":9.85,"tick":591}
+{"bot_blocks_it":true,"event":"p2_attack_started","kind":"kick","n":5,"physics_frame":610,"proc_frame":609,"t":10.167,"tick":610}
+{"cd":8,"dist":53.9,"event":"decision","level":"hard","n":37,"next":6,"p1_hp":72,"p2_hp":92,"physics_frame":611,"proc_frame":610,"read":318,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":10.183,"tick":611}
+{"down":true,"event":"input","key":"L","label":"bot","physics_frame":611,"proc_frame":610,"t":10.183,"tick":611}
+{"cd":1,"dist":53.9,"event":"decision","level":"hard","n":38,"next":6,"p1_hp":72,"p2_hp":92,"physics_frame":618,"proc_frame":617,"read":325,"reason":"3 buffer, keep moving","state":"APPROACH","t":10.3,"tick":618}
+{"by":"P2","event":"attack","gap":53.9,"kind":"kick","p1_hp":72,"p1_state":"block","p2_hp":92,"p2_state":"kick","physics_frame":618,"proc_frame":617,"result":"blocked","t":10.3,"tick":618}
+{"down":false,"event":"input","key":"L","label":"","physics_frame":624,"proc_frame":623,"t":10.4,"tick":624}
+{"cd":8,"dist":58.0,"event":"decision","level":"hard","n":39,"next":6,"p1_hp":72,"p2_hp":92,"physics_frame":625,"proc_frame":624,"read":332,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":10.417,"tick":625}
+{"down":true,"event":"input","key":"D","label":"bot","physics_frame":630,"proc_frame":629,"t":10.5,"tick":630}
+{"cd":1,"dist":57.7,"event":"decision","level":"hard","n":40,"next":6,"p1_hp":72,"p2_hp":92,"physics_frame":632,"proc_frame":631,"read":339,"reason":"3 buffer, keep moving","state":"APPROACH","t":10.533,"tick":632}
+{"down":false,"event":"input","key":"D","label":"","physics_frame":634,"proc_frame":633,"t":10.567,"tick":634}
+{"down":true,"event":"input","key":"K","label":"bot kick","physics_frame":634,"proc_frame":633,"t":10.567,"tick":634}
+{"down":false,"event":"input","key":"K","label":"","physics_frame":637,"proc_frame":636,"t":10.617,"tick":637}
+{"cd":0,"dist":53.2,"event":"decision","level":"hard","n":41,"next":6,"p1_hp":72,"p2_hp":92,"physics_frame":639,"proc_frame":638,"read":346,"reason":"3 buffer, keep moving","state":"APPROACH","t":10.65,"tick":639}
+{"event":"health","hp":78,"physics_frame":643,"proc_frame":642,"t":10.717,"tick":643,"who":"P2"}
+{"by":"P1","event":"attack","gap":45.7,"kind":"kick","p1_hp":72,"p1_state":"kick","p2_hp":78,"p2_state":"hurt","physics_frame":643,"proc_frame":642,"result":"hit","t":10.717,"tick":643}
+{"cd":0,"dist":47.4,"event":"decision","level":"hard","n":42,"next":19,"p1_hp":72,"p2_hp":78,"physics_frame":650,"proc_frame":649,"read":353,"reason":"1 opponent attacking","state":"BLOCK","t":10.833,"tick":650}
+{"down":true,"event":"input","key":"D","label":"bot","physics_frame":668,"proc_frame":667,"t":11.133,"tick":668}
+{"bot_blocks_it":false,"event":"p2_attack_started","kind":"kick","n":6,"physics_frame":669,"proc_frame":668,"t":11.15,"tick":669}
+{"cd":8,"dist":54.9,"event":"decision","level":"hard","n":43,"next":6,"p1_hp":72,"p2_hp":78,"physics_frame":670,"proc_frame":669,"read":373,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":11.167,"tick":670}
+{"down":false,"event":"input","key":"D","label":"","physics_frame":670,"proc_frame":669,"t":11.167,"tick":670}
+{"cd":1,"dist":53.4,"event":"decision","level":"hard","n":44,"next":6,"p1_hp":72,"p2_hp":78,"physics_frame":677,"proc_frame":676,"read":380,"reason":"3 buffer, keep moving","state":"APPROACH","t":11.283,"tick":677}
+{"event":"health","hp":58,"physics_frame":677,"proc_frame":676,"t":11.283,"tick":677,"who":"P1"}
+{"by":"P2","event":"attack","gap":53.4,"kind":"kick","p1_hp":58,"p1_state":"hurt","p2_hp":78,"p2_state":"kick","physics_frame":677,"proc_frame":676,"result":"hit","t":11.283,"tick":677}
+{"cd":8,"dist":60.5,"event":"decision","level":"hard","n":45,"next":6,"p1_hp":58,"p2_hp":78,"physics_frame":688,"proc_frame":687,"read":387,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":11.467,"tick":688}
+{"cd":1,"dist":63.4,"event":"decision","level":"hard","n":46,"next":6,"p1_hp":58,"p2_hp":78,"physics_frame":695,"proc_frame":694,"read":394,"reason":"3 buffer, keep moving","state":"APPROACH","t":11.583,"tick":695}
+{"down":true,"event":"input","key":"D","label":"bot","physics_frame":700,"proc_frame":699,"t":11.667,"tick":700}
+{"cd":8,"dist":62.7,"event":"decision","level":"hard","n":47,"next":6,"p1_hp":58,"p2_hp":78,"physics_frame":702,"proc_frame":701,"read":401,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":11.7,"tick":702}
+{"down":false,"event":"input","key":"D","label":"","physics_frame":707,"proc_frame":706,"t":11.783,"tick":707}
+{"down":true,"event":"input","key":"K","label":"bot kick","physics_frame":707,"proc_frame":706,"t":11.783,"tick":707}
+{"cd":1,"dist":53.7,"event":"decision","level":"hard","n":48,"next":6,"p1_hp":58,"p2_hp":78,"physics_frame":709,"proc_frame":708,"read":408,"reason":"3 buffer, keep moving","state":"APPROACH","t":11.817,"tick":709}
+{"down":false,"event":"input","key":"K","label":"","physics_frame":710,"proc_frame":709,"t":11.833,"tick":710}
+{"cd":0,"dist":43.2,"event":"decision","level":"hard","n":49,"next":19,"p1_hp":58,"p2_hp":78,"physics_frame":716,"proc_frame":715,"read":415,"reason":"1 opponent attacking","state":"BLOCK","t":11.933,"tick":716}
+{"by":"P1","event":"attack","gap":43.2,"kind":"kick","p1_hp":58,"p1_state":"kick","p2_hp":78,"p2_state":"block","physics_frame":716,"proc_frame":715,"result":"blocked","t":11.933,"tick":716}
+{"cd":0,"dist":48.5,"event":"decision","level":"hard","n":50,"next":19,"p1_hp":58,"p2_hp":78,"physics_frame":736,"proc_frame":735,"read":435,"reason":"1 opponent attacking","state":"BLOCK","t":12.267,"tick":736}
+{"cd":0,"dist":48.5,"event":"decision","level":"hard","n":51,"next":6,"p1_hp":58,"p2_hp":78,"physics_frame":756,"proc_frame":755,"read":455,"reason":"3 buffer, keep moving","state":"APPROACH","t":12.6,"tick":756}
+{"bot_blocks_it":true,"event":"p2_attack_started","kind":"kick","n":7,"physics_frame":762,"proc_frame":761,"t":12.7,"tick":762}
+{"cd":8,"dist":38.0,"event":"decision","level":"hard","n":52,"next":6,"p1_hp":58,"p2_hp":78,"physics_frame":763,"proc_frame":762,"read":462,"reason":"3 buffer, chance to attack, kick","state":"KICK","t":12.717,"tick":763}
+{"down":true,"event":"input","key":"L","label":"bot","physics_frame":763,"proc_frame":762,"t":12.717,"tick":763}

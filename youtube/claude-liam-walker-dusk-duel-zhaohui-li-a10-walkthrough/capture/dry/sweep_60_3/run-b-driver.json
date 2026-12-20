@@ -1,0 +1,74 @@
+{
+ "checks": [
+  {
+   "id": "B1",
+   "msg": "the saved file loads (ok)",
+   "pass": true,
+   "tick": 5
+  },
+  {
+   "id": "B1",
+   "msg": "music muted, effects on, as saved",
+   "pass": true,
+   "tick": 5
+  },
+  {
+   "id": "B1",
+   "msg": "the level is hard ('Difficulty: Hard')",
+   "pass": true,
+   "tick": 5
+  },
+  {
+   "id": "B1",
+   "msg": "no warning ('')",
+   "pass": true,
+   "tick": 5
+  },
+  {
+   "id": "B1",
+   "msg": "Start has the focus (Start)",
+   "pass": true,
+   "tick": 5
+  },
+  {
+   "id": "B2",
+   "msg": "P2's CpuFsm is at hard (hard)",
+   "pass": true,
+   "tick": 219
+  },
+  {
+   "id": "B3",
+   "msg": "round 1 (hard): Aotake wins, Akaken loses (P2; P1 0, P2 78)",
+   "pass": true,
+   "tick": 1211
+  },
+  {
+   "id": "B4",
+   "msg": "rematch: round 2 at hard, both at full health",
+   "pass": true,
+   "tick": 1382
+  },
+  {
+   "id": "B5",
+   "msg": "focus on the pause menu's Quit (Quit)",
+   "pass": true,
+   "tick": 1847
+  },
+  {
+   "id": "B5",
+   "msg": "the settings file is unchanged by run B (no setting changed)",
+   "pass": true,
+   "tick": 1847
+  }
+ ],
+ "failed": 0,
+ "round1": {
+  "bot_blocks": true,
+  "p1_hp": 0,
+  "p2_hp": 78,
+  "winner": "P2"
+ },
+ "run": "B",
+ "settings_at_launch": "{\n  \"difficulty\": \"hard\",\n  \"effects_muted\": false,\n  \"music_muted\": true,\n  \"version\": 1\n}\n",
+ "ticks": 1847
+}

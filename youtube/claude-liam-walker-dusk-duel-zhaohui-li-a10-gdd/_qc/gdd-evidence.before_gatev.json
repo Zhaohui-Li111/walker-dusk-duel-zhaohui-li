@@ -1,0 +1,451 @@
+{
+ "schema_version": 1,
+ "document": {
+  "path": "GDD.md (repository root)",
+  "sha256": "98195d42a7219922b1da80cefb96e8902a4421fc4367e3538834a4a9b4e3bfa2",
+  "version": "Version 1 (2026-10-22), Appendix A added 2026-12-17 (run 8b)",
+  "source_revision": "f08a0bf02ed50694c4173341f2f7a25ed2288efd",
+  "hashed_at": "2026-12-18T21:13:54-05:00"
+ },
+ "sections": [
+  {
+   "heading": "1. Name of the Game",
+   "beat_ids": [
+    "B03"
+   ],
+   "coverage": "Named in B03 as the promise's title; a one-word title, no rule to test."
+  },
+  {
+   "heading": "2. Concept",
+   "beat_ids": [
+    "B03",
+    "B04"
+   ],
+   "coverage": "Concept, pillars against A.1 labels (B03); core loop in the capture (B04)."
+  },
+  {
+   "heading": "3. Game Flow",
+   "beat_ids": [
+    "B08",
+    "B22"
+   ],
+   "coverage": "Flow title to rematch with A.4's menu change (B08); pause (B22)."
+  },
+  {
+   "heading": "4. Game Elements / Assets",
+   "beat_ids": [
+    "B06",
+    "B13",
+    "B15"
+   ],
+   "coverage": "Effects now A5-A7 (B06); planned assets proposed (B13); menus and 3D props, planned then built (B15)."
+  },
+  {
+   "heading": "5. Main Character(s)",
+   "beat_ids": [
+    "B09",
+    "B13"
+   ],
+   "coverage": "Silhouettes and states (B09); planned roster proposed (B13)."
+  },
+  {
+   "heading": "6. Story",
+   "beat_ids": [
+    "B13"
+   ],
+   "coverage": "Story told in stage cards: proposed, diagram only; the rematch prompt line holds (B13)."
+  },
+  {
+   "heading": "7. Gameplay",
+   "beat_ids": [
+    "B04",
+    "B05",
+    "B07",
+    "B18",
+    "B19",
+    "B20"
+   ],
+   "coverage": "Core loop and whiff (B04); hitstun causal chain (B05); kick frames v1 vs build (B07); CPU v1 vs FSM (B18); difficulty levels (B19, B20). 7.3 power-ups and 7.4 stages: proposed (B13)."
+  },
+  {
+   "heading": "8. Graphics and Styling",
+   "beat_ids": [
+    "B09",
+    "B06"
+   ],
+   "coverage": "Style, silhouettes, generated art provenance (B09); hit feedback (B06)."
+  },
+  {
+   "heading": "9. Music and Sound Effects",
+   "beat_ids": [
+    "B10"
+   ],
+   "coverage": "Audio rules against checks; distinctness pending (B10); B11 plays the game's own K.O. sound unnarrated."
+  },
+  {
+   "heading": "10. Technical Description",
+   "beat_ids": [
+    "B12",
+    "B26"
+   ],
+   "coverage": "Architecture and determinism (B12); target Windows -> Web, source-ready (B26)."
+  },
+  {
+   "heading": "Appendix A — A10 feature status",
+   "beat_ids": [
+    "B02",
+    "B14",
+    "B15",
+    "B29"
+   ],
+   "coverage": "Labels and totals (B02); human gates and missing sections (B14); A.4 mismatches (B15); verdict (B29)."
+  }
+ ],
+ "excerpts": [
+  {
+   "beat_id": "B02",
+   "start_line": 383,
+   "end_line": 385,
+   "text": "Totals: 37 features, each counted once by its first label. 24 are *tested* (on all or part of\nthe feature), 4 are *implemented* (G-02, C-03, S-05, S-06), 7 are *proposed* (S-07, X-01 to\nX-06), and 2 are *human decision pending* only (A-05, P-06)."
+  },
+  {
+   "beat_id": "B03",
+   "start_line": 25,
+   "end_line": 28,
+   "text": "A one-on-one 2D cartoon martial-arts fighting game set at dusk in a stone temple courtyard.\nYou play **Akaken**, a stocky brawler in a red gi with huge wrapped fists. You face\n**Aotake**, a tall kicker in a straw hat. You win by reading your opponent and deciding, moment\nby moment, whether to step in and strike, block, or back off. Button mashing does not win."
+  },
+  {
+   "beat_id": "B05",
+   "start_line": 152,
+   "end_line": 153,
+   "text": "- **Hitstun:** a clean hit freezes both fighters for 4 frames (hitstop), then the victim is stunned\n  for 18 frames and pushed away."
+  },
+  {
+   "beat_id": "B07",
+   "start_line": 144,
+   "end_line": 144,
+   "text": "| **Kick** | K | A | Startup 7 · active 5 · recovery 16 frames · **14 damage**, longer reach |"
+  },
+  {
+   "beat_id": "B09",
+   "start_line": 98,
+   "end_line": 100,
+   "text": "The silhouettes are built to read at 112 px: topknot and headband tails against hat brim and long\nlegs, warm colours against cool. Each fighter's 11 states are drawn from one fixed skeleton, so the\nlimbs stay the same length in every pose:"
+  },
+  {
+   "beat_id": "B10",
+   "start_line": 259,
+   "end_line": 260,
+   "text": "- Each event sound plays **exactly once** per event. The director only listens to game signals\n  and never decides anything itself."
+  },
+  {
+   "beat_id": "B12",
+   "start_line": 295,
+   "end_line": 297,
+   "text": "- **Custom kinematics, not the physics engine:** main.gd steps both fighters, *then* checks hits,\n  *then* pushes grounded fighters apart. Each attack resolves exactly once as `hit`, `blocked`,\n  `whiff` or `interrupted`."
+  },
+  {
+   "beat_id": "B13",
+   "start_line": 122,
+   "end_line": 125,
+   "text": "The story is told with very little text: a short card before each stage, the fighters' poses,\nand the sky growing darker from stage to stage. If you beat the final guardian, you ring the\ntaiko as night falls and the courtyard lanterns light up one by one. If you lose, the challenger\nwalks back down the steps, and the rematch prompt is already waiting."
+  },
+  {
+   "beat_id": "B14",
+   "start_line": 391,
+   "end_line": 393,
+   "text": "Zhaohui's design decisions are recorded in the briefs (A9 and A10, \"— Zhaohui\" sections), which\nare decisions, not GDD gate sign-offs. **All four gates: human decision pending.** No agent signs\na gate."
+  },
+  {
+   "beat_id": "B18",
+   "start_line": 159,
+   "end_line": 161,
+   "text": "**CPU opponent (built):** Aotake re-decides every 10 frames, so it reacts late, like a person.\nIt blocks your attacks 55 % of the time when close, walks in when out of range, backs off when\ntoo close, and kicks 50 % of the time when in range (40-frame cooldown)."
+  },
+  {
+   "beat_id": "B19",
+   "start_line": 190,
+   "end_line": 191,
+   "text": "Difficulty rises through the CPU's settings, which are already constants in `cpu_controller.gd`:\nshorter reaction time, higher block chance, shorter kick cooldown."
+  }
+ ],
+ "evidence": [
+  {
+   "path": "capture/run-a.avi",
+   "sha256": "b059b9b978f2e0ea4b4296fd9ced4fb3996c0131788713e6a0f20a9a6bd6dbaa",
+   "method": "film 1 take 4, run A: Godot Movie Maker, scripted input, copied byte for byte (hash equals film 1 CAPTURE.md)",
+   "supports": "easy round, pause, K.O., rematch, settings warning footage (B04, B06, B08, B11, B20, B22, B23)"
+  },
+  {
+   "path": "capture/run-b.avi",
+   "sha256": "f26706306ba9489ac7153491a67d76e3299caacf613b3172d5041ef1c96f3ca7",
+   "method": "film 1 take 4, run B, copied byte for byte",
+   "supports": "hard round, restart with saved settings, pause menu (B20, B22, B25)"
+  },
+  {
+   "path": "capture/run-a-log.jsonl",
+   "sha256": "51c1b7389480c9f7bb61e80f5c97762a8e35674fa146f80c23e47b89bfb85d71",
+   "method": "capture driver's event log, run A",
+   "supports": "every footage time (by event), the whiff gap, round result 44-0"
+  },
+  {
+   "path": "capture/run-b-log.jsonl",
+   "sha256": "87d9ce27952f9cab04b15b11da8e459595778b1135f1eed69cab3a46ed621919",
+   "method": "capture driver's event log, run B",
+   "supports": "hard round result 0-50, restart checks"
+  },
+  {
+   "path": "capture/run-a-driver.json",
+   "sha256": "b0ec38e580a69a0ca1b3c12b5dd565dda08ca757cdfdd3b9b67e8a59b324649c",
+   "method": "driver summary, run A",
+   "supports": "32 checks, 0 failed"
+  },
+  {
+   "path": "capture/run-b-driver.json",
+   "sha256": "eb2a2e77b48e5128d6bc86e09e7622de0e64e1d448fb4745bbd5aa4aa80504b5",
+   "method": "driver summary, run B",
+   "supports": "10 checks, 0 failed"
+  },
+  {
+   "path": "capture/settings-0-before-run-a.json",
+   "sha256": "fc3645e5f3ffbc3a26b030eb0b2932bce924a2eed6b4ca05e1b1315e2a0154bd",
+   "method": "seeded scratch file",
+   "supports": "33-byte cut-off settings file (B23)"
+  },
+  {
+   "path": "capture/settings-1-after-run-a.json",
+   "sha256": "b0afa8764e2e57c040e3625707eae8fe81112e410b20c60fe0334069de6de3a0",
+   "method": "scratch file after run A",
+   "supports": "valid version-1 file between runs (B25)"
+  },
+  {
+   "path": "evidence/repo/GDD.md",
+   "sha256": "98195d42a7219922b1da80cefb96e8902a4421fc4367e3538834a4a9b4e3bfa2",
+   "method": "copy of GDD.md at f08a0bf",
+   "supports": "every excerpt; A.1 labels and totals; A.2-A.5"
+  },
+  {
+   "path": "evidence/repo/CHANGE-BRIEF.md",
+   "sha256": "f3299e35699fd9d492397a6dfa6cbeeeb2fb656326c2e7931eb7a737124fb473",
+   "method": "copy of the A10 brief",
+   "supports": "Zhaohui's decisions, predictions 9-11, save rules, levels, Revisions 2-4"
+  },
+  {
+   "path": "evidence/repo/README.md",
+   "sha256": "33ef93bf330ff5b3bdc33a25b2482e80131a9163a50db86eb543e5687e2d52d4",
+   "method": "copy of README.md",
+   "supports": "pitch ledger results, claimed state"
+  },
+  {
+   "path": "evidence/repo/TEST-REPORT.md",
+   "sha256": "09c8819ed6d359781e7c812559ee9a7a536f08c10f662307aad0daa4107980a2",
+   "method": "copy of TEST-REPORT.md",
+   "supports": "A10 check counts, pause audit, save tests, export, human checks"
+  },
+  {
+   "path": "evidence/repo/PERFORMANCE.md",
+   "sha256": "dd8064048a1f50bac70abbdb924b0733dffdbf47541b3318df7f05d9cdc87d04",
+   "method": "copy of PERFORMANCE.md",
+   "supports": "ledger item 3: desktop headless CPU only, no Web, no A10 GPU"
+  },
+  {
+   "path": "evidence/repo/HANDOFF.md",
+   "sha256": "3611f6c993d250d3cb93791a07cb4e84b2afd66f7bbb3f7598daa0a9647763b2",
+   "method": "copy of HANDOFF.md",
+   "supports": "run list and test table"
+  },
+  {
+   "path": "evidence/repo/FRICTIONAL.md",
+   "sha256": "b8c92fead4a247a68d6c8e96331bce34f66e7fd3f66ed8d45f723b18971c3602",
+   "method": "copy of FRICTIONAL.md",
+   "supports": "Zhaohui's ledger account and the five capacities (B17, B28)"
+  },
+  {
+   "path": "evidence/repo/PROJECT-BRIEF.md",
+   "sha256": "a9b25d40609101b37e9888e28663c098cdf27480724f45a50dfcc075654a1cb8",
+   "method": "copy of pitch/PROJECT-BRIEF.md",
+   "supports": "the A8 'will exist' list (B16)"
+  },
+  {
+   "path": "evidence/repo/cpu_fsm.gd",
+   "sha256": "4e07cd150aca05d01a05a9cb34d162df4300b423066a192f0d7076ce38fb9270",
+   "method": "copy of godot/fighter/cpu_fsm.gd",
+   "supports": "five states, 30/90/150 lines, LEVELS, current_state (B18, B19, B21)"
+  },
+  {
+   "path": "evidence/repo/settings_store.gd",
+   "sha256": "d6f92b76cd25763ed017e34c891480f3c66b0be4aaf42bbde51be74c624aa045",
+   "method": "copy of godot/game/settings_store.gd",
+   "supports": "path, version-first read, tmp-then-rename (B23, B24)"
+  },
+  {
+   "path": "evidence/logs/a10r7_export_release.log",
+   "sha256": "42f47a5a3a5ba41e3fccb9dd201eb0d6944c7f014851178e93853d77302e7dbd",
+   "method": "run 7 log, read with grep",
+   "supports": "release fails, two missing templates (B26)"
+  },
+  {
+   "path": "evidence/logs/a10r7_pack_listing.txt",
+   "sha256": "8f0e0775f3374a220fcda959e983087dac1466a1b69aa60396ddfa2635ec1d87",
+   "method": "run 7 pack listing, counted with grep",
+   "supports": "173 files, 0 from tests/previews (B26)"
+  },
+  {
+   "path": "evidence/logs/a10r7_export_pack.log",
+   "sha256": "d72682e5efa9d63994fad3911e529202b18814bfc33022ca8aa176b0075f9458",
+   "method": "run 7 log",
+   "supports": "export-pack run"
+  },
+  {
+   "path": "evidence/logs/a10_run7_summary.txt",
+   "sha256": "670714619502fb43bf4a23619aff60adbb8393dfa5478411a5ec844f609ec72b",
+   "method": "run 7 test summary",
+   "supports": "counts at run 7"
+  },
+  {
+   "path": "evidence/logs/a10_run8b_summary.txt",
+   "sha256": "4a80ccd017c9f3ff497d33aa1eb68ae739e20aa22df81d146f04af5776664194",
+   "method": "run 8b test summary",
+   "supports": "latest counts (GDD A.1)"
+  },
+  {
+   "path": "evidence/logs/a10_clone_summary.txt",
+   "sha256": "65c44ebc9e3e70068efd8aeab36f54fa13b2723a538b75a3aa729c4154b4d43b",
+   "method": "run 8a clean clone summary",
+   "supports": "every count reproduced; pack list 173 = 173 (B27)"
+  },
+  {
+   "path": "evidence/logs/a10_human_restart_settings_after_launch1.json",
+   "sha256": "b0afa8764e2e57c040e3625707eae8fe81112e410b20c60fe0334069de6de3a0",
+   "method": "file after Zhaohui's launch 1",
+   "supports": "relaunch human check (B25)"
+  },
+  {
+   "path": "evidence/logs/godot_audit_pause_fsm_60fps.log",
+   "sha256": "7ddbcc428da92e8ed98ce62f06f90412b1a09dcfd73f0082f7f6d7c25624d85c",
+   "method": "audit log, read with grep",
+   "supports": "8 cases, 799/799 reads, 40/0 (B21)"
+  },
+  {
+   "path": "evidence/logs/godot_mutation_a10_pause_reads_60fps.log",
+   "sha256": "b79829fee71b9c6e6c246f90d733b942fc9344a8414d688e158b2e224ec0d019",
+   "method": "mutation log",
+   "supports": "16 FAIL lines (B21, B22)"
+  },
+  {
+   "path": "evidence/logs/godot_mutation_a10_newer_overwrite_60fps.log",
+   "sha256": "4de77d97ad9f321ebccbdf8c3f4a89f6e7aee2f63cc6813af2ecd21845a89d06",
+   "method": "mutation log",
+   "supports": "T4 fails when a newer file may be overwritten (B24)"
+  },
+  {
+   "path": "evidence/logs/godot_test_settings_store_60fps.log",
+   "sha256": "2a6093849d88211c3a066bfdf07c4c8b5cf2bc468109a6c917475a851ccf151d",
+   "method": "test log",
+   "supports": "T1-T8, 40/0 (B24)"
+  },
+  {
+   "path": "evidence/logs/godot_test_ai_difficulty_60fps.log",
+   "sha256": "96fc35078980c42589e3de7d8b1fa579c5cb607d3a6b419d614ac51849d8e3e1",
+   "method": "test log",
+   "supports": "25/0 (B19)"
+  },
+  {
+   "path": "evidence/logs/godot_test_fsm_current_state_60fps.log",
+   "sha256": "f2b8019421ae3df633e974d5d000fcf43d90cd0b194ab706c1c4c0c104e01cbd",
+   "method": "test log",
+   "supports": "5/0 (B21)"
+  },
+  {
+   "path": "evidence/images/04_hit.png",
+   "sha256": "2b0e1527afb1a5e900c32913d40740859b288eb6c33273f54092f362ad3fb31b",
+   "method": "repository image, in-engine capture",
+   "supports": "the GDD's header image"
+  },
+  {
+   "path": "evidence/images/silhouette.png",
+   "sha256": "c07ebe874e65b5d520bc6c05849d02b66abcc218f058ab7fa3c97b139c0150bc",
+   "method": "repository mock-up (tools/)",
+   "supports": "B09 silhouettes"
+  },
+  {
+   "path": "evidence/images/states_contact.png",
+   "sha256": "6c7e7612a11f64b25728ff7fae300e27b4143588f1576359089fba8c8bcce133",
+   "method": "repository in-engine capture",
+   "supports": "states with boxes (§5)"
+  },
+  {
+   "path": "evidence/images/flow_contact.png",
+   "sha256": "163e19a49c9634dbd27127331e285137f08649e68837dcc4ff34a575a9bfcdce",
+   "method": "repository in-engine capture",
+   "supports": "built flow (§3)"
+  },
+  {
+   "path": "evidence/images/prop_room_front.png",
+   "sha256": "27fe238a1c65f17407a6a112f75eb156563475cc345a3b0dc5d21e4db16515a1",
+   "method": "repository in-engine capture",
+   "supports": "3D props (§8)"
+  },
+  {
+   "path": "figures/fig_a4.png",
+   "sha256": "f54529f7318d1c8ed03c19398ca40dc2d1de86a0a5d5701a2f300126d7f476f3",
+   "method": "drawn by tools/build_figures.py from the evidence copies (sources in figures/figures-sources.json)",
+   "supports": "labelled diagram/table, not a screenshot"
+  },
+  {
+   "path": "figures/fig_account.png",
+   "sha256": "79a54e53e08b117acdd9d468d798ad65a831663c39cc88287f63cf12ce3ed7bc",
+   "method": "drawn by tools/build_figures.py from the evidence copies (sources in figures/figures-sources.json)",
+   "supports": "labelled diagram/table, not a screenshot"
+  },
+  {
+   "path": "figures/fig_capacities.png",
+   "sha256": "851332e1345f0be753cec62bad0b698b9e7110476dc2ac709b8489502883d069",
+   "method": "drawn by tools/build_figures.py from the evidence copies (sources in figures/figures-sources.json)",
+   "supports": "labelled diagram/table, not a screenshot"
+  },
+  {
+   "path": "figures/fig_fsm.png",
+   "sha256": "70ba64de11eda9919f61befb044ac77d372be17be510aac46b23ae36456eb6b3",
+   "method": "drawn by tools/build_figures.py from the evidence copies (sources in figures/figures-sources.json)",
+   "supports": "labelled diagram/table, not a screenshot"
+  },
+  {
+   "path": "figures/fig_kick.png",
+   "sha256": "f390b37e04036aa87ea3a310cbe3c21b3796fc4bb225e28c96cfeb7ac51fa44e",
+   "method": "drawn by tools/build_figures.py from the evidence copies (sources in figures/figures-sources.json)",
+   "supports": "labelled diagram/table, not a screenshot"
+  },
+  {
+   "path": "figures/fig_ladder.png",
+   "sha256": "18e7144e223f958b7c527718b14ec356f96c94492a21fffd2861fea1e42b07bf",
+   "method": "drawn by tools/build_figures.py from the evidence copies (sources in figures/figures-sources.json)",
+   "supports": "labelled diagram/table, not a screenshot"
+  },
+  {
+   "path": "figures/fig_ledger.png",
+   "sha256": "17aebedb16cb06f88cabe6bae0fd656c812c3e6f046405e169173d89978f2d95",
+   "method": "drawn by tools/build_figures.py from the evidence copies (sources in figures/figures-sources.json)",
+   "supports": "labelled diagram/table, not a screenshot"
+  },
+  {
+   "path": "figures/fig_levels.png",
+   "sha256": "507244efc1fcaa4422f336fa6d5ed01ae8e1fd940eae588da0a86207294be386",
+   "method": "drawn by tools/build_figures.py from the evidence copies (sources in figures/figures-sources.json)",
+   "supports": "labelled diagram/table, not a screenshot"
+  },
+  {
+   "path": "figures/fig_pred11.png",
+   "sha256": "285992a9a0e66b9496a72a7b4b5f69fb8336ae34110052acf654a8c021837d7c",
+   "method": "drawn by tools/build_figures.py from the evidence copies (sources in figures/figures-sources.json)",
+   "supports": "labelled diagram/table, not a screenshot"
+  },
+  {
+   "path": "figures/fig_saves.png",
+   "sha256": "5f8742e9121e224914fc5fcde1a6d71cbbf461a3d9f951971e822ef8aae37c38",
+   "method": "drawn by tools/build_figures.py from the evidence copies (sources in figures/figures-sources.json)",
+   "supports": "labelled diagram/table, not a screenshot"
+  }
+ ],
+ "note": "Structural ledger. Labels follow GDD A.1. A test pass is never a human approval; the four gates are pending and unsigned (A.2)."
+}

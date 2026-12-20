@@ -1271,6 +1271,10 @@ Claude Code's notes:
 **Zhaohui, as given:** "对，和之前一样" ("yes, the same as before"). Claude Code reads this as both
 kept: music muted and level hard.
 
+**The two A10 films (HUMAN CHECK).** Zhaohui, 2026-12-19, as given: "Both watched". Claude Code
+reads this as watched end to end with no change asked. The films' own checks (toolkit gates, GDD
+coverage) are structural only; their BUILD-LOG.md files list every failure and fix.
+
 ## What the agent got wrong (A10)
 
 - **Run 4:** a new `class_name` (`SettingsStore`) was used before `--import` refreshed the class

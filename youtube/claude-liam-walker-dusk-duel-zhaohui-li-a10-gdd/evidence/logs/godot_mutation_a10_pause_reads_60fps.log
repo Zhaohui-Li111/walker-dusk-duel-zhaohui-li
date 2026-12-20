@@ -1,0 +1,95 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+A10 pause x FSM audit: Godot 4.7.2-stable (official), 60 physics ticks/s, frame clock as run; headless, nothing is drawn
+    HARNESS: P1 = ScriptedController, this fixture repeated: [{ "frames": 40 }, { "frames": 50, "move": 1.0 }, { "frames": 1, "attack": "kick" }, { "frames": 30 }, { "frames": 40, "block": true }, { "frames": 30, "move": -1.0 }, { "frames": 1, "attack": "punch" }, { "frames": 25 }, { "frames": 35, "move": 1.0 }, { "frames": 1, "attack": "kick" }, { "frames": 30 }]
+    HARNESS: P2 = Spy around CpuFsm.new(8128); pause = Esc held 3 ticks, 120 ticks paused
+    reference: 799 reads, 76 decisions, ended in phase ko
+
+== case: pause at IDLE (round start) ==
+    paused after read 3 at IDLE (round start), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'IDLE (round start)'
+PASS [P2] main.paused stayed true for 120 physics ticks
+FAIL [P2] no FSM read while paused (120), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+    first difference at read 11:
+      paused run { "read": 11, "state": 1, "reason": "3 far", "decided": false, "dist": 200.0, "p1": "idle 100", "p2": "idle 100" }
+      reference  { "read": 11, "state": 1, "reason": "3 far", "decided": false, "dist": 198.5, "p1": "idle 100", "p2": "walk 100" }
+FAIL [P3] all 900 reads equal the reference round's (799 reads); first difference at read 11
+
+== case: pause at APPROACH ==
+    paused after read 11 at APPROACH (3 far), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'APPROACH'
+PASS [P2] main.paused stayed true for 120 physics ticks
+FAIL [P2] no FSM read while paused (120), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+    first difference at read 12:
+      paused run { "read": 12, "state": 1, "reason": "3 far", "decided": false, "dist": 198.5, "p1": "idle 100", "p2": "walk 100" }
+      reference  { "read": 12, "state": 1, "reason": "3 far", "decided": false, "dist": 197.0, "p1": "idle 100", "p2": "walk 100" }
+FAIL [P3] all 900 reads equal the reference round's (799 reads); first difference at read 12
+
+== case: pause at RETREAT ==
+    paused after read 241 at RETREAT (3 near, retreat), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'RETREAT'
+PASS [P2] main.paused stayed true for 120 physics ticks
+FAIL [P2] no FSM read while paused (120), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+    first difference at read 241:
+      paused run { "read": 241, "state": 2, "reason": "3 near, retreat", "decided": false, "dist": 25.9862976074219, "p1": "hurt 58", "p2": "kick 92" }
+      reference  { "read": 241, "state": 2, "reason": "3 near, retreat", "decided": false, "dist": 27.2145538330078, "p1": "hurt 58", "p2": "kick 92" }
+FAIL [P3] all 709 reads equal the reference round's (799 reads); first difference at read 241
+
+== case: pause at BLOCK, mid-hold ==
+    paused after read 389 at BLOCK (1 opponent attacking), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'BLOCK, mid-hold'
+PASS [P2] main.paused stayed true for 120 physics ticks
+FAIL [P2] no FSM read while paused (120), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+    first difference at read 401:
+      paused run { "read": 401, "state": 2, "reason": "3 buffer, keep moving", "decided": false, "dist": 74.5166931152344, "p1": "kick 30", "p2": "block 92" }
+      reference  { "read": 401, "state": 2, "reason": "3 buffer, keep moving", "decided": false, "dist": 75.683349609375, "p1": "idle 30", "p2": "walk 92" }
+FAIL [P3] all 749 reads equal the reference round's (799 reads); first difference at read 401
+
+== case: pause at KICK ==
+    paused after read 71 at KICK (3 buffer, chance to attack, kick), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'KICK'
+PASS [P2] main.paused stayed true for 120 physics ticks
+FAIL [P2] no FSM read while paused (120), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+    first difference at read 71:
+      paused run { "read": 71, "state": 4, "reason": "3 buffer, chance to attack, kick", "decided": false, "dist": 63.5, "p1": "walk 100", "p2": "kick 100" }
+      reference  { "read": 71, "state": 4, "reason": "3 buffer, chance to attack, kick", "decided": false, "dist": 62.0, "p1": "walk 100", "p2": "kick 100" }
+FAIL [P3] all 769 reads equal the reference round's (799 reads); first difference at read 71
+
+== case: pause at right after a decision ==
+    paused after read 102 at APPROACH (3 buffer, keep moving), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'right after a decision'
+PASS [P2] main.paused stayed true for 120 physics ticks
+FAIL [P2] no FSM read while paused (120), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+    first difference at read 103:
+      paused run { "read": 103, "state": 1, "reason": "3 buffer, keep moving", "decided": false, "dist": 57.725341796875, "p1": "idle 86", "p2": "walk 100" }
+      reference  { "read": 103, "state": 1, "reason": "3 buffer, keep moving", "decided": false, "dist": 56.225341796875, "p1": "idle 86", "p2": "walk 100" }
+FAIL [P3] all 769 reads equal the reference round's (799 reads); first difference at read 103
+
+== case: pause at one read before a decision ==
+    paused after read 160 at KICK (3 near, chance to attack, kick), hitstop 0; 120 physics ticks paused
+PASS [P1] the pause landed at 'one read before a decision'
+PASS [P2] main.paused stayed true for 120 physics ticks
+FAIL [P2] no FSM read while paused (120), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+    first difference at read 161:
+      paused run { "read": 161, "state": 4, "reason": "3 near, chance to attack, kick", "decided": false, "dist": 22.84130859375, "p1": "block 86", "p2": "walk 100" }
+      reference  { "read": 161, "state": 4, "reason": "3 near, chance to attack, kick", "decided": false, "dist": 24.0079650878906, "p1": "walk 86", "p2": "kick 100" }
+FAIL [P3] all 900 reads equal the reference round's (799 reads); first difference at read 161
+
+== case: pause at during hitstop ==
+    paused after read 79 at KICK (3 buffer, chance to attack, kick), hitstop 4; 120 physics ticks paused
+PASS [P1] the pause landed at 'during hitstop'
+PASS [P2] main.paused stayed true for 120 physics ticks
+FAIL [P2] no FSM read while paused (120), current_state / reason / decisions unchanged
+PASS [P2] neither fighter moved while paused
+    first difference at read 79:
+      paused run { "read": 79, "state": 4, "reason": "3 buffer, chance to attack, kick", "decided": false, "dist": 51.5, "p1": "hurt 86", "p2": "kick 100" }
+      reference  { "read": 79, "state": 4, "reason": "3 buffer, chance to attack, kick", "decided": false, "dist": 53.2000122070313, "p1": "hurt 86", "p2": "kick 100" }
+FAIL [P3] all 769 reads equal the reference round's (799 reads); first difference at read 79
+40 checks, 16 failed

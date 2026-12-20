@@ -576,8 +576,28 @@ game is fine for coursework but not for sale. `teach/` is MIT ([teach/LICENSE](t
 
 ### A10 films
 
-- **godot-walkthrough film:** not yet made. Link, file name and SHA-256 to come.
-- **godot-gdd film:** not yet made. Link, file name and SHA-256 to come.
+Both films are Brutalist explainers in walker mode, 3840 × 2160, 30 fps, made by Claude Code with
+the toolkit's `godot-waikthrough` and `godot-gdd` skills. Both show the source at `f08a0bf`. Zhaohui
+watched both ("Both watched", 2026-12-19).
+
+- **godot-walkthrough film: "Dusk Duel, Finished".** 6:04.5. The finished game, played by script:
+  the menus by keyboard, a broken save file recovered, the prop room, easy and hard, pause, rematches,
+  and saved settings surviving a restart.
+  - **Link:** https://drive.google.com/file/d/1Ghj1oPq-wS9e1usqGu8UHJIgcYRxylB3/view?usp=sharing
+  - **File name:** `claude-liam-walker-dusk-duel-zhaohui-li-a10-walkthrough.mp4`
+  - **SHA-256:** `ccb3d3ec86e32ea8687d6fdd61a541473aa5299d5f34cb56b629c2912b7a2346`
+  - **Film source and evidence:** [youtube/claude-liam-walker-dusk-duel-zhaohui-li-a10-walkthrough/](youtube/claude-liam-walker-dusk-duel-zhaohui-li-a10-walkthrough/) (start with BUILD-LOG.md and FACTCHECK.md).
+  - **Shown in the film, not fixed:** the F2 debug text still runs off at the right wall; the
+    orange warning overlaps Aotake's hat; the menu's focus outline is not drawn until the first
+    key press.
+- **godot-gdd film: "Dusk Duel, Specified".** 10:59.9. The GDD against the build: exact excerpts,
+  the Appendix A labels, the ledger, the save rules, the export evidence, the five capacities.
+  - **Link:** https://drive.google.com/file/d/1aQZEiur1Ad6bzCrCkp3vQTZ4Wx7NUiRP/view?usp=sharing
+  - **File name:** `claude-liam-walker-dusk-duel-zhaohui-li-a10-gdd.mp4`
+  - **SHA-256:** `7e10f664cde3f5c8175922632eaa8e5f38109179bffd7f76f6d4f04477972f14`
+  - **Film source and evidence:** [youtube/claude-liam-walker-dusk-duel-zhaohui-li-a10-gdd/](youtube/claude-liam-walker-dusk-duel-zhaohui-li-a10-gdd/) (start with BUILD-LOG.md, FACTCHECK.md and GDD-COVERAGE.md).
+  - **Toolkit:** one layout fix in the toolkit's `GodotDesignBoard.tsx` (the handle sat past the
+    title-safe line), recorded in the film's BUILD-LOG.md, section 5.
 
 ## Final film
 

@@ -306,7 +306,8 @@ and font, and `prop_room.tscn`, the granite shader and its materials are unchang
     - **EI:** the semester's layers in one game (`main.tscn`; the props joined in `2d55115`).
   - Kept the `make_starter.sh` guard as a known limitation (F2), and confirmed the MIT licence and
     the pitch-ledger results (brief Revision 4).
-  - Still to do: the two films and the tag `a10`.
+  - Watched both A10 films ("Both watched", 2026-12-19) and uploaded them.
+  - Still to do: the tag `a10`.
 - **Claude Code (Opus 5.5):**
   - The brief's project facts, proposals, review notes A1–A14, fact corrections F1–F2, run notes;
     CLAUDE.md and HANDOFF.md.

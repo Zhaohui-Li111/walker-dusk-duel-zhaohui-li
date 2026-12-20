@@ -1,0 +1,39 @@
+{
+ "fig_kick.png": {
+  "repo/GDD.md": "98195d42a7219922b1da80cefb96e8902a4421fc4367e3538834a4a9b4e3bfa2"
+ },
+ "fig_ladder.png": {
+  "repo/GDD.md": "98195d42a7219922b1da80cefb96e8902a4421fc4367e3538834a4a9b4e3bfa2"
+ },
+ "fig_fsm.png": {
+  "repo/cpu_fsm.gd": "4e07cd150aca05d01a05a9cb34d162df4300b423066a192f0d7076ce38fb9270"
+ },
+ "fig_levels.png": {
+  "repo/cpu_fsm.gd": "4e07cd150aca05d01a05a9cb34d162df4300b423066a192f0d7076ce38fb9270",
+  "repo/CHANGE-BRIEF.md": "f3299e35699fd9d492397a6dfa6cbeeeb2fb656326c2e7931eb7a737124fb473"
+ },
+ "fig_a4.png": {
+  "repo/GDD.md": "98195d42a7219922b1da80cefb96e8902a4421fc4367e3538834a4a9b4e3bfa2"
+ },
+ "fig_ledger.png": {
+  "repo/README.md": "33ef93bf330ff5b3bdc33a25b2482e80131a9163a50db86eb543e5687e2d52d4",
+  "repo/PROJECT-BRIEF.md": "a9b25d40609101b37e9888e28663c098cdf27480724f45a50dfcc075654a1cb8",
+  "repo/CHANGE-BRIEF.md": "f3299e35699fd9d492397a6dfa6cbeeeb2fb656326c2e7931eb7a737124fb473"
+ },
+ "fig_account.png": {
+  "repo/FRICTIONAL.md": "b8c92fead4a247a68d6c8e96331bce34f66e7fd3f66ed8d45f723b18971c3602"
+ },
+ "fig_saves.png": {
+  "repo/CHANGE-BRIEF.md": "f3299e35699fd9d492397a6dfa6cbeeeb2fb656326c2e7931eb7a737124fb473",
+  "repo/TEST-REPORT.md": "09c8819ed6d359781e7c812559ee9a7a536f08c10f662307aad0daa4107980a2",
+  "repo/settings_store.gd": "d6f92b76cd25763ed017e34c891480f3c66b0be4aaf42bbde51be74c624aa045"
+ },
+ "fig_pred11.png": {
+  "repo/CHANGE-BRIEF.md": "f3299e35699fd9d492397a6dfa6cbeeeb2fb656326c2e7931eb7a737124fb473",
+  "repo/TEST-REPORT.md": "09c8819ed6d359781e7c812559ee9a7a536f08c10f662307aad0daa4107980a2",
+  "logs/a10_clone_summary.txt": "65c44ebc9e3e70068efd8aeab36f54fa13b2723a538b75a3aa729c4154b4d43b"
+ },
+ "fig_capacities.png": {
+  "repo/FRICTIONAL.md": "b8c92fead4a247a68d6c8e96331bce34f66e7fd3f66ed8d45f723b18971c3602"
+ }
+}

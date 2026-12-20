@@ -1,0 +1,303 @@
+{
+ "B04": {
+  "media_s": 17.733,
+  "target_s": 17.733333333333334,
+  "segments": [
+   {
+    "seg": 0,
+    "file": "run-a.avi",
+    "start": 16.75,
+    "src_len": 5.0,
+    "kind": "1x",
+    "out_len": 5.0,
+    "crop": null
+   },
+   {
+    "seg": 1,
+    "file": "run-a.avi",
+    "start": 25.317,
+    "src_len": 7.083,
+    "kind": "1x",
+    "out_len": 7.066666666666666,
+    "crop": null
+   },
+   {
+    "seg": 2,
+    "file": "run-a.avi",
+    "start": 17.233,
+    "src_len": 1.4167,
+    "kind": "0.25x",
+    "out_len": 5.666666666666667,
+    "crop": [
+     840,
+     800,
+     2400,
+     1350
+    ]
+   }
+  ]
+ },
+ "B06": {
+  "media_s": 19.3,
+  "target_s": 19.3,
+  "segments": [
+   {
+    "seg": 0,
+    "file": "run-a.avi",
+    "start": 18.25,
+    "src_len": 2.0,
+    "kind": "0.25x",
+    "out_len": 8.0,
+    "crop": [
+     800,
+     800,
+     2400,
+     1350
+    ]
+   },
+   {
+    "seg": 1,
+    "file": "run-a.avi",
+    "start": 20.25,
+    "src_len": 1.5,
+    "kind": "0.25x",
+    "out_len": 6.0,
+    "crop": null
+   },
+   {
+    "seg": 2,
+    "file": "run-a.avi",
+    "start": 18.983,
+    "src_len": 0.0167,
+    "kind": "hold",
+    "out_len": 5.3,
+    "crop": [
+     800,
+     800,
+     2400,
+     1350
+    ]
+   }
+  ]
+ },
+ "B08": {
+  "media_s": 21.133,
+  "target_s": 21.133333333333333,
+  "segments": [
+   {
+    "seg": 0,
+    "file": "run-a.avi",
+    "start": 0.0,
+    "src_len": 4.333,
+    "kind": "1x",
+    "out_len": 4.333333333333333,
+    "crop": null
+   },
+   {
+    "seg": 1,
+    "file": "run-a.avi",
+    "start": 38.733,
+    "src_len": 5.5,
+    "kind": "1x",
+    "out_len": 5.5,
+    "crop": null
+   },
+   {
+    "seg": 2,
+    "file": "run-a.avi",
+    "start": 44.233,
+    "src_len": 9.917,
+    "kind": "1x",
+    "out_len": 9.933333333333334,
+    "crop": null
+   },
+   {
+    "seg": 3,
+    "file": "run-a.avi",
+    "start": 54.05,
+    "src_len": 0.0167,
+    "kind": "hold",
+    "out_len": 1.3666666666666667,
+    "crop": [
+     320,
+     170,
+     3200,
+     1800
+    ]
+   }
+  ]
+ },
+ "B11": {
+  "media_s": 7.533,
+  "target_s": 7.533333333333333,
+  "segments": [
+   {
+    "seg": 0,
+    "file": "run-a.avi",
+    "start": 34.4,
+    "src_len": 7.5333,
+    "kind": "1x",
+    "out_len": 7.533333333333333,
+    "crop": null
+   }
+  ]
+ },
+ "B20": {
+  "media_s": 19.766,
+  "target_s": 19.766666666666666,
+  "segments": [
+   {
+    "seg": 0,
+    "file": "run-a.avi",
+    "start": 19.283,
+    "src_len": 2.467,
+    "kind": "0.25x",
+    "out_len": 9.866666666666667,
+    "crop": [
+     1040,
+     900,
+     1920,
+     1080
+    ]
+   },
+   {
+    "seg": 1,
+    "file": "run-b.avi",
+    "start": 5.833,
+    "src_len": 2.475,
+    "kind": "0.25x",
+    "out_len": 9.9,
+    "crop": [
+     1100,
+     900,
+     1920,
+     1080
+    ]
+   }
+  ]
+ },
+ "B22": {
+  "media_s": 18.633,
+  "target_s": 18.633333333333333,
+  "segments": [
+   {
+    "seg": 0,
+    "file": "run-a.avi",
+    "start": 21.617,
+    "src_len": 3.7,
+    "kind": "1x",
+    "out_len": 3.7,
+    "crop": null
+   },
+   {
+    "seg": 1,
+    "file": "run-a.avi",
+    "start": 22.95,
+    "src_len": 0.0167,
+    "kind": "hold",
+    "out_len": 5.0,
+    "crop": [
+     960,
+     720,
+     1920,
+     1080
+    ]
+   },
+   {
+    "seg": 2,
+    "file": "run-b.avi",
+    "start": 31.083,
+    "src_len": 3.1,
+    "kind": "1x",
+    "out_len": 3.1,
+    "crop": null
+   },
+   {
+    "seg": 3,
+    "file": "run-b.avi",
+    "start": 34.1,
+    "src_len": 0.0167,
+    "kind": "hold",
+    "out_len": 6.833333333333333,
+    "crop": [
+     960,
+     720,
+     1920,
+     1080
+    ]
+   }
+  ]
+ },
+ "B23": {
+  "media_s": 20.166,
+  "target_s": 20.166666666666668,
+  "segments": [
+   {
+    "seg": 0,
+    "file": "run-a.avi",
+    "start": 0.0,
+    "src_len": 5.983,
+    "kind": "1x",
+    "out_len": 5.966666666666667,
+    "crop": null
+   },
+   {
+    "seg": 1,
+    "file": "run-a.avi",
+    "start": 3.417,
+    "src_len": 0.75,
+    "kind": "0.25x",
+    "out_len": 3.0,
+    "crop": [
+     960,
+     960,
+     1920,
+     1080
+    ]
+   },
+   {
+    "seg": 2,
+    "file": "run-a.avi",
+    "start": 5.967,
+    "src_len": 0.0167,
+    "kind": "hold",
+    "out_len": 11.2,
+    "crop": [
+     960,
+     960,
+     1920,
+     1080
+    ]
+   }
+  ]
+ },
+ "B25": {
+  "media_s": 18.833,
+  "target_s": 18.833333333333332,
+  "segments": [
+   {
+    "seg": 0,
+    "file": "run-b.avi",
+    "start": 0.0,
+    "src_len": 3.5,
+    "kind": "1x",
+    "out_len": 3.5,
+    "crop": null
+   },
+   {
+    "seg": 1,
+    "file": "run-b.avi",
+    "start": 3.083,
+    "src_len": 0.0167,
+    "kind": "hold",
+    "out_len": 15.333333333333334,
+    "crop": [
+     320,
+     170,
+     3200,
+     1800
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "checks": [
+  {
+   "id": "A1",
+   "msg": "main is the current scene and uses user://settings.json (user://settings.json)",
+   "pass": true,
+   "tick": 5
+  },
+  {
+   "id": "A1",
+   "msg": "the corrupt file is read as corrupt (corrupt)",
+   "pass": true,
+   "tick": 5
+  },
+  {
+   "id": "A1",
+   "msg": "the HUD shows the warning: 'settings file is not a JSON object; using defaults'",
+   "pass": true,
+   "tick": 5
+  },
+  {
+   "id": "A1",
+   "msg": "defaults for the session: normal, music and effects on",
+   "pass": true,
+   "tick": 5
+  },
+  {
+   "id": "A2",
+   "msg": "Start has the keyboard focus at launch (Start)",
+   "pass": true,
+   "tick": 5
+  },
+  {
+   "id": "A3",
+   "msg": "Down moves the focus to Difficulty (Difficulty)",
+   "pass": true,
+   "tick": 220
+  },
+  {
+   "id": "A3",
+   "msg": "Enter: normal -> hard (hard, 'Difficulty: Hard')",
+   "pass": true,
+   "tick": 232
+  },
+  {
+   "id": "A3",
+   "msg": "the file is now valid JSON, version 1, difficulty hard",
+   "pass": true,
+   "tick": 232
+  },
+  {
+   "id": "A3",
+   "msg": "the warning is gone after a successful save ('')",
+   "pass": true,
+   "tick": 232
+  },
+  {
+   "id": "A3",
+   "msg": "Enter: hard -> easy (easy)",
+   "pass": true,
+   "tick": 304
+  },
+  {
+   "id": "A4",
+   "msg": "Down moves the focus to Prop Room (PropRoom)",
+   "pass": true,
+   "tick": 409
+  },
+  {
+   "id": "A4",
+   "msg": "the prop room is open (phase props)",
+   "pass": true,
+   "tick": 469
+  },
+  {
+   "id": "A4",
+   "msg": "D held 3 s orbits the camera about 180 degrees (179.0)",
+   "pass": true,
+   "tick": 649
+  },
+  {
+   "id": "A4",
+   "msg": "Esc closes the room, back to the title (title)",
+   "pass": true,
+   "tick": 864
+  },
+  {
+   "id": "A5",
+   "msg": "focus back on Start (Start)",
+   "pass": true,
+   "tick": 934
+  },
+  {
+   "id": "A5",
+   "msg": "round 1 starts (intro)",
+   "pass": true,
+   "tick": 958
+  },
+  {
+   "id": "A5",
+   "msg": "P2's CpuFsm is at easy (easy)",
+   "pass": true,
+   "tick": 958
+  },
+  {
+   "id": "A6",
+   "msg": "round 1 (easy): Akaken wins (P1; P1 100, P2 0)",
+   "pass": true,
+   "tick": 1521
+  },
+  {
+   "id": "A7",
+   "msg": "rematch: round 2, both at full health (100, 100)",
+   "pass": true,
+   "tick": 1692
+  },
+  {
+   "id": "A7",
+   "msg": "paused in the round call, pause menu shown",
+   "pass": true,
+   "tick": 1792
+  },
+  {
+   "id": "A7",
+   "msg": "focus on Quit to Title (ToTitle)",
+   "pass": true,
+   "tick": 1842
+  },
+  {
+   "id": "A7",
+   "msg": "back on the title, not paused, Start focused (title, Start)",
+   "pass": true,
+   "tick": 1902
+  },
+  {
+   "id": "A8",
+   "msg": "Enter: easy -> normal (normal)",
+   "pass": true,
+   "tick": 1959
+  },
+  {
+   "id": "A8",
+   "msg": "Enter: normal -> hard (hard)",
+   "pass": true,
+   "tick": 2026
+  },
+  {
+   "id": "A8",
+   "msg": "M mutes the music; effects on",
+   "pass": true,
+   "tick": 2108
+  },
+  {
+   "id": "A8",
+   "msg": "the file holds version 1, music muted, effects on, hard",
+   "pass": true,
+   "tick": 2108
+  },
+  {
+   "id": "A9",
+   "msg": "focus on Quit (Quit)",
+   "pass": true,
+   "tick": 2318
+  }
+ ],
+ "failed": 0,
+ "round1": {
+  "p1_hp": 100,
+  "winner": "P1"
+ },
+ "run": "A",
+ "settings_after_first_change": "{\n  \"difficulty\": \"hard\",\n  \"effects_muted\": false,\n  \"music_muted\": false,\n  \"version\": 1\n}\n",
+ "settings_at_launch": "{\"version\": 1, \"music_muted\": tru",
+ "settings_before_quit": "{\n  \"difficulty\": \"hard\",\n  \"effects_muted\": false,\n  \"music_muted\": true,\n  \"version\": 1\n}\n",
+ "ticks": 2318
+}

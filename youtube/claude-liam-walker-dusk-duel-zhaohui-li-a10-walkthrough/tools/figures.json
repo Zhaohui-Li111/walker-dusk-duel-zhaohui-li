@@ -1,0 +1,32 @@
+{
+ "easy": {
+  "avi": "capture/run-a.avi",
+  "frame": 1111,
+  "box": [
+   1000,
+   850,
+   2920,
+   1930
+  ],
+  "facts": [
+   "decision every 14 ticks · kick cooldown 18",
+   "block 25 % · kick 35 % (Revision 2)",
+   "round 1: Akaken wins, 44 to 0"
+  ]
+ },
+ "hard": {
+  "avi": "capture/run-b.avi",
+  "frame": 360,
+  "box": [
+   1100,
+   850,
+   3020,
+   1930
+  ],
+  "facts": [
+   "decision every 7 ticks · kick cooldown 8",
+   "block 65 % · kick 75 % (Revision 2)",
+   "round 1: Aotake wins, 50 to 0"
+  ]
+ }
+}

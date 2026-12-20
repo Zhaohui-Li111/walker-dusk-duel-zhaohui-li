@@ -1,0 +1,68 @@
+[
+ {
+  "beat_id": "B02",
+  "start_line": 383,
+  "end_line": 385,
+  "text": "Totals: 37 features, each counted once by its first label. 24 are *tested* (on all or part of\nthe feature), 4 are *implemented* (G-02, C-03, S-05, S-06), 7 are *proposed* (S-07, X-01 to\nX-06), and 2 are *human decision pending* only (A-05, P-06)."
+ },
+ {
+  "beat_id": "B03",
+  "start_line": 25,
+  "end_line": 28,
+  "text": "A one-on-one 2D cartoon martial-arts fighting game set at dusk in a stone temple courtyard.\nYou play **Akaken**, a stocky brawler in a red gi with huge wrapped fists. You face\n**Aotake**, a tall kicker in a straw hat. You win by reading your opponent and deciding, moment\nby moment, whether to step in and strike, block, or back off. Button mashing does not win."
+ },
+ {
+  "beat_id": "B05",
+  "start_line": 152,
+  "end_line": 153,
+  "text": "- **Hitstun:** a clean hit freezes both fighters for 4 frames (hitstop), then the victim is stunned\n  for 18 frames and pushed away."
+ },
+ {
+  "beat_id": "B07",
+  "start_line": 144,
+  "end_line": 144,
+  "text": "| **Kick** | K | A | Startup 7 · active 5 · recovery 16 frames · **14 damage**, longer reach |"
+ },
+ {
+  "beat_id": "B09",
+  "start_line": 98,
+  "end_line": 100,
+  "text": "The silhouettes are built to read at 112 px: topknot and headband tails against hat brim and long\nlegs, warm colours against cool. Each fighter's 11 states are drawn from one fixed skeleton, so the\nlimbs stay the same length in every pose:"
+ },
+ {
+  "beat_id": "B10",
+  "start_line": 259,
+  "end_line": 260,
+  "text": "- Each event sound plays **exactly once** per event. The director only listens to game signals\n  and never decides anything itself."
+ },
+ {
+  "beat_id": "B12",
+  "start_line": 295,
+  "end_line": 297,
+  "text": "- **Custom kinematics, not the physics engine:** main.gd steps both fighters, *then* checks hits,\n  *then* pushes grounded fighters apart. Each attack resolves exactly once as `hit`, `blocked`,\n  `whiff` or `interrupted`."
+ },
+ {
+  "beat_id": "B13",
+  "start_line": 122,
+  "end_line": 125,
+  "text": "The story is told with very little text: a short card before each stage, the fighters' poses,\nand the sky growing darker from stage to stage. If you beat the final guardian, you ring the\ntaiko as night falls and the courtyard lanterns light up one by one. If you lose, the challenger\nwalks back down the steps, and the rematch prompt is already waiting."
+ },
+ {
+  "beat_id": "B14",
+  "start_line": 391,
+  "end_line": 393,
+  "text": "Zhaohui's design decisions are recorded in the briefs (A9 and A10, \"— Zhaohui\" sections), which\nare decisions, not GDD gate sign-offs. **All four gates: human decision pending.** No agent signs\na gate."
+ },
+ {
+  "beat_id": "B18",
+  "start_line": 159,
+  "end_line": 161,
+  "text": "**CPU opponent (built):** Aotake re-decides every 10 frames, so it reacts late, like a person.\nIt blocks your attacks 55 % of the time when close, walks in when out of range, backs off when\ntoo close, and kicks 50 % of the time when in range (40-frame cooldown)."
+ },
+ {
+  "beat_id": "B19",
+  "start_line": 190,
+  "end_line": 191,
+  "text": "Difficulty rises through the CPU's settings, which are already constants in `cpu_controller.gd`:\nshorter reaction time, higher block chance, shorter kick cooldown."
+ }
+]
