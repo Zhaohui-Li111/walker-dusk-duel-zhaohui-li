@@ -81,9 +81,11 @@ no effect on results. `ERROR: CpuFsm: illegal state 99; back to IDLE` in `test_a
 - **Films (2026-12-19):** both made, checked and watched by Zhaohui ("Both watched"); links,
   file names and SHA-256s in README ("A10 films"). Their sources are under `youtube/` (big media
   ignored).
-- **Next:**
-  - tag `a10` and a clean clone of the tag;
-  - SUBMISSION.md and the source ZIP.
+- **Tag and clean clone (2026-12-19):** a clean clone of `40a5b28` reproduced every count in the
+  table below, the main scene and the 173-file pack (`logs/a10_tag_clone/summary.txt`). The final
+  tag `a10` is the commit that adds SUBMISSION.md and those logs; it is checked again by a clean
+  clone after tagging (results reported in chat and in the next commit, if any).
+- **Next:** push `main` and `a10`; the source ZIP (`git archive` of `a10`).
 
 ## Unverified
 

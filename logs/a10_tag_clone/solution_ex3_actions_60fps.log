@@ -1,0 +1,76 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+== far opening, P1 still, seed 1 (res://scenes/far_opening.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    232 reads, 23 decisions
+
+== close exchange, P1 still, seed 2 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    284 reads, 28 decisions
+
+== close exchange, P1 random, seed 51 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    849 reads, 69 decisions
+
+== close exchange, P1 random, seed 51 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    849 reads, 69 decisions
+
+== low health, P1 random, seed 61 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    872 reads, 71 decisions
+
+== low health, P1 random, seed 61 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    872 reads, 71 decisions
+
+== close exchange, P1 random, seed 52 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    848 reads, 71 decisions
+
+== low health, P1 random, seed 62 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    410 reads, 34 decisions
+
+== close exchange, P1 random, seed 53 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    860 reads, 73 decisions
+
+== low health, P1 random, seed 63 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    294 reads, 24 decisions
+
+== close exchange, P1 random, seed 54 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    852 reads, 75 decisions
+
+== low health, P1 random, seed 64 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    617 reads, 50 decisions
+
+== close exchange, P1 block, seed 71 (res://scenes/close_exchange.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    600 reads, 59 decisions
+
+== low health, P1 block, seed 71 (res://scenes/low_health.tscn) ==
+    HARNESS: P2's CpuFsm wrapped in a Spy (the game still calls read() once per tick)
+    600 reads, 59 decisions
+
+== actions ==
+PASS [1 IDLE] IDLE: the action is right on 140 of 140 reads
+PASS [1 APPROACH] APPROACH: the action is right on 2624 of 2624 reads
+PASS [1 RETREAT] RETREAT: the action is right on 2797 of 2797 reads
+PASS [1 BLOCK] BLOCK: the action is right on 2380 of 2380 reads
+PASS [1 KICK] KICK: the action is right on 1098 of 1098 reads
+PASS [2] a KICK decision made while P2 was free (idle or walking) starts a kick that tick: 95 of 95 (all KICK decisions: 107 of 110)
+PASS [3] BLOCK is held 20 reads before the next decision (119 BLOCKs, 0 wrong)
+PASS [4] kicks are at least 40 reads apart (96 pairs, 0 too close)
+PASS [5] close_a and close_b (same scene, same seeds): 849 reads, identical 
+PASS [5] low_a and low_b (same scene, same seeds): 872 reads, identical 
+PASS [6 far] far opening: P2 closes the distance, 200 -> 61 px in 232 reads
+PASS [6 close] close exchange: P2 lands a kick on a still P1 within 284 reads
+PASS [6 low] low health: when P1 attacks, P2 blocks more often below 25 HP, 54 of 72 = 0.75, than at full health, 65 of 109 = 0.60
+    NOTE (not checked): RETREAT share of decisions against a blocking P1: 0.34 below 25 HP, 0.42 at full health
+
+13 checks, 0 failed
