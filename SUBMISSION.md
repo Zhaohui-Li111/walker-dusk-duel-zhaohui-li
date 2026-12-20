@@ -13,7 +13,8 @@
 - **Tag a10 commit SHA:** tag `a10`. The SHA the tag points at goes in the Canvas note (a file cannot
   contain its own commit hash). That commit adds only this file, the renamed A9 note and the
   clean-clone logs to `40a5b28` (nothing in `godot/` or `teach/`); a clean clone of `40a5b28`
-  reproduced every check (`logs/a10_tag_clone/summary.txt`).
+  reproduced every check (`logs/a10_tag_clone/summary.txt`), and so did a clean clone of the
+  commit that added them (`logs/a10_final_clone/`).
 - **Game-source revision shown in both films:** `f08a0bf02ed50694c4173341f2f7a25ed2288efd`
   (`f08a0bf`). Later commits add only the film sources, documents and logs; `godot/` and `teach/`
   are unchanged since then.
@@ -66,6 +67,8 @@
   - No browser: nothing has run on Web, so whether the game plays there is unknown.
   - `test_ai_chatter.gd` C3 still fails (3.1 flips per 600 ticks against 3; A9 N32, accepted).
   - One slow `read()` (254–1585 µs) every few processes; cause unknown (PERFORMANCE.md).
+  - 1 of 5 fresh-clone imports of `godot/` crashed at exit (code 139) after finishing; the
+    other four, and every test after the crash, were fine; cause unknown (TEST-REPORT.md).
   - Benchmarks are headless CPU on desktop only: no GPU or Web figures.
   - `teach/tools/make_starter.sh` fails its same-file guard by design, because the game's FSM has
     moved past A9; kept by Zhaohui's decision (brief Revision 4).

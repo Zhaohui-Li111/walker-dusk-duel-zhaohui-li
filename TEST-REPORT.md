@@ -1289,6 +1289,20 @@ coverage) are structural only; their BUILD-LOG.md files list every failure and f
   budget checks had passed.
 - **Earlier, in the brief:** "Project facts" named the `Effects` bus; it is `SFX` (brief F1).
 
+## Clean clone of the final tag (2026-12-19)
+
+Two clean clones: one of `40a5b28` (`logs/a10_tag_clone/`), and one of `6b32dcf`, the commit that
+added SUBMISSION.md and those logs (`logs/a10_final_clone/summary.txt`). Both reproduced every count
+in HANDOFF.md, the main scene (exit 0) and the 173-file pack, with only the known failures
+(`test_ai_chatter` C3; the starter checks fail on assertions by design).
+
+**One difference: an import crash at exit.** In the second clone, `--import` of `godot/` exited
+**139** (a crash) after its last step, "loading editor layout". Its log has the same 266 lines as
+the clean run and no `ERROR`, and every test that followed used that import and passed. Three more
+fresh clones of the same tag, imported the same way, each exited 0 (`import_retry1-3.log`). So
+it was 1 crash in 5 imports. The cause is not known; it looks like Godot exiting the headless
+editor, not the project. A stranger who sees exit 139 can run the import again.
+
 ## Honest limitations (A10)
 
 - **No browser.** Nothing has run in a browser, so whether the game plays on Web is unknown.
@@ -1301,5 +1315,7 @@ coverage) are structural only; their BUILD-LOG.md files list every failure and f
 - **`teach/tools/make_starter.sh`** now fails its same-file guard by design, because the game's FSM
   has moved past A9 (brief F2). It was kept as a known limitation by Zhaohui's decision (brief
   Revision 4).
+- **Headless import crash at exit, intermittent:** 1 of 5 fresh-clone imports of `godot/` exited
+  139 after finishing (above); the cause is unknown.
 - **The real save folder** is protected only by the `APPDATA` backstop and by the empty test path.
   A test run without the backstop still lets Godot write its own logs there.
